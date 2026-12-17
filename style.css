@@ -858,3 +858,45 @@ details.risk>summary:after,#activity>summary:after{content:"";width:8px;height:8
  .risk-actions button{font-size:13px;padding-inline:5px}
  .risk-title{font-size:15px}
 }
+
+/* Glass edges echo the mark on the main calls to action. */
+@media (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) {
+ :is(header,.hero,.ending,#assessment) .dark{
+  --tint-glass:rgba(6,30,59,.92);
+  --lit-glass:rgba(11,46,86,.89);
+  --rim:#0a305b52;
+  --edge:#b1e4ff4a;
+  position:relative;isolation:isolate;
+  color:white;
+  background:
+   linear-gradient(172deg,#ffffff29,transparent 46%,#99d8ff12 85%,#ffffff26),
+   var(--tint-glass);
+  -webkit-backdrop-filter:blur(12px) saturate(145%);
+  backdrop-filter:blur(12px) saturate(145%);
+  box-shadow:0 0 0 1px var(--rim),0 2px 4px #0a254019,0 7px 15px -6px #09275140,
+   inset 0 1px 1px #ffffffdb,inset 0 -2px 3px #082b5138,inset 0 0 5px 1px var(--edge);
+ }
+ #masthead header .dark{
+  --tint-glass:#ffffff54;
+  --lit-glass:#ffffff80;
+  --rim:#12395c3d;
+  --edge:#ffffffa6;
+  color:var(--ink);
+ }
+ #assessment .dark{
+  --tint-glass:#6de2d526;
+  --lit-glass:#6de2d544;
+  --edge:#81ffee54;
+  --rim:#acfff68c;
+ }
+ :is(header,.hero,.ending,#assessment) .dark::before{
+  content:"";position:absolute;z-index:-1;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,#fff9,transparent 19% 79%,#fff6) 20% 0/125% 100%;
+  box-shadow:inset 0 0 0 1px #ffffff38;
+ }
+ :is(header,.hero,.ending,#assessment) .dark:hover{background-color:var(--lit-glass)}
+ :is(header,.hero,.ending,#assessment) .dark:hover::before{background-position:80% 0}
+ @media (prefers-reduced-motion:no-preference){
+  :is(header,.hero,.ending,#assessment) .dark::before{transition:background-position .45s ease}
+ }
+}
