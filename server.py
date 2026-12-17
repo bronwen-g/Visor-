@@ -40,6 +40,7 @@ FILES = {
     "/app.js": "text/javascript",
     "/signup.js": "text/javascript",
     "/landscape.webp": "image/webp",
+    "/visor-protected.svg": "image/svg+xml",
 }
 INSERTS = {
     "/pilot": "INSERT INTO pilots(email) VALUES (?) ON CONFLICT(email) DO NOTHING",

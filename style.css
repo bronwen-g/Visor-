@@ -214,3 +214,14 @@ form .dark[aria-busy]::after{
  form .dark[aria-busy]::after{animation:pending 1s linear infinite}
  .radar .glass-mark{transition:transform .32s ease-out}
 }
+
+.badge-preview{border-top:1px solid #29446138;margin-top:64px;padding-top:48px}
+.badge-preview figure{margin:0;text-align:center}
+.badge-preview img{max-width:100%;height:auto;filter:drop-shadow(0 6px 14px #152c4712)}
+.badge-preview figcaption{font-size:14px;color:#395675;margin-top:12px}
+.badge-preview h3{margin-top:0}
+.badge-tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:20px}
+.badge-tools>*{text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+.badge-tools>*:hover{color:#315e90}
+#snippet{display:block;width:100%;resize:vertical;margin-top:10px;border:1px solid #8396ab;border-radius:10px;padding:12px;font:14px/1.5 monospace;color:var(--ink);background:white}
+@media(max-width:740px){.badge-tools{justify-content:center}.badge-preview{margin-top:42px;padding-top:36px}}

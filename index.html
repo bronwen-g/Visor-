@@ -84,9 +84,9 @@
 </header>
 <div class="hero wrap" id="intro" tabindex="-1">
 <div class="copy">
-<div class="label">AI security &amp; governance</div>
+<div class="label">AI security &amp; governance for businesses</div>
 <h1>Control what reaches AI.<br>Prove what happens<span>.</span></h1>
-<p>Visor is a security and governance layer that sits between your software and its AI models. Monitor interactions, protect sensitive information and maintain oversight of how AI is being used.</p>
+<p>Visor helps businesses protect sensitive data before it reaches AI. See what your apps send to AI models, enforce your policies and audit each decision.</p>
 <div class="actions"><a class="dark" href="#solution">See how it works <svg class="down"><use href="#arr"/></svg></a><button data-open="pilot">Request a pilot <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
 </div>
 <div class="radar" aria-hidden="true">
@@ -108,17 +108,17 @@
 </div></div>
 </div>
 <div class="wrap columns">
-<article><svg aria-hidden="true"><use href="#eye"/></svg><h2>Observe</h2><p>Understand how AI is being used across your platform.</p></article>
-<article><svg aria-hidden="true"><use href="#shield"/></svg><h2>Protect</h2><p>Detect, redact or block sensitive information.</p></article>
-<article><svg aria-hidden="true"><use href="#controls"/></svg><h2>Govern</h2><p>Apply consistent rules across connected AI models.</p></article>
-<article><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5m-11 6 3 3 5-6"/></svg><h2>Prove</h2><p>Maintain an audit trail of decisions and interventions.</p></article>
+<article><svg aria-hidden="true"><use href="#eye"/></svg><h2>Observe</h2><p>See which apps use each model and how requests and responses are handled.</p></article>
+<article><svg aria-hidden="true"><use href="#shield"/></svg><h2>Protect</h2><p>Detect and redact sensitive details or block the request before it leaves your business.</p></article>
+<article><svg aria-hidden="true"><use href="#controls"/></svg><h2>Govern</h2><p>Set rules for what each app can share and what AI can return to users.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5m-11 6 3 3 5-6"/></svg><h2>Prove</h2><p>Trace each decision to the policy that allowed, redacted or blocked an interaction.</p></article>
 </div>
 </section>
 
 <section class="wrap split" id="problem">
 <div><div class="label">The problem</div>
-<h2>Your AI is making thousands of interactions. Can you account for them?</h2></div>
-<div><p>Every AI interaction introduces potential risk. Sensitive information can be shared, inappropriate responses can reach users and policies can go unenforced.</p>
+<h2>What data is your business sending to AI?</h2></div>
+<div><p>A support request can include customer details. A document can contain confidential figures. Once an app sends that information to an AI model, a review may come too late.</p>
 <p>When a customer, regulator or member of your leadership team asks what happened, can you give them a clear answer?</p></div>
 </section>
 
@@ -126,7 +126,7 @@
 <div class="wrap">
 <div class="label">How it works</div>
 <h2>One integration. Continuous oversight.</h2>
-<p>Visor is designed to check every AI interaction routed through it, applying your organisation’s policies to both requests and responses.</p>
+<p>Visor sits between your business software and its AI models. It’s designed to check requests and responses against your policies and record which rules applied, so you can investigate what happened.</p>
 <div class="route" role="img" aria-label="Two-way flow between your software and an AI model through Visor">
 <div><svg aria-hidden="true"><use href="#cloud"/></svg>Your software</div>
 <div class="line" aria-hidden="true"></div>
@@ -182,20 +182,51 @@
 <div>
 <div class="label">Why Visor?</div>
 <h2>Build AI your customers can trust.</h2>
-<p>Give your customers confidence that their information is protected, your policies are being enforced and your AI interactions can be investigated.</p>
-<p>From product development to procurement and ongoing oversight, Visor helps you demonstrate responsible AI use with evidence.</p>
+<p>Show customers how you protect their information when your business uses AI. Give your team an audit trail to explain what was allowed, what was blocked and why.</p>
+
 <div class="actions"><button data-open="centre">Explore our Trust Centre <svg aria-hidden="true"><use href="#arr"/></svg></button><button class="dark" data-open="pilot">Request a pilot <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+</div>
+</div>
+<div class="wrap trust-layout badge-preview" id="badge">
+<figure>
+<img src="visor-protected.svg" width="256" height="76" alt="Visor Protected — Governed and auditable AI">
+<figcaption>Badge preview</figcaption>
+</figure>
+<div>
+<h3>Visor Protected</h3>
+<p>Businesses can display this badge beside a covered AI feature to show customers that policies govern its use and decisions can be audited.</p>
+<div class="badge-tools">
+<a href="visor-protected.svg" download="visor-protected.svg">Download badge <svg aria-hidden="true" class="down"><use href="#arr"/></svg></a>
+<button data-open="embed">Get embed code</button>
+</div>
 </div>
 </div>
 </section>
 </main>
 <footer class="wrap"><a href="#top" class="brand"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>AI Visibility that protects your business.</p><a href="#top">Back to top ↑</a></footer>
 
+<dialog id="embed" aria-labelledby="embedTitle">
+<button class="close" aria-label="Close badge instructions">×</button>
+<div class="label">Badge preview</div>
+<h2 id="embedTitle">Visor Protected</h2>
+<p>This static badge doesn’t verify coverage. Display it only for AI features where Visor policies are active and decisions are auditable.</p>
+<p>Host the SVG on your website. Update the paths below to point to the image and your public page explaining which AI features are covered.</p>
+<label for="snippet">HTML for your website</label>
+<textarea id="snippet" rows="6" readonly spellcheck="false">&lt;a href="/ai-governance"&gt;
+  &lt;img src="/visor-protected.svg"
+       width="256" height="76"
+       alt="Visor Protected — Governed and auditable AI. View coverage."&gt;
+&lt;/a&gt;</textarea>
+<button class="dark" id="copy-badge">Copy HTML</button>
+<small role="status" id="copied"></small>
+</dialog>
+
 <dialog id="centre" aria-labelledby="trustTitle">
 <button class="close" aria-label="Close Trust Centre">×</button>
 <div class="label">Visor</div>
 <h2 id="trustTitle">Trust Centre</h2>
 <p>Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.</p>
+<h3>What does Visor Protected mean?</h3><p>The badge is designed for AI features that use Visor to enforce a business’s policies and record decisions for review. The badge itself is a static image. Check the business’s coverage page for the features and policies it applies to.</p>
 <h3>Our mission</h3><p>To make every AI interaction observable, secure and accountable.</p>
 <h3>What happens in the demo?</h3><p>The example runs in your browser. It replaces two pre-marked fictional details. No request goes to a model and the simulated decision record disappears when you reload.</p>
 <h3>What can we verify in a pilot?</h3><p>Choose a workflow and agree which data must stay private. Compare the original request with the model input, check the response against your policy and review the evidence for each decision.</p>
