@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visor — AI security and governance</title>
+<meta name="description" content="See how your teams use AI, understand what data they share and decide which actions need approval with Visor.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="v" viewBox="0 0 48 36"><path fill="currentColor" stroke="none" d="M0 2h11l13 23L37 2h11L29 35H19zm15 0h18l-9 16Z" fill-rule="evenodd"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 1 1 .5-10A6 6 0 0 1 18 11a4 4 0 1 1 0 8Z" transform="translate(0 -1)"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-5 23 12 12 29 1 12Z"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+</svg>
+<main>
+<div class="sky" id="top">
+<header class="wrap">
+<a class="brand" href="#top"><svg><use href="#v"/></svg>Visor</a>
+<nav id="links"><a href="#platform">Platform</a><a href="#cases">Use cases</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+<button class="dark" data-demo>Try the demo <svg><use href="#arr"/></svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links">☰</button>
+</header>
+<div class="hero wrap">
+<div class="copy">
+<div class="label"><i></i>AI security &amp; governance</div>
+<h1>See your AI.<br>Stay in control<span>.</span></h1>
+<p>Visor shows you how your teams use AI, what data they share, and where to put safeguards in place.</p>
+<div class="actions"><button class="dark" data-demo>Try the demo <svg><use href="#arr"/></svg></button><a href="#platform">Explore platform <svg><use href="#arr"/></svg></a></div>
+</div>
+<div class="radar" aria-hidden="true">
+<svg viewBox="0 0 500 500" class="grid">
+<g stroke-width=".85" opacity=".45">
+<circle cx="250" cy="250" r="239" stroke-dasharray="2 5"/>
+<circle cx="250" cy="250" r="207"/>
+<circle cx="250" cy="250" r="154"/>
+<circle cx="250" cy="250" r="99"/>
+<path stroke-dasharray="3 5" d="M250 0v500M0 250h500M74 74l352 352M74 426 426 74"/>
+</g>
+<circle cx="250" cy="250" r="227" style="stroke-linecap:butt" stroke-width="7" stroke-dasharray=".85 7" opacity=".42"/>
+</svg>
+<b><svg><use href="#v"/></svg></b>
+<b style="left:28.2%;top:28.2%"><svg><use href="#ai"/></svg></b>
+<b style="left:85.85%;top:29.3%"><svg><use href="#data"/></svg></b>
+<b style="left:14.15%;top:70.7%"><svg><use href="#cloud"/></svg></b>
+<b style="left:71.8%;top:71.8%"><svg><use href="#lock"/></svg></b>
+<i style="left:50%;top:8.6%"></i><i style="left:30.2%;top:50%"></i><i style="left:67%;top:40%"></i><i style="left:50%;top:80.8%"></i><i style="left:91.4%;top:50%"></i>
+</div></div></div>
+<section class="wrap columns" id="platform" aria-label="Platform">
+<article><svg><use href="#eye"/></svg><h2>AI visibility</h2><p>Discover which AI tools your teams use, including apps outside your approved list.</p></article>
+<article><svg><use href="#shield"/></svg><h2>Data protection</h2><p>Spot sensitive details in prompts and files before they reach an external AI tool.</p></article>
+<article><svg><use href="#controls"/></svg><h2>AI governance</h2><p>Set rules by team and data type. Decide what’s allowed and what needs review.</p></article>
+</section>
+<section id="cases"><div class="wrap split"><div><div class="label"><i></i>Use cases</div><h2>One policy won’t fit every team.</h2></div>
+<div id="examples"></div></div></section>
+<section class="wrap split" id="about"><div><div class="label"><i></i>About Visor</div><h2>Why we’re building Visor</h2></div><p>AI often reaches a business one team at a time. A support agent drafts a reply, a developer asks for help, and a finance team summarises a report. We’re building Visor to give businesses a shared view of those decisions and a way to set clear boundaries around their data.</p></section>
+<section class="wrap split" id="faq"><h2>Common questions</h2><div>
+<details><summary>Who is Visor for?</summary><p>Visor is designed for security, IT and governance teams working with business leaders to manage how employees use AI.</p></details>
+<details><summary>What does an AI policy cover?</summary><p>A policy can define which tools a team can use, what information it can share and when someone must approve a request.</p></details>
+<details><summary>Does the demo access my business data?</summary><p>No. The demo runs in your browser with fictional examples. It doesn’t connect to your systems or send prompts to an AI provider.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><svg><use href="#v"/></svg>Visor</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"><button class="close" aria-label="Close demo">×</button><div class="label"><i></i>Interactive demo</div><h2 id="title">Test an AI policy</h2>
+<label>Example request<select id="request"></select></label>
+<blockquote></blockquote>
+<label>Policy for sensitive data<select id="policy"><option>Block sharing</option><option>Require approval</option><option>Remove sensitive details</option></select></label>
+<div role="status"></div><small>Simulated activity · No data leaves your browser</small></dialog>
+</body></html>
