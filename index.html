@@ -11,7 +11,50 @@
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="v" viewBox="0 0 48 36"><path fill="currentColor" stroke="none" d="M0 2h11l13 23L37 2h11L29 35H19zm15 0h18l-9 16Z" fill-rule="evenodd"/></symbol>
+<defs>
+<linearGradient id="aster" x2="0.85" y2="1"><stop offset="0%" stop-color="#293a9c"/><stop offset="12%" stop-color="#a8beff"/><stop offset="24%" stop-color="#7589ff"/><stop offset="49%" stop-color="#4754c4"/><stop offset="67%" stop-color="#243699"/><stop offset="89%" stop-color="#849bff"/><stop offset="100%" stop-color="#d7faff"/></linearGradient>
+<linearGradient id="jade" x2="0.85" y2="1"><stop offset="0%" stop-color="#075743"/><stop offset="15%" stop-color="#77f2cc"/><stop offset="33%" stop-color="#21bb92"/><stop offset="64%" stop-color="#00775d"/><stop offset="86%" stop-color="#1ac69c"/><stop offset="100%" stop-color="#bdfff0"/></linearGradient>
+<linearGradient id="bevel" x2="0.85" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="27%" stop-color="#a4cdff"/><stop offset="48%" stop-color="#ffffff"/><stop offset="65%" stop-color="#28489e"/><stop offset="82%" stop-color="#ecffff"/><stop offset="100%" stop-color="#7195ff"/></linearGradient>
+<linearGradient id="lens" x2="0.85" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="29%" stop-color="#d7ecff"/><stop offset="58%" stop-color="#838ce9"/><stop offset="86%" stop-color="#4f60cd"/><stop offset="100%" stop-color="#cad8ff"/></linearGradient>
+<linearGradient id="rim" x2="0.85" y2="1"><stop offset="0%" stop-color="#283e8e"/><stop offset="20%" stop-color="#647fe7"/><stop offset="42%" stop-color="#1c2c75"/><stop offset="65%" stop-color="#253a99"/><stop offset="90%" stop-color="#b1e2ff"/><stop offset="100%" stop-color="#3447a7"/></linearGradient>
+<radialGradient id="glint" cx=".3" cy=".08" r=".96">
+<stop stop-color="white" stop-opacity=".95"/><stop offset=".57" stop-color="#dcffff" stop-opacity=".12"/>
+<stop offset=".82" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".74"/>
+</radialGradient>
+<path id="wing" d="M10 13Q8 8 15 8H48Q53 8 56 14L103 101L85 136Q80 144 74 135Z"/>
+<path id="core" d="M70 15Q66 8 75 8H125Q134 8 130 15L105 62Q100 71 95 62Z"/>
+<path id="crest" d="M50 5Q70 17 89 19V45Q89 76 50 96Q11 76 11 45V19Q30 17 50 5Z"/>
+<path id="tick" d="M30 49L44 63L72 34"/>
+</defs>
+<symbol id="v" viewBox="0 0 200 150">
+<g stroke-linejoin="round" stroke-width="3">
+<path d="M12 13H54L100 99L146 13H188L124 137Q121 144 112 144H88Q79 144 76 137Z" fill="url(#rim)" stroke="#1e327b"/>
+<use href="#wing" stroke="#30459b" fill="url(#aster)"/>
+<use href="#wing" stroke="none" fill="url(#glint)"/>
+<use href="#core" fill="url(#jade)" stroke="#087966"/>
+<use href="#core" fill="url(#glint)" stroke="none"/>
+<path d="M78 132L145 12Q147 8 153 8H185Q192 8 190 13L123 135Q120 140 114 140H87Q75 140 78 132Z" fill="url(#aster)" stroke="#2a4699"/>
+<path d="M80 132L147 13Q149 10 154 10H185Q190 10 188 14L123 132Q120 138 114 138H86Q78 138 80 132Z" fill="url(#glint)" stroke="url(#bevel)"/>
+<path d="M14 14Q15 12 21 12H47Q51 12 54 18L72 52L39 61Z M147 16Q149 12 154 12H184L172 33Q148 35 128 51Z M75 13H125L117 26L86 34Z" fill="white" fill-opacity=".42" stroke="none"/>
+<path d="M14 14L73 124M19 12H46M76 13H123M84 130L149 15M154 12H182M90 136H114" stroke="white" stroke-opacity=".84" fill="none" stroke-width="2.6"/>
+</g>
+</symbol>
+<symbol id="safe" viewBox="0 0 100 100">
+<use href="#crest" fill="url(#rim)" stroke="#243679" transform="translate(0 2)"/>
+<use href="#crest" fill="url(#aster)" stroke="url(#bevel)" stroke-width="3"/>
+<use href="#crest" transform="translate(5 5) scale(.9)" stroke="white" stroke-opacity=".7" fill="url(#glint)"/>
+<path d="M17 24Q33 21 50 11Q67 21 82 24Q51 24 20 57Z" fill="white" opacity=".24" stroke="none"/>
+<use href="#tick" stroke="#152c7e" stroke-width="12" transform="translate(0 3)" fill="none"/>
+<use href="#tick" stroke="white" stroke-width="11" fill="none"/>
+</symbol>
+<symbol id="secure" viewBox="0 0 100 100">
+<path d="M26 50V34a24 24 0 0 1 48 0v16" fill="none" stroke="url(#rim)" stroke-width="16"/>
+<path d="M26 50V34a24 24 0 0 1 48 0v16" fill="none" stroke="url(#bevel)" stroke-width="9"/>
+<rect x="10" y="38" width="80" height="56" rx="14" fill="url(#jade)" stroke="#09735e" stroke-width="3"/>
+<rect x="12" y="39" width="76" height="52" rx="12" fill="url(#glint)" stroke="#dcfff8" stroke-width="1.5"/>
+<path d="M15 54Q15 42 28 42H74Q49 47 15 70Z" fill="white" opacity=".33" stroke="none"/>
+<path d="M46 67a8 8 0 1 1 8 0l2 11H44Z" fill="white" stroke="#097565"/>
+</symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6"/></symbol>
 <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
@@ -52,8 +95,8 @@
 <b><svg aria-hidden="true"><use href="#v"/></svg></b>
 <b class="node-chip"><svg aria-hidden="true"><use href="#ai"/></svg></b>
 <b class="node-storage"><svg aria-hidden="true"><use href="#data"/></svg></b>
-<b class="node-cloud"><svg aria-hidden="true"><use href="#cloud"/></svg></b>
-<b class="node-lock"><svg aria-hidden="true"><use href="#lock"/></svg></b>
+<b class="node-shield"><svg aria-hidden="true"><use href="#safe"/></svg></b>
+<b class="node-lock"><svg aria-hidden="true"><use href="#secure"/></svg></b>
 <i class="node-north"></i><i class="node-west"></i><i class="node-middle"></i><i class="node-south"></i><i class="node-east"></i>
 </div></div>
 </div>
@@ -113,12 +156,33 @@
 </section>
 
 <section id="trust">
-<div class="wrap">
+<div class="wrap trust-layout">
+<svg class="trust-art" viewBox="0 0 420 320" aria-hidden="true">
+<g stroke="#6a7ed6" stroke-width="1" opacity=".5">
+<circle cx="204" cy="159" r="146" stroke-dasharray="2 6"/>
+<ellipse cx="210" cy="164" rx="206" ry="71" transform="rotate(-18 210 164)"/>
+</g>
+<g fill="#5368d1" stroke="white" stroke-width="2">
+<circle cx="54" cy="157" r="6"/><circle cx="313" cy="62" r="7"/>
+<circle cx="90" cy="252" r="6" fill="#12ab80"/>
+</g>
+<g class="glass-shadow">
+<g transform="translate(53 65) rotate(-11 71 88)">
+<rect width="143" height="179" rx="21" fill="url(#lens)" stroke="white" stroke-width="2"/>
+<rect x="9" y="9" width="125" height="161" rx="16" fill="#f9ffff" fill-opacity=".81" stroke="white"/>
+<path d="M27 43H68M27 65H111M27 87H111M27 109H85M27 131H102" stroke="#768bda" stroke-width="8"/>
+</g>
+<use href="#safe" x="79" y="22" width="265" height="265" transform="rotate(8 211 155)"/>
+<use href="#secure" x="226" y="146" width="157" height="157" transform="rotate(9 304 224)"/>
+</g>
+</svg>
+<div>
 <div class="label"><i></i>Why Visor?</div>
 <h2>Build AI your customers can trust.</h2>
 <p>Give your customers confidence that their information is protected, your policies are being enforced and your AI interactions can be investigated.</p>
 <p>From product development to procurement and ongoing oversight, Visor helps you demonstrate responsible AI use with evidence.</p>
 <div class="actions"><button data-open="centre">Explore our Trust Centre <svg aria-hidden="true"><use href="#arr"/></svg></button><button class="dark" data-open="pilot">Request a pilot <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+</div>
 </div>
 </section>
 </main>
