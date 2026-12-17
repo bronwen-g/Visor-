@@ -1,8 +1,8 @@
 <div class="sky"><section class="hero wrap">
 <div class="copy">
-<div class="label"><strong>Pre-launch</strong> AI governance &amp; security</div>
-<h1>Make AI<br>transparent.<br>Protect your<br>business.</h1>
-<p>Visor gives your business visibility and control over its AI interactions. Identify risks, intervene when it matters and demonstrate that your safeguards are working.</p>
+<div class="label"><strong>Pre-launch</strong> Enterprise AI security</div>
+<h1>Control what<br>your teams<br>send to AI.</h1>
+<p>Visor helps IT and security teams control what reaches AI providers. Redact sensitive details or block entire requests on managed devices or at a proxy.</p>
 <div class="actions"><a class="dark" href="#coverage">Explore the interactive demo <svg class="forward"><use href="#arr"/></svg></a><button data-open="access">Join the waitlist <svg><use href="#arr"/></svg></button></div>
 </div>
 <a class="preview" href="#coverage" aria-label="Explore the illustrative governance dashboard">
@@ -24,15 +24,18 @@
 </a>
 </section></div>
 <section class="wrap duo band" id="problem">
-<div><div class="label">Active AI governance</div><h2>Visibility is only the beginning.</h2>
-<p>Knowing something has gone wrong is one thing. Having the ability to act is what protects your business.</p>
-<p>Visor brings monitoring, accountability and intervention together in one simple platform.</p></div>
+<div><div class="label">Active AI governance</div><h2>What happens when a prompt contains customer data?</h2>
+<p>A support agent pastes a customer’s email into an AI tool to draft a reply. The model needs the question. The email address can stay private.</p>
+<p>Your security team decides whether Visor removes the email address or stops the request. The same rule works on the device and at the proxy.</p></div>
 <ol class="questions"><li>What information is being shared with AI?</li><li>Who is responsible when a risk appears?</li><li>Can you stop the affected AI feature?</li><li>How do you know it’s safe to restart?</li></ol>
 </section>
 <section class="tint" id="product"><div class="wrap band">
-<div class="duo"><div><div class="label">How Visor works</div><h2>One integration. Continuous oversight.</h2>
-<p class="lead">Visor is designed to sit between your applications and AI providers. Your policies determine when to intervene, who should respond and how to check that the response worked.</p>
-<a class="link" href="integrations.html">Connect to existing systems →</a>
+<div class="duo"><div><div class="label">How Visor works</div><h2>Two ways to enforce your AI policies.</h2>
+<h3>Endpoint protection</h3>
+<p>Visor runs in the background on managed devices. It uses supported API hooks and a local gateway to redact sensitive data or block requests before they leave the device. IT can lock the service so only administrators can turn it off.</p>
+<h3>Filtering proxy</h3>
+<p>Route AI traffic from connected applications through Visor. The proxy applies the same rules to redact sensitive data or block requests before they reach the provider.</p>
+<a class="link" href="integrations.html">Compare deployment options →</a>
 </div><div class="journey">
 <div class="diagram" aria-hidden="true">
 <div class="end"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h1m3 0h1M8 13l-2 2 2 2m8-4 2 2-2 2"/></svg><b>Application</b></div>
@@ -40,7 +43,8 @@
 <div class="end"><svg><use href="#ai"/></svg><b>AI model</b></div>
 <i class="packet"></i></div>
 <div class="phase"><button id="play" aria-label="Pause illustration"></button><span id="step">01 / 07</span><span id="stage">Application sends a request</span></div>
-<p class="sr">The application sends a request through Visor. Visor inspects it, protects sensitive data and forwards it to the AI model. Visor checks the reply, records the decision and returns the response.</p>
+<small class="centre">Request redaction on a device or at a proxy</small>
+<p class="sr">Visor inspects a request on the device or at the proxy, removes sensitive details and forwards the rest to the AI model. Visor checks the reply, records the decision and returns the response.</p>
 </div>
 </div><div class="pillars">
 <article>
@@ -67,11 +71,11 @@
 </div></section>
 <section class="wrap band" id="demo">
 <div class="label">Interactive demo</div><h2>See what your AI sees.</h2>
-<p>Discover how Visor can protect sensitive information during an everyday AI interaction.</p>
+<p>Compare the original request with the version the AI provider receives after Visor redacts sensitive details on the device or at the proxy.</p>
 <div class="flow simulator">
 <div class="toolbar"><label for="industry">Scenario</label>
 <select id="industry"><option>Education</option><option>Financial services</option><option>Recruitment</option><option>Customer support</option></select>
-<div class="switch" role="group" aria-label="Protection mode"><button aria-pressed="false">Without Visor</button><button aria-pressed="true">With Visor</button></div></div>
+<div class="switch" role="group" aria-label="Compare redaction results"><button aria-pressed="false">Unfiltered</button><button aria-pressed="true">With Visor</button></div></div>
 <div class="pipeline">
 <div><h3><svg><use href="#data"/></svg>Original message</h3><p id="original"></p></div>
 <div class="control"><h3><svg><use href="#shield"/></svg>Visor inspection</h3><b id="checks"></b><div id="verdict"></div></div>
@@ -81,7 +85,7 @@
 <details id="trace"><summary>Inspect model access and reply</summary><ol></ol></details></div>
 </div>
 <small>Interactive simulation using fictional data. No messages leave your browser.</small>
-<a class="link" href="#coverage">Try the control centre ↓</a></section>
+<a class="link" href="developers.html">Test both deployment options →</a></section>
 <section class="night" id="coverage"><div class="wrap band">
 <div class="label">Control centre · Interactive demo</div>
 <h2>See the risk. Take control.</h2>
@@ -133,7 +137,7 @@
 <select id="route"><option>All three routes</option><option>Tutor · /tutor</option><option>Results · /results</option><option>Feedback · /feedback</option></select></div>
 <div class="totals" aria-live="polite">
 <div>AI requests <b id="volume"></b></div>
-<div>Data kept on your servers <b id="saved"></b></div>
+<div>Data withheld from AI <b id="saved"></b></div>
 <div>Requests redacted <b id="redactions"></b></div>
 <div>Governance coverage <b id="percent"></b></div>
 </div>
@@ -144,7 +148,7 @@
 <div class="graph"><svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#28ada5" stop-opacity=".22"/><stop offset="1" stop-color="#28ada5" stop-opacity=".015"/></linearGradient></defs><path id="area" fill="url(#wash)" stroke="none"/><path id="trend" vector-effect="non-scaling-stroke"/></svg>
 <i id="cursor"></i><input type="range" id="day" min="1" max="30" value="30" aria-label="Day in June"></div></div>
 <div class="axis"><span>1 Jun</span><span>8 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
-<small>Protected data measures the original content removed from requests before they left the business’s servers.</small>
+<small>Protected data measures how much content Visor removed from requests before forwarding them to the AI provider.</small>
 <details id="breakdown"><summary>Explore daily figures</summary>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Daily figures for June">
 <table><thead><tr><th>June</th><th>Requests</th><th>Protected (kB)</th></tr></thead><tbody></tbody></table>
@@ -183,16 +187,15 @@
 <p>Give your customers greater confidence in the AI powering your products and services.</p>
 <p>The proposed Protected by Visor programme will allow businesses to share independently reviewable information about the safeguards applied to their AI features.</p></div>
 <div class="centre"><a href="verification.html" class="seal">{{badge}}Explore a sample verification →</a>
-<small>Proposed programme preview. No official accreditation, regulatory approval or guarantee of compliance.</small></div>
+<small>Illustrative example only. No official accreditation, regulatory approval or guarantee of compliance.</small></div>
 </section>
 <section class="night" id="assessment"><div class="wrap band duo">
 <div><div class="label">Free AI governance assessment</div><h2>How exposed is your business to AI risk?</h2></div>
 <div><p>Take our free AI governance assessment to identify potential gaps in your organisation’s visibility, protection and accountability.</p>
 <a class="dark" href="assessment.html">Take the free assessment →</a><small>10 questions · Instant results · No email required</small></div>
 </div></section>
-<section class="wrap band duo" id="trust"><div><div class="label">Trust Centre</div><h2>Transparency starts with us.</h2></div><div>
-<p>Businesses should understand how the technology protecting their AI operates.</p>
-<p>Our approach to security, privacy and governance is built around transparency, accountability and continuous improvement.</p>
+<section class="wrap band duo" id="trust"><div><div class="label">Trust Centre</div><h2>What happens to your data?</h2></div><div>
+<p>See what reaches the AI provider, what your security team can review and where Visor’s protection applies.</p>
 <a class="link" href="trust.html">Explore our Trust Centre →</a></div></section>
 <section class="wrap centre band ending"><h2>Can you prove your AI is working as intended?</h2>
 <p>Discover how greater visibility, stronger governance and continuous oversight could help protect your business and the people who rely on it.</p>

@@ -1,0 +1,11 @@
+<section class="wrap reading">
+<h1>Waitlist privacy</h1>
+<p>When you join the Visor waitlist, we ask for your work email, company name, job title and industry. We use these details to send product updates and invite you to test Visor.</p>
+<h2>Who handles your details?</h2>
+<p id="registration">We use Formspree to receive and store registrations submitted through our public website. You can read <a href="https://formspree.io/legal/privacy-policy/"><u>Formspree’s privacy policy</u></a> for more information.</p>
+<h2>How can you leave the waitlist?</h2>
+<p>Reply to any Visor update to leave the waitlist or request deletion of your registration.</p>
+<h2>What stays in your browser?</h2>
+<p>Your assessment answers and simulator prompts stay in your browser. We exclude them from your waitlist registration. Select <strong>Clear results</strong> to remove your assessment answers from the current tab.</p>
+<a class="link" href="./">Return to Visor →</a>
+</section>

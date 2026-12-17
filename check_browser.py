@@ -25,35 +25,60 @@ def exercise(browser, base, width):
             click('#menu')
         t.locator('nav a').nth(i).click()
         t.wait_for_url(base+target)
+        assert 'preview' not in t.locator('#access').text_content().lower()
         layout()
+        if target=='trust.html':
+            content=t.inner_text('main')
+            assert 'AI provider' in content and 'decision records' in content
+            assert 'Formspree' not in content and 'website preview' not in content
+            assert t.get_attribute('#notice a','href')=='privacy.html'
+            t.goto(base+'privacy.html')
+            assert 'Formspree' in t.inner_text('#registration')
+            assert 'preview' not in t.inner_text('main').lower()
+            layout()
+            t.goto(base+target)
         if target=='developers.html':
-            t.context.grant_permissions(['clipboard-read','clipboard-write'],origin=base)
-            for selector in ['#py-tab','#js-tab','#go-tab']:
-                click(selector)
-                original=t.input_value('#code')
-                assert t.locator('#colour .literal').count()==2
-                click('#copy-code')
-                t.get_by_text('Copied',exact=True).wait_for()
-                assert t.evaluate('navigator.clipboard.readText()')==original
-                click('#run-code')
-                t.get_by_text('Simulation complete').wait_for()
-                assert '[REDACTED]' in t.inner_text('.simulation')
-                t.fill('#code',original.replace('redact','block').replace('sam@example.com','07700 900123'))
-                click('#run-code')
-                t.get_by_text('Simulation complete').wait_for()
-                assert 'Stopped before model access' in t.inner_text('.simulation')
-                t.fill('#code',original.replace('sam@example.com','<b>Hello</b>'))
-                click('#run-code')
-                t.get_by_text('Simulation complete').wait_for()
-                assert '<b>Hello</b>' in t.inner_text('.simulation')
-                t.fill('#code','invalid')
-                click('#run-code')
-                assert 'Reset' in t.inner_text('#progress')
-                click('#reset-code')
-                assert t.input_value('#code')==original
+            original=t.input_value('#prompt')
+            assert t.is_checked('input[value="endpoint"]')
+            assert t.is_visible('#action') and t.input_value('#action')=='redact'
+            assert t.inner_text('#location')=='On the managed device'
+            assert t.inner_text('#decision')=='Redacted'
+            assert '[REDACTED]' in t.inner_text('#received') and '@' not in t.inner_text('#received')
+            t.fill('#prompt',original+' Call 07700 900123.')
+            edited=t.input_value('#prompt')
+            redacted=t.inner_text('#received')
+            assert redacted.count('[REDACTED]')==2 and '@' not in redacted
+            t.press('input[value="endpoint"]','ArrowRight')
+            assert t.is_checked('input[value="proxy"]')
+            assert t.inner_text('#location')=='At the filtering proxy'
+            assert t.input_value('#prompt')==edited and t.input_value('#action')=='redact'
+            assert t.inner_text('#decision')=='Redacted' and t.inner_text('#received')==redacted
+            t.select_option('#action','block')
+            assert t.inner_text('#decision')=='Blocked'
+            assert 'at the proxy' in t.inner_text('#received')
+            t.press('input[value="proxy"]','ArrowLeft')
+            assert t.is_checked('input[value="endpoint"]')
+            assert t.input_value('#prompt')==edited and t.input_value('#action')=='block'
+            assert t.inner_text('#decision')=='Blocked'
+            assert 'on the device' in t.inner_text('#received')
+            for mode in ['endpoint','proxy']:
+                click(f'.deployments label:has([value="{mode}"])')
+                assert t.is_visible('#action')
+                t.select_option('#action','redact')
+                assert t.inner_text('#decision')=='Redacted'
+                t.select_option('#action','block')
+                assert t.inner_text('#decision')=='Blocked'
+                t.fill('#prompt','<b>Hello</b>')
+                assert t.inner_text('#decision')=='Allowed'
+                assert t.inner_text('#received')=='<b>Hello</b>'
+                assert t.locator('#received b').count()==0
+                t.fill('#prompt',' ')
+                assert 'Reset' in t.inner_text('#reason')
+                t.fill('#prompt','x'*500)
                 layout()
-            t.press('#go-tab','ArrowRight')
-            assert t.get_attribute('#py-tab','aria-selected')=='true'
+                click('#reset-prompt')
+                assert t.input_value('#prompt')==original
+                layout()
             click('a[href="documentation.html"]')
             t.wait_for_url(base+'documentation.html')
             layout()
@@ -63,6 +88,9 @@ def exercise(browser, base, width):
             for j,source in enumerate(['Help desk','Intranet','Applicant tracking system']):
                 t.select_option('#workflow',index=j)
                 assert t.inner_text('#source-name')==source
+                assert ('proxy','local gateway','API hook')[j] in t.inner_text('#policy-info')
+                if j==2:
+                    assert 'receives nothing' in t.inner_text('#model-info')
                 layout()
             for summary in t.locator('main summary').all():
                 summary.click()
@@ -78,6 +106,8 @@ def exercise(browser, base, width):
             summary.click()
     t.goto(base)
     assert t.locator('section').count()==11
+    assert 'Endpoint protection' in t.inner_text('#product')
+    assert 'Filtering proxy' in t.inner_text('#product')
     click(".preview")
     t.wait_for_url(base+"#coverage")
     t.goto(base)

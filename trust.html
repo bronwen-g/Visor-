@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trust Centre | Visor</title>
-<meta name="description" content="Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.">
+<meta name="description" content="Visor helps IT and security teams redact sensitive data or block AI requests on managed devices and at a filtering proxy.">
 <link rel="icon" href="visor.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
@@ -85,29 +85,33 @@
 <div id="masthead">
 <header class="wrap">
 <a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor.</a>
-<nav id="links" aria-label="Main navigation"><span class="glide" aria-hidden="true"></span><a href="./#product"><svg aria-hidden="true"><use href="#icon-layers"/></svg>Product<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo"><svg aria-hidden="true"><use href="#icon-paths"/></svg>Solutions<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html"><svg aria-hidden="true"><use href="#icon-plug"/></svg>Integrations<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="developers.html"><svg aria-hidden="true"><use href="#icon-brackets"/></svg>Developers<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html"><svg aria-hidden="true"><use href="#shield"/></svg>Trust Centre<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#coverage"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Dashboard<svg aria-hidden="true"><use href="#arr"/></svg></a></nav>
+<nav id="links" aria-label="Main navigation"><span class="glide" aria-hidden="true"></span><a href="./#product"><svg aria-hidden="true"><use href="#icon-layers"/></svg>Product<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo"><svg aria-hidden="true"><use href="#icon-paths"/></svg>Solutions<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html"><svg aria-hidden="true"><use href="#icon-plug"/></svg>Deployment<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="developers.html"><svg aria-hidden="true"><use href="#controls"/></svg>Simulator<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html"><svg aria-hidden="true"><use href="#shield"/></svg>Trust Centre<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#coverage"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Dashboard<svg aria-hidden="true"><use href="#arr"/></svg></a></nav>
 <button class="dark" data-open="access">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
 </header>
 </div><main id="intro" tabindex="-1"><section class="wrap reading">
 <div class="label">Trust Centre · Pre-launch</div>
-<h1>Transparency starts with us.</h1>
-<p>Visor helps businesses understand, govern and control their AI interactions, giving them the visibility to identify risks and the evidence to demonstrate responsible AI use.</p>
-<p>These disclosures distinguish the private website preview from the proposed platform. The sample records describe a fictional business.</p>
-<dl><dt>Planned</dt><dd>Design intent only</dd><dt>Implemented</dt><dd>Present in the website code</dd><dt>Tested</dt><dd>Checked locally in this preview</dd><dt>Independently verified</dt><dd>No such controls claimed</dd></dl>
-<h2>Controls and limitations</h2>
-<details open><summary>Security architecture</summary><b>Planned · Platform</b><p>Visor is designed to inspect traffic routed between an application and its AI providers. No live proxy is connected to this site.</p></details>
-<details><summary>Data processing</summary><b>Implemented · Website</b><p>The demo runs in the browser using scripted examples. Assessment choices stay in tab storage. The waitlist form sends your work email, company name, job title and industry to this preview’s server. It stores these details with the submission time in SQLite for product updates and invitations to test Visor. No marketing automation is connected.</p></details>
-<details><summary>Data retention</summary><b>Implemented · Website</b><p>Clear results on the results page to remove assessment answers. Early access records persist on the preview computer until manually removed. There is no automated expiry. A platform retention schedule has yet to be agreed.</p></details>
-<details><summary>Encryption and access controls</summary><b>Implemented · Website</b><p>The hosted preview uses HTTPS. Registrations sit outside the web directory with owner-only file permissions. The application provides no public read endpoint. Database encryption at rest has not been verified. Platform access roles and encryption requirements are planned.</p></details>
-<details><summary>Infrastructure and subprocessors</summary><b>Implemented · Website</b><p>This private preview runs in a ChatGPT Cloud environment. Its assets are served locally. The production hosting provider, processing locations and platform subprocessor list are unconfirmed.</p></details>
-<details><summary>Security testing</summary><b>Tested · Website only</b><p>Local automated checks cover request validation, security headers, rate limiting, duplicate registrations and restrictions on reading stored data. No independent penetration test or platform security assessment is claimed.</p></details>
-<details><summary>Incident response</summary><b>Planned · Platform</b><p>Escalation, containment, communication and incident review procedures need approval and rehearsal before launch. No response times are committed.</p></details>
-<details><summary>Vulnerability disclosure</summary><b>Planned</b><p>A dedicated disclosure channel has not been published. Preview participants should contact their project host privately to arrange a secure handover. Do not enter vulnerability details or credentials in the early access form.</p></details>
-<details><summary>System availability</summary><b>Planned · Platform</b><p>The preview may sleep or restart. Production monitoring, uptime targets and service commitments have not been established.</p></details>
-<details><summary>Certifications and assessments</summary><b>No independent verification claimed</b><p>No certification or regulatory endorsement is represented here. The badge, governance report and verification page are illustrative.</p></details>
-<details><summary>Known limitations</summary><b>Implemented · Preview boundaries</b><p>The demonstration redacts preselected fields. It does not detect arbitrary sensitive information. Coverage depends on an independent list of expected interactions. Missing or incomplete source logs can conceal gaps.</p></details>
-<a class="link" href="./#demo">Explore the interactive demo <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
+<h1>How Visor protects your AI requests</h1>
+<p>Your organisation decides which information can reach an AI provider. Visor checks supported requests on managed devices or at a filtering proxy. Both can remove sensitive details, block a request or let it through unchanged.</p>
+<h2>What reaches the AI provider?</h2>
+<p>Suppose a support agent asks AI to draft a reply and includes a customer’s email address. The policy your security team sets determines what happens next.</p>
+<dl class="policy-outcomes">
+<dt>Redact</dt><dd>Visor replaces the address with a placeholder. The provider receives the rest of the request.</dd>
+<dt>Block</dt><dd>Visor stops the request. The provider receives nothing from that request.</dd>
+<dt>Allow or warn</dt><dd>The original text can reach the provider, including the address. A warning alone does not remove data.</dd>
+</dl>
+<p>In observation mode, Visor records matches and lets the original request through. To stop or redact sensitive requests, administrators must enable enforcement.</p>
+<a class="link" href="developers.html">Test a policy with a sample prompt <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
+<h2>What can your security team see?</h2>
+<p>Enrolled devices send decision records to a console hosted by your organisation. Each record includes the device alias, time, data category, policy version and action. Visor leaves the original prompt, tool output and matched values out of those records.</p>
+<details open><summary>Who can change the rules?</summary><p>Administrators publish policies. Administrators and analysts can investigate incidents and export audit records. IT can lock the background service and its settings on managed devices so only administrators can disable protection.</p></details>
+<details><summary>How long does Visor keep records?</summary><p>A device keeps up to 500 recent decisions and 100 policy updates, plus any records waiting to sync. The organisation’s console keeps a separate audit history. It has no automatic expiry, so your organisation must set and manage its retention schedule.</p></details>
+<details><summary>What happens to redacted values?</summary><p>When local restoration is enabled, Visor temporarily holds a mapping between supported values and their placeholders in memory. This lets Visor display the original values in a reply on the device. The mapping stays out of the organisation’s decision records.</p></details>
+<h2>Where does protection apply?</h2>
+<details open><summary>Managed devices and proxies</summary><p>On a managed device, Visor uses supported API hooks to check activity. Some hooks can block a prompt but cannot rewrite it. For redaction, IT can route requests through a local gateway. A shared proxy can apply the same policies to requests from connected applications.</p></details>
+<details><summary>What can Visor miss?</summary><p>Requests that bypass the configured checks are outside Visor’s coverage. Detection relies on patterns and configured terms, so unfamiliar formats or information split across messages can go undetected. A decision record shows what Visor did. It cannot confirm what a provider received.</p></details>
+<details><summary>How has Visor been tested?</summary><p>Internal pilot tests used synthetic prompts and a test provider to check which values passed through, which were replaced and which requests stopped. Results apply to the configurations tested. Visor is pre-launch and makes no claim of independent certification.</p></details>
+<a class="link" href="documentation.html">Read the deployment guide <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>To make every AI interaction observable, secure and accountable.</p><a href="#top">Back to top ↑</a></footer>
@@ -127,9 +131,9 @@
 </div>
 <button class="dark" type="submit">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button>
 <p role="alert" id="error"></p>
-<small id="notice">This private preview saves your details locally. No automated emails are sent.</small>
+<small id="notice">By joining, you agree to receive Visor product updates and invitations to test the platform. <a href="privacy.html" target="_blank" rel="noopener"><u>Waitlist privacy</u></a></small>
 </form></div>
-<div id="thanks" hidden tabindex="-1"><h2 id="thanksTitle">You’re on the waitlist.</h2><p>Thank you for your interest in Visor. Your registration is saved in this private preview.</p>
+<div id="thanks" hidden tabindex="-1"><h2 id="thanksTitle">You’re on the waitlist.</h2><p>We’ve received your details. We’ll contact you about product updates and opportunities to test Visor.</p>
 <form method="dialog"><button class="dark" type="submit">Continue browsing <svg aria-hidden="true"><use href="#arr"/></svg></button></form>
 </div>
 </dialog>

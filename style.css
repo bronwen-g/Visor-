@@ -203,7 +203,6 @@ nav{gap:clamp(18px,2.4vw,38px)}
 .night .dark{background:#b7f5e8;color:#092439;margin-top:22px}
 .night .dark:hover{background:white}
 .night :focus-visible{outline-color:#54bdb5}
-.lead{max-width:710px}
 .questions{padding:0;margin:0;list-style:none;counter-reset:item}
 .questions li{display:flex;align-items:baseline;gap:22px;padding:23px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.5vw,23px);letter-spacing:-.03em}
 .questions li::before{counter-increment:item;content:counter(item,decimal-leading-zero);font:13px monospace;color:var(--teal)}
@@ -258,6 +257,9 @@ footer{border-top:1px solid var(--line);gap:20px}
 .reading h2{font-size:32px;margin:46px 0 16px}
 .reading details b{display:block;color:var(--teal);margin:15px 0}
 .reading summary{font-size:19px}
+.policy-outcomes{grid-template-columns:minmax(72px,22%) 1fr;column-gap:16px}
+.policy-outcomes dt{font-weight:600;color:var(--ink)}
+.policy-outcomes dd{text-align:left;font-weight:400;color:#42566c}
 .certificate{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-block:32px}
 pre{background:var(--ink);color:#d5f9f6;border-radius:12px;padding:24px;white-space:pre-wrap}
 fieldset{border:none;border-bottom:1px solid var(--line);padding:0 0 26px;margin:35px 0}
@@ -521,7 +523,8 @@ h2{font-weight:650;letter-spacing:-.05em}
  header .dark{padding-inline:13px;gap:6px}
 }
 .connect h1{font-size:clamp(42px,5.3vw,78px);font-weight:700;letter-spacing:-.065em;text-wrap:balance}
-.connect .link,.connect label{margin:0}
+.connect h2{font-size:21px;letter-spacing:-.035em;margin:22px 0 10px}
+.connect h2+p,.connect .link,.connect label{margin:0}
 .connect label{font-weight:600}
 .connect select{max-width:none}
 .route-map{padding:0;margin:28px 0 0;list-style:none}
@@ -538,65 +541,45 @@ h2{font-weight:650;letter-spacing:-.05em}
  .connect select{padding-inline:7px;font-size:15px}
 }
 
-/* Developer playground */
+/* Enterprise policy simulator */
 .lab{padding:clamp(44px,5vw,80px) 0 85px}
-.lab h1{font-weight:700;font-size:clamp(44px,5.1vw,78px);letter-spacing:-.065em;margin:18px 0}
-.lab .wrap>p{max-width:720px;font-size:18px}
-.bench{display:grid;grid-template-columns:56% 44%;border-radius:16px;background:white;box-shadow:0 18px 52px #132c4714,0 0 0 1px #dde7f2;margin:34px 0 22px;overflow:hidden}
+.lab h1{font-weight:700;font-size:clamp(40px,5.1vw,78px);letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.lab .wrap>p{max-width:710px;font-size:18px}
+.bench{display:grid;grid-template-columns:52% 48%;border-radius:16px;background:white;box-shadow:0 18px 52px #132c4714;margin:34px 0 22px;overflow:hidden}
 .bench>*{min-width:0}
-.editor{background:#0b223c;color:#e7f3ff}
-.languages,.tools,.tools button,.runbar,#run-code,.lab-links{display:flex;align-items:center}
-.languages,.tools,.runbar{padding-inline:clamp(18px,2vw,32px)}
-.languages{gap:26px;border-bottom:1px solid #2f4660}
-.languages button{padding:19px 0 16px;border-bottom:3px solid transparent;color:#b8cada;font-size:15px;font-weight:600}
-.languages [aria-selected=true]{color:#86f3df;border-color:currentColor}
-.editor :focus-visible{outline-color:#84e9fd;outline-offset:-2px}
-.tools{gap:16px;background:#102c49}
-.tools button,.tools span,.runbar span{color:#c5d9ed;font-size:13px}
-.tools button{gap:6px;min-height:44px}
-.tools button:hover,.tools button:hover span{color:white}
-.tools svg,#run-code svg{width:16px;height:16px}
-#filename{margin-right:auto;font-family:monospace}
-.codebox{position:relative;height:290px}
-#code,#colour{position:absolute;inset:0;width:100%;height:100%;padding:20px clamp(18px,2vw,32px);border:0;border-radius:0;resize:none;background:none;font:14px/1.85 ui-monospace,Consolas,monospace;letter-spacing:0;white-space:pre;overflow:auto;overflow-wrap:normal;tab-size:4;margin:0;font-variant-ligatures:none;scrollbar-width:thin}
-#colour{pointer-events:none;color:#eef6ff;scrollbar-color:transparent transparent}
-#colour .comment{color:#9eb9d3}
-#colour .literal{color:#83ead4}
-#colour .keyword{color:#e6aeff}
-#colour .call{color:#89c7ff}
-#code{color:transparent;caret-color:white}
-#code::selection{background:#7cafff55}
-@media(forced-colors:active){#colour{display:none}#code{color:CanvasText;caret-color:CanvasText}}
-.runbar{padding-block:17px;gap:14px;border-top:1px solid #2f4660}
-#run-code{background:#92f2dd;color:var(--ink);gap:8px;border-radius:26px;font-weight:600;font-size:14px;padding:13px 17px;flex:none}
-#run-code:hover{background:#d9fff7}
-#run-code svg{fill:currentColor}
-.runbar span{line-height:1.5}
-.simulation{padding:clamp(24px,3vw,46px)}
-.simulation h2{font-size:26px}
-.simulation .route-map li{padding-bottom:32px}
-.simulation .route-map li:last-child{padding-bottom:0}
-.simulation .route-map p{white-space:pre-wrap;overflow-wrap:anywhere}
-.simulation .arrived svg{background:#d7f9ee;color:#007269}
-.simulation .arrived p{color:#123d53}
-@keyframes trace-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){.arrived p{animation:trace-in .35s ease-out}}
-.lab-links{justify-content:space-between;gap:16px;flex-wrap:wrap}
-.lab-links>*{margin:0}
-.lab-links small{max-width:620px;font-size:14px}
+.editor{background:#0b223c;color:#e7f3ff;--inset:clamp(18px,2.6vw,38px)}
+.deployments{display:flex;gap:clamp(16px,2.5vw,40px);padding:0 var(--inset);margin:0;border-color:#354d66;min-width:0}
+.deployments label{width:auto;color:#c5d9ed;padding:18px 0 15px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;line-height:1.4}
+.deployments label:has(:checked){color:#86f3df;border-color:currentColor;background:none}
+.deployments label:hover{color:white}
+.deployments input{position:absolute;clip-path:inset(50%)}
+.deployments label:has(:focus-visible){outline:2px solid #84e9fd;outline-offset:2px}
+.editor :focus-visible{outline-color:#84e9fd}
+.controls{padding:var(--inset)}
+.controls label{margin:0;font-weight:600}
+.editor select,.editor textarea{background:#102d4c;border:1px solid #718ba6;color:white;font:16px/1.5 Arial,sans-serif;border-radius:9px;padding:12px;max-width:100%;color-scheme:dark}
+.editor textarea{display:block;resize:vertical;width:100%;min-height:100px}
+.editor small{color:#c5d9ed;font-size:14px;line-height:1.5;margin-top:12px}
+.prompt-tools,.lab-links{display:flex;align-items:center;justify-content:space-between}
+.prompt-tools{margin-top:14px}
+.prompt-tools button{color:#92f2dd;min-height:44px;font-size:14px;padding-left:12px}
+.prompt-tools button:hover{text-decoration:underline;text-underline-offset:4px}
+.simulation{padding:clamp(22px,3vw,46px)}
+.simulation h2{font-size:26px;letter-spacing:-.035em}
+.simulation .route-map li:not(:last-child){padding-bottom:28px}
+.simulation .route-map li>div{min-width:0;line-height:1.4}
+#received{white-space:pre-wrap;overflow-wrap:anywhere}
+.lab-links{gap:16px;flex-wrap:wrap}
+.lab-links .link{margin:0}
 @media(max-width:910px){
  .bench{grid-template-columns:100%}
  .lab .wrap>p{font-size:16px}
- .runbar{flex-wrap:wrap}
- .simulation .route-map li{padding-bottom:22px}
- .languages{gap:20px}
+ .simulation .route-map li:not(:last-child){padding-bottom:22px}
 }
-@media(max-width:580px){
- #code,#colour{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
- .tools{gap:10px}
- .tools span,.tools button{font-size:12px}
- .lab h1{font-size:clamp(39px,10vw,52px)}
- .runbar:has(#progress:not(:empty)){align-items:start}
+@media(max-width:400px){
+ .editor textarea{min-height:126px}
+ .deployments label{font-size:13px}
+ .lab-links .link{font-size:15px}
 }
 
 /* Navigation and shared interaction states */
@@ -629,12 +612,6 @@ section[tabindex="-1"]:focus{outline:none}
 .arrow.below{rotate:90deg}
 .seal .arrow{display:none}
 .seal{position:relative}
-#copy-code .check,#copy-code.confirmed svg:first-child{display:none}
-#copy-code.confirmed .check{display:block}
-#copy-code.confirmed,#copy-code.confirmed span{color:#95f5d7}
-#copy-code,#reset-code{min-height:44px}
-.simulation .pending p{color:transparent;background:#e5edf5;border-radius:5px;width:min(225px,86%);height:14px;margin-top:9px}
-.simulation .pending:nth-child(2) p{width:68%}
 .hint{display:flex;align-items:center;text-align:left;gap:6px;min-height:30px}
 .hint svg{width:16px;height:16px;color:#496382;flex:none}
 .hint:is(:hover,:focus-visible){color:#314ac5}
@@ -653,19 +630,17 @@ section[tabindex="-1"]:focus{outline:none}
  .metrics b{margin-top:3px}
  .table-scroll table{font-size:12px}
 }
-@keyframes sweep{from{background-position:100% 0}to{background-position:-100% 0}}
 @keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes menu-in{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  #masthead{transition:background .2s,box-shadow .2s}
  #menu path,button svg,a svg:not(.glass-mark),.pillars svg{transition:transform .23s ease}
- .link,.actions a,summary,.switch button,.chart-tabs button,.hint,select,#run-code{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+ .link,.actions a,summary,.switch button,.chart-tabs button,.hint,select{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
  :is(a,button):is(:hover,:focus-visible)>:is(.arrow,.forward,svg:has(use[href="#arr"])){transform:translateX(4px)}
  .pillars article:hover>svg{transform:translateY(-3px)}
  summary:hover,.switch button[aria-pressed=false]:hover{color:#284bb8}
  select:hover{border-color:#415bc9;box-shadow:0 0 0 3px #415bc90d}
- #copy-code.confirmed .check,[role=tooltip]{animation:appear .18s ease-out}
- .simulation .pending p{background:linear-gradient(100deg,#e5edf5 30%,#f8fbff 48%,#e5edf5 66%);background-size:220% 100%;animation:sweep 1s linear infinite}
+ [role=tooltip]{animation:appear .18s ease-out}
  @media(max-width:880px){
   #links.open{animation:menu-in .21s ease-out}
   #links{transition:opacity .16s,transform .16s,display .16s allow-discrete}
@@ -690,7 +665,8 @@ section[tabindex="-1"]:focus{outline:none}
  select::picker(select){border:1px solid #d3dfec;border-radius:12px;box-shadow:0 12px 32px #0a25401c;padding:6px;background:white;color:var(--ink);margin-block:5px}
  option{padding:11px 12px;border-radius:7px;font-size:15px;cursor:pointer}
  option:checked{color:#304abe;background:#edf3ff}
- option:hover,option:focus-visible{background:#e6eef9}
+ option:hover,option:focus-visible{background:#e6eef9;color:var(--ink)}
+ .editor option:not(:checked){color:var(--ink)}
  @media(prefers-reduced-motion:no-preference){
   select::picker-icon{transition:transform .2s}
   select:open::picker-icon{transform:rotate(180deg)}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Integration documentation | Visor</title>
-<meta name="description" content="Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.">
+<title>Enterprise deployment guide | Visor</title>
+<meta name="description" content="Visor helps IT and security teams redact sensitive data or block AI requests on managed devices and at a filtering proxy.">
 <link rel="icon" href="visor.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
@@ -85,37 +85,40 @@
 <div id="masthead">
 <header class="wrap">
 <a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor.</a>
-<nav id="links" aria-label="Main navigation"><span class="glide" aria-hidden="true"></span><a href="./#product"><svg aria-hidden="true"><use href="#icon-layers"/></svg>Product<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo"><svg aria-hidden="true"><use href="#icon-paths"/></svg>Solutions<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html"><svg aria-hidden="true"><use href="#icon-plug"/></svg>Integrations<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="developers.html"><svg aria-hidden="true"><use href="#icon-brackets"/></svg>Developers<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html"><svg aria-hidden="true"><use href="#shield"/></svg>Trust Centre<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#coverage"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Dashboard<svg aria-hidden="true"><use href="#arr"/></svg></a></nav>
+<nav id="links" aria-label="Main navigation"><span class="glide" aria-hidden="true"></span><a href="./#product"><svg aria-hidden="true"><use href="#icon-layers"/></svg>Product<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo"><svg aria-hidden="true"><use href="#icon-paths"/></svg>Solutions<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html"><svg aria-hidden="true"><use href="#icon-plug"/></svg>Deployment<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="developers.html"><svg aria-hidden="true"><use href="#controls"/></svg>Simulator<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html"><svg aria-hidden="true"><use href="#shield"/></svg>Trust Centre<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#coverage"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Dashboard<svg aria-hidden="true"><use href="#arr"/></svg></a></nav>
 <button class="dark" data-open="access">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
 </header>
 </div><main id="intro" tabindex="-1"><section class="wrap reading">
-<div class="label">Developers · Integration preview</div>
-<h1>Integration documentation</h1>
-<p>Visor is designed to sit between your application and its AI provider. This proposed integration uses a fictional tutor request. No SDK, API endpoint or production service is available here.</p>
-<a class="link" href="developers.html">Open the code playground <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
-<h2>Run the example</h2><p>Choose Python, JavaScript or Go. Edit the double-quoted values of <code>message</code> and <code>policy</code>, then select Run simulation. Leave the rest of the example intact. Each tab keeps its own edits until you reload the page. Reset restores the selected example.</p>
-<p>The example assumes a fictional <code>visor</code> client. These methods and field names are illustrative. There is no package to install, endpoint to call or API key to supply. The browser reads the two values without executing code or making a network request.</p>
-<h2>Inputs and decisions</h2><dl><dt>message</dt><dd>1–500 characters of fictional text on one line, without double quotes or backslashes</dd><dt>policy</dt><dd>redact or block</dd></dl><p>Try “Email me at tutor@example.com” or “Call 07700 900123”. The simulation recognises simple email addresses and UK mobile numbers. Other sensitive data may pass through unchanged. Never enter real data or secrets.</p>
-<p>With <code>redact</code>, matches become [REDACTED] before the simulated model receives the request. With <code>block</code>, a match stops the request. Either policy permits a message without matches. The reply is scripted and the decision exists only on screen.</p>
-<h2>Trace one interaction</h2><p>The following example shows the proposed wider integration, including checks beyond the playground.</p>
-<h2>01 · Identify the request</h2>
-<p>Create a unique ID in the application before routing the request. Record the route and ID in an independent activity log so missing decisions can be detected.</p>
-<h2>02 · Check both directions</h2>
-<p>Apply IN-01 to remove personal details. Limit record access to the current task with ACC-03. Check the reply against OUT-02 before returning it to the user.</p>
-<h2>03 · Record the outcome</h2>
-<p>This illustrative decision records the outcome and omits the original prompt.</p>
+<div class="label">Enterprise IT · Pre-launch</div>
+<h1>Deployment guide</h1>
+<p>Visor is an enterprise AI security platform. IT and security teams choose where to enforce policy, which data to protect and who can change the controls. Neither deployment option requires developers to embed Visor in application code.</p>
+<p>This guide describes the planned deployment options. The examples use fictional data and run in your browser.</p>
+<a class="link" href="developers.html">Open the policy simulator <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
+<h2>Endpoint protection</h2>
+<p>Visor checks supported requests on the managed device. An administrator sets the policy. Visor can redact sensitive details and send the rest of the prompt, block the whole request or let it through unchanged.</p>
+<p>Some API hooks can stop a prompt but cannot rewrite it. For tools with that limitation, configure the local gateway to handle redaction. If a hook has already blocked a request, the gateway never receives it.</p>
+<p>IT uses device management to lock the background service and its settings so only administrators can disable protection. Installing the service alone does not enforce this restriction.</p>
+<h2>Filtering proxy</h2>
+<p>Route supported requests from connected applications through the Visor proxy. The proxy applies the same policy before forwarding traffic to the AI provider. It can redact matching values, block the entire request or pass it through unchanged.</p>
+<p>Configure the provider connection and policies for each route. Restrict direct connections to the provider if using the proxy is mandatory.</p>
+<h2>Test the same policy in both deployments</h2>
+<p>In the simulator, select <strong>Redact contact details</strong>. Switch between <strong>Endpoint protection</strong> and <strong>Filtering proxy</strong>. In both cases, the provider receives the support question with the customer’s email address replaced by <code>[REDACTED]</code>.</p>
+<p>Choose <strong>Block the entire request</strong> and try both again. The provider receives nothing. Remove the email address to see either deployment allow the prompt.</p>
+<p>The simulator recognises simple email addresses and UK mobile numbers only. Other sensitive data may pass through unchanged. Use fictional data and never enter secrets.</p>
+<h2>Check coverage and investigate gaps</h2>
+<p>Compare an independent log of expected requests with Visor’s decisions. Use a shared request ID where available. Confirm that standard users cannot disable managed checks, and test whether requests can reach the provider outside the approved route.</p>
+<p>This example records the proxy’s decision without storing the original prompt or the removed values.</p>
 <pre>{
-  "id": "NB-1042",
-  "route": "/tutor",
-  "input": "redact",
-  "fields": 2,
-  "access": "current task",
-  "output": "allow"
+  "id": "NB-1843",
+  "route": "/support",
+  "deployment": "proxy",
+  "policy": "IN-01",
+  "action": "redact",
+  "fields": 1
 }</pre>
-<h2>04 · Reconcile the records</h2>
-<p>Match distinct decision IDs to the expected application IDs. Investigate unmatched IDs separately from duplicate records.</p>
-<div class="actions"><a class="dark" href="./#activity">Inspect coverage <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo">Try the demo <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
+<p>Count distinct IDs and investigate missing and duplicate records separately. An interaction that bypasses both controls is outside Visor’s coverage.</p>
+<div class="actions"><a class="dark" href="./#activity">Inspect coverage <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html">Compare deployment options <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>To make every AI interaction observable, secure and accountable.</p><a href="#top">Back to top ↑</a></footer>
@@ -135,9 +138,9 @@
 </div>
 <button class="dark" type="submit">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button>
 <p role="alert" id="error"></p>
-<small id="notice">This private preview saves your details locally. No automated emails are sent.</small>
+<small id="notice">By joining, you agree to receive Visor product updates and invitations to test the platform. <a href="privacy.html" target="_blank" rel="noopener"><u>Waitlist privacy</u></a></small>
 </form></div>
-<div id="thanks" hidden tabindex="-1"><h2 id="thanksTitle">You’re on the waitlist.</h2><p>Thank you for your interest in Visor. Your registration is saved in this private preview.</p>
+<div id="thanks" hidden tabindex="-1"><h2 id="thanksTitle">You’re on the waitlist.</h2><p>We’ve received your details. We’ll contact you about product updates and opportunities to test Visor.</p>
 <form method="dialog"><button class="dark" type="submit">Continue browsing <svg aria-hidden="true"><use href="#arr"/></svg></button></form>
 </div>
 </dialog>

@@ -1,34 +1,31 @@
 <section class="lab tint"><div class="wrap">
-<div class="label">Developers · Code playground</div>
-<h1>Integrate protection in minutes.</h1>
-<p>Try a fictional request in your language. Edit the message or change the policy from <code>redact</code> to <code>block</code> to see how Visor would handle sensitive data.</p>
+<h1>Test an AI policy.</h1>
+<p>Choose whether to redact contact details or block the whole request. Switch between the managed device and the proxy to see how each enforces the same policy.</p>
 <div class="bench">
 <div class="editor">
-<div class="languages" role="tablist" aria-label="Example language">
-<button role="tab" aria-controls="source" id="py-tab" aria-selected="true">Python</button>
-<button role="tab" aria-controls="source" id="js-tab" aria-selected="false" tabindex="-1">JavaScript</button>
-<button role="tab" aria-controls="source" id="go-tab" aria-selected="false" tabindex="-1">Go</button>
+<fieldset class="deployments">
+<legend class="sr">Simulated deployment</legend>
+<label><input type="radio" name="deployment" value="endpoint" checked>Endpoint protection</label>
+<label><input type="radio" name="deployment" value="proxy">Filtering proxy</label>
+</fieldset>
+<div class="controls">
+<label for="action">When Visor detects contact details</label>
+<select id="action"><option value="redact">Redact contact details</option><option value="block">Block the entire request</option></select>
+<div class="prompt-tools"><label for="prompt">Sample prompt</label><button id="reset-prompt">Reset</button></div>
+<textarea id="prompt" aria-describedby="scope" maxlength="500" rows="3" autocomplete="off" spellcheck="false">Draft a reply to customer@example.test about a jacket return.</textarea>
+<small id="scope">Use fictional data only. This browser simulation checks for simple email addresses and UK mobile numbers. No request leaves this page.</small>
 </div>
-<div id="source" role="tabpanel" aria-labelledby="py-tab">
-<div class="tools"><span id="filename"></span><button id="reset-code">Reset</button><button id="copy-code"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><svg class="check" aria-hidden="true"><use href="#icon-done"/></svg><span aria-live="polite">Copy code</span></button></div>
-<div class="codebox">
-<pre aria-hidden="true" id="colour"></pre>
-<textarea id="code" aria-label="Editable example code" aria-describedby="scope" wrap="off" maxlength="3000" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
-</div>
-</div>
-<div class="runbar"><button id="run-code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Run simulation</button><span id="progress" role="status"></span></div>
 </div>
 <div class="simulation">
-<h2>Interaction trace</h2>
-<ol class="route-map" aria-live="polite">
-<li><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Policy decision</b><p></p></div></li>
-<li><svg aria-hidden="true"><use href="#ai"/></svg><div><b>Request to model</b><p></p></div></li>
-<li><svg aria-hidden="true"><use href="#arr"/></svg><div><b>Response to application</b><p></p></div></li>
+<h2>What happens to the request?</h2>
+<ol class="route-map" aria-live="polite" aria-atomic="true">
+<li><svg aria-hidden="true"><use href="#controls"/></svg><div><b id="location"></b><p id="inspection"></p></div></li>
+<li><svg aria-hidden="true"><use href="#shield"/></svg><div><b id="decision"></b><p id="reason"></p></div></li>
+<li><svg aria-hidden="true"><use href="#ai"/></svg><div><b>What the AI provider receives</b><p id="received"></p></div></li>
 </ol>
 </div>
 </div>
-<div class="lab-links"><small id="scope">Example code only. The API is not live. This local simulation reads two fields without executing your code. Use fictional data only.</small>
-<a class="link" href="documentation.html">View full documentation →</a></div>
-<a class="link" href="integrations.html">Connect to existing systems →</a>
+<div class="lab-links"><a class="link" href="integrations.html">Compare deployment options →</a>
+<a class="link" href="documentation.html">Read the deployment guide →</a></div>
 </div></section>
 <script defer src="playground.js"></script>

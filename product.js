@@ -426,17 +426,17 @@ const workflow = $('workflow');
 if (workflow) {
   const examples = [
     ['Help desk', 'An agent asks for a draft reply to a returns query.',
-     'Remove the customer’s email and order number before sending the question.',
+     'The proxy removes the customer’s email and order number before forwarding the question.',
      'Draft a reply using the question and the approved returns policy.',
      'Check for contact details, return the draft to the agent and log the redaction against the ticket ID.'],
-    ['Intranet', 'An employee asks about the parental leave policy.',
-     'Allow only approved passages that the employee already has permission to read.',
-     'Summarise the relevant passages and cite the source document.',
-     'Check the citations before displaying the answer. Record the document references and policy decision.'],
-    ['Applicant tracking system', 'A recruiter requests an interview invitation.',
-     'Remove the applicant’s name, phone number and email address.',
-     'Prepare a draft using the interview format, date and role description.',
-     'Check the draft against the communications policy. Return it for recruiter approval and record the outcome.']
+    ['Intranet', 'An employee includes their staff number in a question about parental leave.',
+     'The local gateway redacts the staff number before the question leaves the device.',
+     'Summarise the policy using only the passages the employee can already access.',
+     'Return the summary with source references and log the redaction without storing the staff number.'],
+    ['Applicant tracking system', 'A recruiter includes an applicant’s phone number in a prompt for an interview invitation.',
+     'A managed API hook detects the phone number and blocks the prompt on the device.',
+     'The provider receives nothing. No draft is generated.',
+     'Ask the recruiter to remove the phone number and try again. Record the block without the original prompt.']
   ];
   function showConnection() {
     const example = examples[workflow.selectedIndex];

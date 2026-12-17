@@ -2,14 +2,15 @@ from pathlib import Path
 
 root = Path(__file__).parent
 for slug, title in {
-    'index':'Make AI transparent. Protect your business.',
+    'index':'Enterprise AI security and governance',
     'verification':'Sample verification',
-    'developers':'Code playground',
-    'documentation':'Integration documentation',
-    'integrations':'Connect to existing systems',
+    'developers':'AI policy simulator',
+    'documentation':'Enterprise deployment guide',
+    'integrations':'Enterprise deployment options',
     'assessment':'AI governance assessment',
     'results':'Your assessment results',
-    'trust':'Trust Centre'
+    'trust':'Trust Centre',
+    'privacy':'Waitlist privacy'
 }.items():
     content = (root / (slug + '.part')).read_text()
     for item in ['optic', 'badge']:

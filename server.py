@@ -41,6 +41,7 @@ FILES = {
     "/playground.js": "text/javascript",
     "/integrations.html": "text/html; charset=utf-8",
     "/trust.html": "text/html; charset=utf-8",
+    "/privacy.html": "text/html; charset=utf-8",
     "/verification.html": "text/html; charset=utf-8",
     "/assessment.html": "text/html; charset=utf-8",
     "/results.html": "text/html; charset=utf-8",
