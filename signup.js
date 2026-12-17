@@ -5,7 +5,7 @@ const error = document.querySelector('#error');
 const thanks = document.querySelector('#thanks');
 
 async function register(address, signal) {
-  const response = await fetch('./signup', {
+  const response = await fetch('./pilot', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({email: address}),
@@ -23,7 +23,7 @@ form.addEventListener('submit', async event => {
   submit.disabled = true;
   email.readOnly = true;
   submit.setAttribute('aria-busy', 'true');
-  submit.firstChild.textContent = 'Joining… ';
+  submit.firstChild.textContent = 'Sending… ';
   error.textContent = '';
   try {
     await register(email.value.trim(), controller.signal);
@@ -32,12 +32,12 @@ form.addEventListener('submit', async event => {
     thanks.hidden = false;
     thanks.focus();
   } catch {
-    error.textContent = 'We couldn’t confirm your signup. Check your connection and try again.';
+    error.textContent = 'We couldn’t confirm your request. Check your connection and try again.';
   } finally {
     clearTimeout(timeout);
     submit.disabled = false;
     email.readOnly = false;
     submit.removeAttribute('aria-busy');
-    submit.firstChild.textContent = 'Join the waitlist ';
+    submit.firstChild.textContent = 'Request a pilot ';
   }
 });

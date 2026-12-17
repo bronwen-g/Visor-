@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visor — AI security and governance</title>
-<meta name="description" content="See how your teams use AI, understand what data they share and decide which actions need approval with Visor.">
+<meta name="description" content="Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<script defer src="signup.js"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -21,19 +22,19 @@
 <symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
 </svg>
 <main>
-<div class="sky" id="top">
+<section class="sky" id="top">
 <header class="wrap">
 <a class="brand" href="#top"><svg><use href="#v"/></svg>Visor</a>
-<nav id="links"><a href="#platform">Platform</a><a href="#cases">Use cases</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
-<a class="dark" href="early-access.html">Get early access <svg><use href="#arr"/></svg></a>
+<nav id="links"><a href="#problem">The problem</a><a href="#solution">How it works</a><a href="#demo">Demo</a><a href="#trust">Trust</a></nav>
+<button class="dark" data-open="pilot">Request a pilot <svg><use href="#arr"/></svg></button>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links">☰</button>
 </header>
 <div class="hero wrap">
 <div class="copy">
 <div class="label"><i></i>AI security &amp; governance</div>
-<h1>See your AI.<br>Stay in control<span>.</span></h1>
-<p>Visor shows you how your teams use AI, what data they share, and where to put safeguards in place.</p>
-<div class="actions"><a class="dark" href="early-access.html">Get early access <svg><use href="#arr"/></svg></a><button data-demo>Try the demo <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></svg></button></div>
+<h1>Control what reaches AI.<br>Prove what happens<span>.</span></h1>
+<p>Visor is a security and governance layer that sits between your software and its AI models. Monitor interactions, protect sensitive information and maintain oversight of how AI is being used.</p>
+<div class="actions"><a class="dark" href="#solution">See how it works <svg class="down"><use href="#arr"/></svg></a><button data-open="pilot">Request a pilot <svg><use href="#arr"/></svg></button></div>
 </div>
 <div class="radar" aria-hidden="true">
 <svg viewBox="0 0 500 500" class="grid">
@@ -52,26 +53,92 @@
 <b style="left:14.15%;top:70.7%"><svg><use href="#cloud"/></svg></b>
 <b style="left:71.8%;top:71.8%"><svg><use href="#lock"/></svg></b>
 <i style="left:50%;top:8.6%"></i><i style="left:30.2%;top:50%"></i><i style="left:67%;top:40%"></i><i style="left:50%;top:80.8%"></i><i style="left:91.4%;top:50%"></i>
-</div></div></div>
-<section class="wrap columns" id="platform" aria-label="Platform">
-<article><svg><use href="#eye"/></svg><h2>AI visibility</h2><p>Discover which AI tools your teams use, including apps outside your approved list.</p></article>
-<article><svg><use href="#shield"/></svg><h2>Data protection</h2><p>Spot sensitive details in prompts and files before they reach an external AI tool.</p></article>
-<article><svg><use href="#controls"/></svg><h2>AI governance</h2><p>Set rules by team and data type. Decide what’s allowed and what needs review.</p></article>
+</div></div>
 </section>
-<section id="cases"><div class="wrap split"><div><div class="label"><i></i>Use cases</div><h2>One policy won’t fit every team.</h2></div>
-<div id="examples"></div></div></section>
-<section class="wrap split" id="about"><div><div class="label"><i></i>About Visor</div><h2>Why we’re building Visor</h2></div><p>AI often reaches a business one team at a time. A support agent drafts a reply, a developer asks for help, and a finance team summarises a report. We’re building Visor to give businesses a shared view of those decisions and a way to set clear boundaries around their data.</p></section>
-<section class="wrap split" id="faq"><h2>Common questions</h2><div>
-<details><summary>Who is Visor for?</summary><p>Visor is designed for security, IT and governance teams working with business leaders to manage how employees use AI.</p></details>
-<details><summary>What does an AI policy cover?</summary><p>A policy can define which tools a team can use, what information it can share and when someone must approve a request.</p></details>
-<details><summary>Does the demo access my business data?</summary><p>No. The demo runs in your browser with fictional examples. It doesn’t connect to your systems or send prompts to an AI provider.</p></details>
-</div></section>
-<section class="invite"><h2>Be among the first to use Visor.</h2><a class="dark" href="early-access.html">Get early access <svg><use href="#arr"/></svg></a></section>
+
+<section class="wrap split" id="problem">
+<div><div class="label"><i></i>The problem</div>
+<h2>Your AI is making thousands of interactions. Can you account for them?</h2></div>
+<div><p>Every AI interaction introduces potential risk. Sensitive information can be shared, inappropriate responses can reach users and policies can go unenforced.</p>
+<p>When a customer, regulator or member of your leadership team asks what happened, can you give them a clear answer?</p></div>
+</section>
+
+<section id="solution">
+<div class="wrap">
+<div class="label"><i></i>How it works</div>
+<h2>One integration. Continuous oversight.</h2>
+<p>Visor is designed to check every AI interaction routed through it, applying your organisation’s policies to both requests and responses.</p>
+<div class="columns">
+<article><svg><use href="#eye"/></svg><h3>Observe</h3><p>Understand how AI is being used across your platform.</p></article>
+<article><svg><use href="#shield"/></svg><h3>Protect</h3><p>Detect, redact or block sensitive information.</p></article>
+<article><svg><use href="#controls"/></svg><h3>Govern</h3><p>Apply consistent rules across connected AI models.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5m-11 6 3 3 5-6"/></svg><h3>Prove</h3><p>Maintain an audit trail of decisions and interventions.</p></article>
+</div>
+<a href="#demo">See Visor in action <svg class="down"><use href="#arr"/></svg></a>
+</div>
+</section>
+
+<section class="wrap split" id="demo">
+<div><div class="label"><i></i>Interactive demo</div>
+<h2>See Visor in action.</h2>
+<p>Experience how Visor could protect sensitive information before it reaches an AI model.</p>
+</div>
+<div class="flow">
+<h3>Original request</h3>
+<p id="original">My name is <mark>James Smith</mark>, my phone number is <mark>07700 900123</mark>. Can you help me with my homework?</p>
+<button class="dark" id="run" aria-expanded="false" aria-controls="result">Run simulation <svg><use href="#arr"/></svg></button>
+<div aria-live="polite">
+<div id="result" hidden>
+<div class="intervention"><h3><svg><use href="#shield"/></svg> Visor intervention</h3>
+<p>Personal information detected and redacted.</p></div>
+<h3>What reaches the AI model</h3>
+<p id="output"></p>
+<div class="checks">✓ Information protected · ✓ Policy applied · ✓ Decision recorded</div>
+<details><summary>View simulated decision record</summary>
+<p>Policy — Remove personal information from outgoing requests.</p>
+<p>Action — Redact one name and one phone number. Allow the rest of the request.</p></details>
+</div></div>
+<small>Illustrative simulation using fictional data.</small>
+</div>
+</section>
+
+<section id="trust">
+<div class="wrap">
+<div class="label"><i></i>Why Visor?</div>
+<h2>Build AI your customers can trust.</h2>
+<p>Give your customers confidence that their information is protected, your policies are being enforced and your AI interactions can be investigated.</p>
+<p>From product development to procurement and ongoing oversight, Visor helps you demonstrate responsible AI use with evidence.</p>
+<div class="actions"><button data-open="centre">Explore our Trust Centre <svg><use href="#arr"/></svg></button><button class="dark" data-open="pilot">Request a pilot <svg><use href="#arr"/></svg></button></div>
+</div>
+</section>
 </main>
-<footer class="wrap"><a href="#top" class="brand"><svg><use href="#v"/></svg>Visor</a><a href="#top">Back to top ↑</a></footer>
-<dialog aria-labelledby="title"><button class="close" aria-label="Close demo">×</button><div class="label"><i></i>Interactive demo</div><h2 id="title">Test an AI policy</h2>
-<label>Example request<select id="request"></select></label>
-<blockquote></blockquote>
-<label>Policy for sensitive data<select id="policy"><option>Block sharing</option><option>Require approval</option><option>Remove sensitive details</option></select></label>
-<div role="status"></div><small>Simulated activity · No data leaves your browser</small></dialog>
+<footer class="wrap"><a href="#top" class="brand"><svg><use href="#v"/></svg>Visor</a><p>AI Visibility that protects your business.</p><a href="#top">Back to top ↑</a></footer>
+
+<dialog id="centre" aria-labelledby="trustTitle">
+<button class="close" aria-label="Close Trust Centre">×</button>
+<div class="label"><i></i>Visor</div>
+<h2 id="trustTitle">Trust Centre</h2>
+<p>Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.</p>
+<h3>Our mission</h3><p>To make every AI interaction observable, secure and accountable.</p>
+<h3>What happens in the demo?</h3><p>The example runs in your browser. It replaces two pre-marked fictional details. No request goes to a model and the simulated decision record disappears when you reload.</p>
+<h3>What can we verify in a pilot?</h3><p>Choose a workflow and agree which data must stay private. Compare the original request with the model input, check the response against your policy and review the evidence for each decision.</p>
+<h3>How is my email used?</h3><p>We store your email address and request date to follow up about your pilot. The list is private.</p>
+<button class="dark" data-open="pilot">Request a pilot <svg><use href="#arr"/></svg></button>
+</dialog>
+
+<dialog id="pilot" aria-labelledby="pilotTitle">
+<button class="close" aria-label="Close pilot request">×</button>
+<div class="label"><i></i>Early access</div>
+<h2 id="pilotTitle">Request a pilot</h2>
+<div id="join">
+<p>Tell us where to reach you to discuss a Visor pilot for your business.</p>
+<form method="post" action="./pilot">
+<label for="email">Email address</label>
+<input type="email" id="email" placeholder="you@company.com" required autocomplete="email" maxlength="254" pattern=".+@.+[.].+" aria-describedby="notice error">
+<button class="dark" type="submit">Request a pilot <svg><use href="#arr"/></svg></button>
+<p role="alert" id="error"></p>
+<small id="notice">We’ll only use your email to contact you about your pilot request.</small>
+</form></div>
+<div id="thanks" hidden tabindex="-1"><h3>Request received.</h3><p>We’ll be in touch by email to discuss your pilot.</p></div>
+</dialog>
 </body></html>

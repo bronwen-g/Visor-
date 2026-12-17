@@ -20,6 +20,11 @@ with closing(sqlite3.connect(DB)) as db:
         joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )''')
 
+    db.execute('''CREATE TABLE IF NOT EXISTS pilots (
+        email TEXT PRIMARY KEY COLLATE NOCASE,
+        requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )''')
+
 FILES = {'index.html': 'text/html', 'early-access.html': 'text/html',
          'style.css': 'text/css', 'app.js': 'text/javascript',
          'signup.js': 'text/javascript', 'landscape.webp': 'image/webp'}
@@ -43,8 +48,10 @@ def register(env):
         return '400 Bad Request'
     try:
         with closing(sqlite3.connect(DB)) as db, db:
-            db.execute('INSERT INTO waitlist(email) VALUES (?) ON CONFLICT(email) DO NOTHING',
-                       (address,))
+            statement = ('INSERT INTO pilots(email) VALUES (?) ON CONFLICT(email) DO NOTHING'
+                         if env['PATH_INFO'] == '/pilot' else
+                         'INSERT INTO waitlist(email) VALUES (?) ON CONFLICT(email) DO NOTHING')
+            db.execute(statement, (address,))
     except sqlite3.Error:
         return '503 Service Unavailable'
     return '200 OK'
@@ -54,7 +61,7 @@ def application(env, start_response):
     method = env['REQUEST_METHOD']
     path = env['PATH_INFO']
     status, mime, body = '404 Not Found', 'text/plain', b''
-    if path == '/signup' and method == 'POST':
+    if path in ('/signup', '/pilot') and method == 'POST':
         status = register(env)
         mime, body = 'application/json', json.dumps(status == '200 OK').encode()
     elif method in ('GET', 'HEAD'):
