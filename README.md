@@ -4,9 +4,13 @@
 
 This website was created to visualise the idea behind Visor and show how the platform could work. The code in this repository in no way reflects the high standards of security, reliability, testing and maintainability we expect from engineers working directly on Visor’s production platform.
 
-## Private pre-launch preview
+## GitHub Pages waitlist
 
-Keep this copy private pending brand and launch approval. All platform scenarios, controls, verification records and report figures are illustrations. No AI service is contacted.
+The Pages build uses formspree.js and the public Formspree form endpoint. Review submissions in the Formspree dashboard. No private credentials or registration records belong in Git. The local development server still uses SQLite.
+
+## Local preview
+
+All platform scenarios, controls, verification records and report figures are illustrations. No AI service is contacted.
 
 ## Local development
 
@@ -16,7 +20,7 @@ Run `python3 -m unittest -v` for server tests. Run `python3 check_browser.py` wi
 
 ## Data and assumptions
 
-Early access registrations save work email, company name, job title, industry and a UTC timestamp in ../visor-preview-data/waitlist.sqlite3 by default. Set VISOR_DATA_DIR to change this private directory outside the site. No email is sent. Records require manual removal. Never include registrations or exports in the source archive.
+Local early access registrations save work email, company name, job title, industry and a UTC timestamp in ../visor-preview-data/waitlist.sqlite3 by default. Set VISOR_DATA_DIR to change this private directory outside the site. No email is sent. Records require manual removal. Never include registrations or exports in the source archive.
 
 The assessment uses tab storage. Answers are excluded from early access registrations. Yes earns two points, Partially one, No and Unsure zero.
 
