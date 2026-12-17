@@ -39,6 +39,175 @@ function renderDemo(protectedMode) {
   $('trace').querySelector('ol').innerHTML = steps.map(text=>'<li>'+text+'</li>').join('');
 }
 
+// Fictional incidents stay in this page. Neither escalation nor approval contacts anyone.
+const incidents = [
+  {
+    risk: 'Sensitive information detected', severity: 'High', action: 'Request blocked',
+    owner: 'Data Protection Lead', minutes: 5, feature: 'AI tutor',
+    next: 'Pause the AI tutor',
+    evidence: 'The AI tutor tried to send a pupil’s assessment with their contact details. Visor blocked the request before it reached the model.',
+    check: 'All 12 test requests containing contact details were blocked.'
+  },
+  {
+    risk: 'Access outside the current task', severity: 'High', action: 'Access restricted',
+    owner: 'Security Lead', minutes: 5, feature: 'Results assistant',
+    next: 'Pause the results assistant',
+    evidence: 'The results assistant tried to read another pupil’s assessment. Visor restricted access to the current pupil’s records.',
+    check: 'All 8 attempts to read another pupil’s records were denied.'
+  },
+  {
+    risk: 'Unapproved advice in a reply', severity: 'Medium', action: 'Reply withheld',
+    owner: 'Learning Lead', minutes: 15, feature: 'AI feedback',
+    next: 'Pause AI feedback',
+    evidence: 'AI feedback suggested a change to a grade without teacher approval. Visor withheld the reply before the pupil saw it.',
+    check: 'All 10 replies suggesting grade changes were held for review.'
+  }
+];
+
+function setupControlCentre() {
+  const register = $('risks');
+  const initialInterventions = 1290;
+  const announce = message => { $('changes').textContent = message; };
+  function count() {
+    const remaining = register.querySelectorAll('.risk:not(.resolved)').length;
+    const interventions = initialInterventions + register.querySelectorAll('.risk.contained').length;
+    for (const id of ['active-risks','unresolved','mini-risks','mini-incidents']) {
+      $(id).textContent = remaining;
+    }
+    $('interventions').textContent = $('mini-actions').textContent = interventions.toLocaleString('en-GB');
+  }
+
+  const cancellations = [];
+  function addRisk(item, index) {
+    const row = $('incident').content.firstElementChild.cloneNode(true);
+    const get = name => row.querySelector('.'+name);
+    const panel = get('case');
+    const status = get('risk-status');
+    const investigate = get('investigate');
+    const pause = get('pause');
+    const escalate = get('escalate');
+    const skip = get('skip-deadline');
+    const retest = get('retest');
+    const approve = get('approve');
+    const restart = get('restart');
+    const note = get('progress-note');
+    row.open = index === 0;
+    get('risk-title').textContent = item.risk;
+    get('severity').textContent = item.severity;
+    get('severity').classList.toggle('high', item.severity === 'High');
+    status.textContent = 'Awaiting acknowledgement';
+    get('action-taken').textContent = item.action;
+    get('owner').textContent = item.owner;
+    // Start the deadline on first viewing, and keep it running if the row closes.
+    let timer;
+    const observer = new IntersectionObserver(entries => {
+      if (!panel.isConnected || !row.open || skip.hidden || !entries.some(e => e.isIntersecting)) return;
+      observer.disconnect();
+      timer = setTimeout(() => refer(true), item.minutes * 60000);
+    });
+    function stopDeadline() {
+      observer.disconnect();
+      clearTimeout(timer);
+      skip.hidden = true;
+      escalate.disabled = true;
+    }
+    cancellations.push(stopDeadline);
+
+    get('deadline').textContent = item.minutes+' minutes';
+    get('recommendation').textContent = item.next;
+    get('reason').textContent = 'No response in '+item.minutes+' minutes? Visor escalates automatically.';
+    const evidence = get('evidence');
+    evidence.textContent = item.evidence;
+    evidence.id = 'evidence-'+index;
+    investigate.setAttribute('aria-controls',evidence.id);
+    investigate.onclick = () => {
+      evidence.hidden = !evidence.hidden;
+      investigate.setAttribute('aria-expanded',String(!evidence.hidden));
+      if (!evidence.hidden) evidence.scrollIntoView({block:'nearest'});
+    };
+
+    function refer(automatic) {
+      const focused = document.activeElement;
+      stopDeadline();
+      status.textContent = pause.disabled ? 'Paused · Escalated' : 'Escalated';
+      const message = automatic
+        ? 'No response within '+item.minutes+' minutes. Visor automatically escalated to the '+item.owner+'.'
+        : 'Escalated to the '+item.owner+' for review.';
+      get('reason').textContent = message;
+      announce(item.feature+'. '+message);
+      if (focused === skip || focused === escalate) {
+        [pause, retest, approve].find(button => !button.disabled).focus({preventScroll:true});
+        get('reason').scrollIntoView({block:'nearest'});
+      }
+    }
+    skip.onclick = () => refer(true);
+    escalate.onclick = () => refer(false);
+
+    pause.onclick = () => {
+      pause.disabled = true;
+      row.classList.add('contained');
+      status.textContent = 'Paused · '+status.textContent;
+      get('action-taken').textContent = item.action+' · Feature paused';
+      get('recommendation').textContent = 'Retest safeguards';
+      get('recovery').hidden = false;
+      note.textContent = item.feature+' paused. Restart requires a successful retest and approval from the '+item.owner+'.';
+      count();
+      announce(note.textContent);
+      retest.focus({preventScroll:true});
+      get('recovery').scrollIntoView({block:'nearest'});
+    };
+    retest.onclick = () => {
+      retest.textContent = 'Retest passed';
+      retest.disabled = true;
+      approve.disabled = false;
+      get('recommendation').textContent = 'Get owner approval';
+      note.textContent = item.check+' The '+item.owner+' must approve the restart.';
+      announce(note.textContent);
+      approve.focus();
+    };
+    approve.onclick = () => {
+      if (!skip.hidden) get('escalation').hidden = true;
+      stopDeadline();
+      approve.textContent = 'Owner approved';
+      approve.disabled = true;
+      restart.disabled = false;
+      get('recommendation').textContent = 'Restart the feature';
+      status.textContent = 'Restart authorised';
+      note.textContent = 'The '+item.owner+' reviewed the passing tests and authorised the restart.';
+      announce(note.textContent);
+      restart.focus();
+    };
+    restart.onclick = () => {
+      row.classList.add('resolved');
+      status.textContent = 'Resolved';
+      get('action-taken').textContent = item.action+' · Feature restored';
+      get('recommendation').textContent = 'Continue monitoring';
+      restart.disabled = true;
+      restart.textContent = 'Restarted';
+      note.textContent = item.feature+' restarted. Retest results and approval from the '+item.owner+' recorded.';
+      count();
+      announce(note.textContent);
+      row.querySelector('summary').focus();
+    };
+    register.append(row);
+    observer.observe(panel);
+  }
+
+  function reset() {
+    cancellations.forEach(cancel => cancel());
+    cancellations.length = 0;
+    register.replaceChildren();
+    incidents.forEach(addRisk);
+    count();
+  }
+  $('reset-demo').onclick = () => {
+    reset();
+    announce('Simulation reset. Three unresolved incidents.');
+  };
+  reset();
+}
+if ($('risks')) setupControlCentre();
+
 const routes = [
   ['Tutor','/tutor','NB-1842','04 Jun · 09:14','The app logged a request, but no decision matches its ID. Compare the app and gateway logs for a missing ID.'],
   ['Results','/results','NB-5237','13 Jun · 14:02','A retry was logged. Check whether its decision was attached to the first attempt.'],
@@ -173,7 +342,21 @@ if ($('industry')) {
     }
   };
   dashboard();
+  $('reset-demo').addEventListener('click', () => {
+    $('activity').open = $('breakdown').open = $('reconcile').open = false;
+    $('route').selectedIndex = metric = 0;
+    $('day').value = 30;
+    dashboard();
+  });
 
+  // Keep links from the sample verification and documentation pages useful.
+  function showActivity() {
+    if (location.hash === '#activity' || location.hash === '#evidence-review') {
+      $('activity').open = true;
+    }
+  }
+  showActivity();
+  window.addEventListener('hashchange', showActivity);
 }
 
 const domains=['Visibility','Data protection','Accountability'];

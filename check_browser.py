@@ -2,7 +2,7 @@
 import os, shutil, tempfile, threading, sqlite3
 from pathlib import Path
 from wsgiref.simple_server import make_server, WSGIRequestHandler
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 class Quiet(WSGIRequestHandler):
     def log_message(self, *args):
@@ -89,7 +89,7 @@ def exercise(browser, base, width):
         btn.click()
         assert t.is_visible('#access')
         t.keyboard.press('Escape')
-    click('a[href="#demo"]')
+    t.goto(base+'#demo')
     for i in range(4):
         t.select_option('#industry',index=i)
         for j in [0,1]:
@@ -104,15 +104,61 @@ def exercise(browser, base, width):
             click('#trace summary')
             assert t.locator('#trace li').count()==6
             layout()
-    click('a[href="#coverage"]')
+    click('.hero .actions a[href="#coverage"]')
+    t.wait_for_url(base+'#coverage')
     assert t.locator('header').bounding_box()['y']==0
-    assert t.locator('#breakdown tbody tr').count()==30
-    t.locator('.hint').last.focus()
+    assert t.locator('.metrics b').count()==5
+    assert t.inner_text('#interventions')=='1,290'
+    assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='3'
+    t.locator('.hint').first.focus()
     assert t.is_visible('#percent-tip')
     t.keyboard.press('Escape')
     assert not t.is_visible('#percent-tip')
+
+    risks=t.locator('#risks details.risk')
+    assert risks.count()==3
+    incident=risks.first.locator
+    expect(incident('.risk-status')).to_have_text('Awaiting acknowledgement')
+    expect(incident('.severity')).to_contain_text('High')
+    expect(incident('.owner')).to_contain_text('Data Protection Lead')
+    for text in ['Sensitive information detected','Request blocked','5 minutes']:
+        expect(risks.first).to_contain_text(text)
+    incident('.investigate').click()
+    expect(incident('.evidence')).to_be_visible()
+    layout()
+    incident('.investigate').click()
+    expect(incident('.evidence')).to_be_hidden()
+    incident('.skip-deadline').click()
+    expect(incident('.risk-status')).to_contain_text('Escalated')
+    expect(risks.first).to_contain_text('automatically')
+    incident('.pause').click()
+    expect(incident('.recovery')).to_be_visible()
+    assert t.inner_text('#interventions')==t.inner_text('#mini-actions')=='1,291'
+    expect(incident('.approve')).to_be_disabled()
+    expect(incident('.restart')).to_be_disabled()
+    layout()
+    incident('.retest').click()
+    expect(incident('.restart')).to_be_disabled()
+    incident('.approve').click()
+    incident('.restart').click()
+    expect(incident('.risk-status')).to_have_text('Resolved')
+    assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='2'
+    for risk in risks.all()[1:]:
+        risk.locator('summary').press('Enter')
+        expect(risk.locator('.owner')).to_be_visible()
+        risk.locator('.escalate').click()
+        expect(risk.locator('.risk-status')).to_contain_text('Escalated')
+        layout()
+    click('#reset-demo')
+    expect(incident('.risk-status')).to_have_text('Awaiting acknowledgement')
+    assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='3'
+    assert t.inner_text('#interventions')=='1,290'
+
+    click('#activity > summary')
+    assert t.locator('#breakdown tbody tr').count()==30
     assert t.locator('#gaps details').count()==3
-    for summary in t.locator('main details:not(#trace):not(#record) summary').all():
+    for summary in t.locator('#problem summary, #breakdown summary, #reconcile summary, '
+                             '#gaps summary, #testing summary, #reporting summary').all():
         summary.click()
         layout()
     for i,total in enumerate(['100,000','60,000','25,000','15,000']):
@@ -153,19 +199,28 @@ def exercise(browser, base, width):
     t.goto(base+'early-access.html')
     t.wait_for_selector('#access[open]')
     t.fill('#email',f'check{width}@example.com')
-    assert not t.locator('#access form').evaluate('form=>form.checkValidity()')
+    assert not t.locator('#join form').evaluate('form=>form.checkValidity()')
     t.fill('#company','Northbank Learning')
     t.fill('#job-title','Head of IT')
     t.fill('#industry-name','Education')
-    click('#access form button')
+    click('#join form button')
     t.wait_for_selector('#thanks')
     click('#thanks button')
     t.wait_for_selector('#access', state='hidden')
     click('header [data-open]')
     t.wait_for_selector('#join')
     click('#access .close')
-    click('a[href="#demo"]')
-    t.wait_for_url(base+'#demo')
+    click('.hero .actions a[href="#coverage"]')
+    t.wait_for_url(base+'#coverage')
+    if width==1440:
+        # Exercise the actual deadline without using the demo's fast-forward button.
+        t.clock.install()
+        t.reload()
+        incident('.investigate').click()
+        t.clock.fast_forward(290000)
+        expect(incident('.risk-status')).to_have_text('Awaiting acknowledgement')
+        t.clock.fast_forward(11000)
+        expect(incident('.risk-status')).to_have_text('Escalated')
     assert not errors,errors
     print(width,'passed',flush=True)
     t.close()

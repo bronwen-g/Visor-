@@ -24,5 +24,5 @@
 }</pre>
 <h2>04 · Reconcile the records</h2>
 <p>Match distinct decision IDs to the expected application IDs. Investigate unmatched IDs separately from duplicate records.</p>
-<div class="actions"><a class="dark" href="./#coverage">Inspect coverage →</a><a href="./#demo">Try the demo →</a></div>
+<div class="actions"><a class="dark" href="./#activity">Inspect coverage →</a><a href="./#demo">Try the demo →</a></div>
 </section>
