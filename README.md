@@ -1,5 +1,11 @@
 # Visor
 
+## Disclaimer
+
+This website was created to visualise the idea behind Visor and show how the platform could work. The code in this repository in no way reflects the high standards of security, reliability, testing and maintainability we expect from engineers working directly on Visor’s production platform.
+
+## Local development
+
 Run `python3 server.py` with Python 3.10 or newer and open http://localhost:3000/.
 The AI policy demo is simulated. The pilot form makes a real same-origin
 POST to `/pilot`. No email is sent automatically.
