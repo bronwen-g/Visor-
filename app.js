@@ -61,7 +61,10 @@ run.onclick = () => {
     find('#output').replaceChildren(...copy.childNodes);
   }
   result.hidden = !show;
-  find('details').open = false;
+  find('#reply').textContent = show ? find('#draft').textContent : '';
+  result.querySelectorAll('details').forEach(step => {
+    step.open = step.hasAttribute('data-start-open');
+  });
   run.firstChild.textContent = show ? 'Reset simulation ' : 'Run simulation ';
   run.setAttribute('aria-expanded', String(show));
   if (show && result.getBoundingClientRect().bottom > innerHeight) {
@@ -111,8 +114,8 @@ document.querySelectorAll('.dark:not([type="submit"])').forEach(button => {
 });
 
 // Tilt the glass with pointer velocity and settle back as movement stops.
-const radar = find('.radar');
-const glass = radar.querySelector('.glass-mark');
+const optic = find('.optic');
+const glass = optic.querySelector('.lens');
 let lastMove;
 let settleTimer;
 function settle() {
@@ -120,18 +123,18 @@ function settle() {
   glass.style.removeProperty('transform');
   lastMove = undefined;
 }
-radar.addEventListener('pointermove', event => {
+optic.addEventListener('pointermove', event => {
   if (!motion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
   if (lastMove) {
     const dt = Math.max(8, event.timeStamp - lastMove.timeStamp);
-    const tilt = delta => Math.max(-16, Math.min(16, 10 * delta / dt));
+    const tilt = delta => Math.max(-7, Math.min(7, 5 * delta / dt));
     const x = tilt(lastMove.clientY - event.clientY);
     const y = tilt(event.clientX - lastMove.clientX);
-    glass.style.transform = 'perspective(400px) rotateX(' + x + 'deg) rotateY(' + y + 'deg)';
+    glass.style.transform = 'perspective(900px) rotateX(' + x + 'deg) rotateY(' + y + 'deg)';
   }
   lastMove = event;
   clearTimeout(settleTimer);
   settleTimer = setTimeout(settle, 140);
 });
-radar.addEventListener('pointerleave', settle);
+optic.addEventListener('pointerleave', settle);
 motion.addEventListener('change', settle);

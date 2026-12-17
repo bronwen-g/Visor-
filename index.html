@@ -89,22 +89,31 @@
 <p>Visor helps businesses protect sensitive data before it reaches AI. See what your apps send to AI models, enforce your policies and audit each decision.</p>
 <div class="actions"><a class="dark" href="#solution">See how it works <svg class="down"><use href="#arr"/></svg></a><button data-open="pilot">Request a pilot <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
 </div>
-<div class="radar" aria-hidden="true">
-<svg viewBox="0 0 500 500" class="grid">
-<g stroke-width=".85" opacity=".45">
-<circle cx="250" cy="250" r="239" opacity=".48"/>
-<circle cx="250" cy="250" r="207"/>
-<circle cx="250" cy="250" r="154"/>
-<circle cx="250" cy="250" r="99"/>
-<path opacity=".38" d="M250 0v500M0 250h500M74 74l352 352M74 426 426 74"/>
-</g>
-<circle cx="250" cy="250" r="227" class="ticks" stroke-width="7" stroke-dasharray=".85 7" opacity=".42"/>
-</svg>
-<b><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg></b>
-<b class="node-chip"><svg aria-hidden="true"><use href="#ai"/></svg></b>
-<b class="node-storage"><svg aria-hidden="true"><use href="#data"/></svg></b>
-<b class="node-shield"><svg aria-hidden="true"><use href="#safe"/></svg></b>
-<b class="node-lock"><svg aria-hidden="true"><use href="#secure"/></svg></b>
+<div class="optic" aria-hidden="true">
+  <div class="lens">
+    <div class="aperture">
+      <svg class="glass-mark" viewBox="0 0 200 150"><use href="#v"/></svg>
+    </div>
+    <svg class="reflections" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="shine" x2=".72" y2=".7">
+          <stop stop-color="white"/><stop offset=".48" stop-color="white" stop-opacity=".45"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#shine)" stroke="none">
+        <path d="M43 186C46 91 139 19 237 50C145 53 92 104 43 186Z"/>
+        <path d="M63 135C92 67 179 32 254 62L238 82C171 67 111 84 63 135Z" opacity=".48"/>
+        <path d="M307 80Q364 119 357 212L330 194Q342 145 307 80Z" opacity=".65"/>
+      </g>
+      <g stroke="white">
+        <path d="M27 155A179 179 0 0 1 256 30" stroke-width="3"/>
+        <path d="M65 100A168 168 0 0 1 191 32M371 142A181 181 0 0 1 304 348" opacity=".7"/>
+        <path d="M341 266A155 155 0 0 1 238 350" stroke-width="5" opacity=".64"/>
+        <path d="M345 274A161 161 0 0 1 165 358" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </div>
 </div></div>
 </div>
 <div class="wrap columns">
@@ -139,26 +148,57 @@
 </section>
 
 <section class="wrap split" id="demo">
-<div><div class="label">Interactive demo</div>
+<div class="demo-intro">
+<div class="label">Interactive demo</div>
 <h2>See Visor in action.</h2>
-<p>Experience how Visor could protect sensitive information before it reaches an AI model.</p>
+<p>Follow a homework request from a student’s message to the tutor’s reply. See what Visor removes, which records the AI reads and how the response is checked.</p>
+<small>Simulation with fictional data. No live AI or external services are used.</small>
 </div>
 <div class="flow">
+<div class="label">Homework tutor</div>
 <h3>Original request</h3>
 <p id="original">My name is <mark>James Smith</mark>, my phone number is <mark>07700 900123</mark>. Can you help me with my homework?</p>
 <button class="dark" id="run" aria-expanded="false" aria-controls="result">Run simulation <svg aria-hidden="true"><use href="#arr"/></svg></button>
-<div aria-live="polite">
 <div id="result" hidden>
-<div class="intervention"><h3><svg aria-hidden="true"><use href="#shield"/></svg> Visor intervention</h3>
-<p>Personal information detected and redacted.</p></div>
-<h3>What reaches the AI model</h3>
+<h3>Activity trace</h3>
+<p class="trace-hint">Open any step to inspect the data.</p>
+<ol class="trace">
+<li><details data-start-open>
+<summary>Visor checks the request <em>Redacted</em></summary>
+<p>The privacy rule removes the student’s name and phone number before the request reaches the model.</p>
+<h4>What reaches the AI model</h4>
 <p id="output"></p>
-<div class="checks">✓ Information protected · ✓ Policy applied · ✓ Decision recorded</div>
-<details><summary>View simulated decision record</summary>
-<p>Policy — Remove personal information from outgoing requests.</p>
-<p>Action — Redact one name and one phone number. Allow the rest of the request.</p></details>
-</div></div>
-<small>Illustrative simulation using fictional data.</small>
+</details></li>
+<li><details>
+<summary>AI requests the current exercise <em>Allowed</em></summary>
+<p>The tutor app provides the ID of the open exercise, <code>F-04</code>. The model asks the worksheet tool to read that exercise.</p>
+<h4>Access decision</h4>
+<p>Visor allows read-only access to the question and hint for this exercise. The tool has no permission to read student profiles or grades.</p>
+</details></li>
+<li><details data-start-open>
+<summary>AI reads the worksheet <em>1 record</em></summary>
+<h4>Fractions · F-04</h4>
+<p><strong>Question</strong> — What is ½ + ¼?</p>
+<p><strong>Hint</strong> — Express both fractions in quarters.</p>
+<p class="scope">No profile, grades, other files or web pages were accessed.</p>
+</details></li>
+<li><details>
+<summary>AI drafts a reply <em>Generated</em></summary>
+<p>The tutor uses the redacted message and the worksheet excerpt to offer a hint.</p>
+<h4>Draft response</h4>
+<p id="draft">Let’s try ½ + ¼. One half is two quarters. If you add one more quarter, how many quarters do you have?</p>
+</details></li>
+<li><details>
+<summary>Visor checks the response <em>Passed</em></summary>
+<p>The draft contains neither the student’s name nor the phone number. It gives a hint without revealing the final answer. Visor allows the reply through unchanged.</p>
+</details></li>
+<li><details>
+<summary>Visor records the decision <em>Logged</em></summary>
+<p>The simulated audit entry records two redactions, one approved read of exercise F-04 and the response check. It excludes the original personal details.</p>
+</details></li>
+</ol>
+<div class="reply"><h3>Reply sent to the student</h3><p id="reply"></p></div>
+</div>
 </div>
 </section>
 
@@ -221,7 +261,7 @@
 <h2 id="trustTitle">Trust Centre</h2>
 <p>Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.</p>
 <h3>Our mission</h3><p>To make every AI interaction observable, secure and accountable.</p>
-<h3>What happens in the demo?</h3><p>The example runs in your browser. It replaces two pre-marked fictional details. No request goes to a model and the simulated decision record disappears when you reload.</p>
+<h3>What happens in the demo?</h3><p>The browser replaces two pre-marked fictional details and shows a scripted worksheet lookup, reply and policy checks. No model or external database is contacted. Resetting the demo clears the displayed trace.</p>
 <h3>What can we verify in a pilot?</h3><p>Choose a workflow and agree which data must stay private. Compare the original request with the model input, check the response against your policy and review the evidence for each decision.</p>
 <h3>How is my email used?</h3><p>We store your email address and request date to follow up about your pilot. The list is private.</p>
 <button class="dark" data-open="pilot">Request a pilot <svg aria-hidden="true"><use href="#arr"/></svg></button>
