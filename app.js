@@ -135,17 +135,3 @@ radar.addEventListener('pointermove', event => {
 });
 radar.addEventListener('pointerleave', settle);
 motion.addEventListener('change', settle);
-
-const snippet = find('#snippet');
-const copyStatus = find('#copied');
-find('#copy-badge').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(snippet.value);
-    copyStatus.textContent = 'HTML copied.';
-  } catch {
-    snippet.focus();
-    snippet.select();
-    copyStatus.textContent = 'HTML selected. Use your device’s Copy command.';
-  }
-};
-find('#embed').addEventListener('close', () => { copyStatus.textContent = ''; });

@@ -43,23 +43,3 @@ The server applies a restrictive content security policy and disallows framing.
 The form records interest without verifying ownership of the address.
 
 Earlier registrations remain separate in the waitlist table. The former early-access page redirects to the pilot dialog.
-
-## Visor Protected badge
-
-The [SVG badge](visor-protected.svg) is a static design preview. It does not
-check a domain, certify compliance or verify live coverage. Use it publicly
-only for workflows where Visor policies are active and decisions can be audited.
-Link it to an accurate explanation of which features are covered and remove
-it if coverage ends.
-
-Copy the SVG to your own site. Replace the example link with your public AI
-governance page and adjust the image path to match the file location.
-
-```html
-<a href="/ai-governance">
-  <img src="/visor-protected.svg" width="256" height="76"
-       alt="Visor Protected — Governed and auditable AI. View coverage.">
-</a>
-```
-
-The badge uses no scripts, tracking or third-party resources.

@@ -187,46 +187,39 @@
 <div class="actions"><button data-open="centre">Explore our Trust Centre <svg aria-hidden="true"><use href="#arr"/></svg></button><button class="dark" data-open="pilot">Request a pilot <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
 </div>
 </div>
-<div class="wrap trust-layout badge-preview" id="badge">
-<figure>
-<img src="visor-protected.svg" width="256" height="76" alt="Visor Protected — Governed and auditable AI">
-<figcaption>Badge preview</figcaption>
-</figure>
-<div>
-<h3>Visor Protected</h3>
-<p>Businesses can display this badge beside a covered AI feature to show customers that policies govern its use and decisions can be audited.</p>
-<div class="badge-tools">
-<a href="visor-protected.svg" download="visor-protected.svg">Download badge <svg aria-hidden="true" class="down"><use href="#arr"/></svg></a>
-<button data-open="embed">Get embed code</button>
-</div>
-</div>
-</div>
+<svg id="badge" xmlns="http://www.w3.org/2000/svg" width="256" height="76" viewBox="0 0 256 76" role="img" aria-labelledby="badge-title">
+  <title id="badge-title">Visor Protected — Governed and auditable AI</title>
+  <defs>
+    <linearGradient id="badge-surface" x2="0.15" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#edf4fc"/>
+    </linearGradient>
+    <linearGradient id="badge-shield" x2=".65" y2="1">
+      <stop stop-color="#7ea3cd"/><stop offset=".45" stop-color="#385b81"/><stop offset="1" stop-color="#132840"/>
+    </linearGradient>
+    <linearGradient id="badge-glass" x2=".1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#b4d2ef"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="254.5" height="74.5" rx="15" fill="url(#badge-surface)" stroke="#97aec6" stroke-width="1.5"/>
+  <path d="M39 10Q50 17 63 18V35Q63 53 39 66Q15 53 15 35V18Q28 17 39 10Z" fill="url(#badge-shield)" stroke="#294461"/>
+  <path d="M39 13Q49 19 60 20V35Q60 51 39 63Q18 51 18 35V20Q29 19 39 13Z" fill="none" stroke="#dfedff" stroke-opacity=".72"/>
+  <path d="M22 26H30L39 42L48 26H56L43 49H35ZM33 26H45L39 37Z" fill="url(#badge-glass)"/>
+  <circle cx="57" cy="53" r="11" fill="#e7f3ff" stroke="#fff" stroke-width="2"/>
+  <path d="M52 53L55.5 56.5L62 49" fill="none" stroke="#234c78" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="79" y="35" font-size="21" font-weight="700" letter-spacing="-.7" fill="#122439">Visor Protected</text>
+    <text x="80" y="54" font-size="12.5" fill="#385775">Governed &amp; auditable AI</text>
+  </g>
+</svg>
 </section>
 </main>
 <footer class="wrap"><a href="#top" class="brand"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>AI Visibility that protects your business.</p><a href="#top">Back to top ↑</a></footer>
-
-<dialog id="embed" aria-labelledby="embedTitle">
-<button class="close" aria-label="Close badge instructions">×</button>
-<div class="label">Badge preview</div>
-<h2 id="embedTitle">Visor Protected</h2>
-<p>This static badge doesn’t verify coverage. Display it only for AI features where Visor policies are active and decisions are auditable.</p>
-<p>Host the SVG on your website. Update the paths below to point to the image and your public page explaining which AI features are covered.</p>
-<label for="snippet">HTML for your website</label>
-<textarea id="snippet" rows="6" readonly spellcheck="false">&lt;a href="/ai-governance"&gt;
-  &lt;img src="/visor-protected.svg"
-       width="256" height="76"
-       alt="Visor Protected — Governed and auditable AI. View coverage."&gt;
-&lt;/a&gt;</textarea>
-<button class="dark" id="copy-badge">Copy HTML</button>
-<small role="status" id="copied"></small>
-</dialog>
 
 <dialog id="centre" aria-labelledby="trustTitle">
 <button class="close" aria-label="Close Trust Centre">×</button>
 <div class="label">Visor</div>
 <h2 id="trustTitle">Trust Centre</h2>
 <p>Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.</p>
-<h3>What does Visor Protected mean?</h3><p>The badge is designed for AI features that use Visor to enforce a business’s policies and record decisions for review. The badge itself is a static image. Check the business’s coverage page for the features and policies it applies to.</p>
 <h3>Our mission</h3><p>To make every AI interaction observable, secure and accountable.</p>
 <h3>What happens in the demo?</h3><p>The example runs in your browser. It replaces two pre-marked fictional details. No request goes to a model and the simulated decision record disappears when you reload.</p>
 <h3>What can we verify in a pilot?</h3><p>Choose a workflow and agree which data must stay private. Compare the original request with the model input, check the response against your policy and review the evidence for each decision.</p>
