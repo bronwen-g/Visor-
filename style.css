@@ -727,3 +727,23 @@ section[tabindex="-1"]:focus{outline:none}
 
 html:has(#access[open]){overflow:hidden;scrollbar-gutter:stable}
 #thanks .dark{margin-top:22px;min-height:46px}
+
+header .brand{flex-direction:column;align-items:flex-start;gap:2px}
+header .brand span{display:flex;align-items:center;gap:7px;color:inherit}
+header .brand small{margin:0;color:#334e68;font:500 12px/1.2 Arial,sans-serif;letter-spacing:-.01em}
+@media(max-width:980px){
+ header .brand small{font-size:11px}
+ header .brand span{gap:4px}
+ header .brand svg{height:29px;width:37px}
+}
+@media(min-width:881px) and (max-width:980px){
+ header .dark svg{display:none}
+}
+@media(max-width:420px){
+ header .dark{padding-inline:10px;font-size:12px}
+ header .dark svg{display:none}
+ #menu{margin-left:2px}
+}
+@media(max-width:360px){
+ header .brand small{max-width:112px}
+}
