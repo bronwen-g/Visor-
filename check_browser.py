@@ -159,6 +159,13 @@ def exercise(browser, base, width):
     t.fill('#industry-name','Education')
     click('#access form button')
     t.wait_for_selector('#thanks')
+    click('#thanks button')
+    t.wait_for_selector('#access', state='hidden')
+    click('header [data-open]')
+    t.wait_for_selector('#join')
+    click('#access .close')
+    click('a[href="#demo"]')
+    t.wait_for_url(base+'#demo')
     assert not errors,errors
     print(width,'passed',flush=True)
     t.close()

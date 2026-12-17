@@ -717,10 +717,13 @@ section[tabindex="-1"]:focus{outline:none}
 .wait-fields label{margin:0;font-size:14px;font-weight:600}
 .wait-fields input{padding:12px;border-radius:9px;border-color:#879bad;background:#fafcff}
 #access #notice{margin-top:14px;text-align:center}
-#access .close{background:white;border-radius:50%;right:10px;top:8px}
+#access .close{z-index:2;background:white;border-radius:50%;right:10px;top:8px}
 @media(max-width:520px){
  .wait-fields{grid-template-columns:1fr;gap:12px;margin:17px 0}
  #access .close{position:sticky;float:right;top:0;margin:-10px -10px 0 0}
  #access p{font-size:14px}
  #access h3{margin-top:15px}
 }
+
+html:has(#access[open]){overflow:hidden;scrollbar-gutter:stable}
+#thanks .dark{margin-top:22px;min-height:46px}

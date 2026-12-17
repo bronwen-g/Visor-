@@ -57,6 +57,13 @@ document.querySelectorAll('[data-open]').forEach(button => {
 document.querySelectorAll('.close').forEach(button => {
   button.onclick = () => button.closest('dialog').close();
 });
+const waitlistDialog = find('#access');
+waitlistDialog.addEventListener('close', () => {
+  if (find('#thanks').hidden) return;
+  find('#thanks').hidden = true;
+  find('#join').hidden = false;
+  waitlistDialog.setAttribute('aria-labelledby', 'accessTitle');
+});
 if (location.hash === '#access') {
   history.replaceState(null, '', location.pathname + location.search);
   openPanel('access');
