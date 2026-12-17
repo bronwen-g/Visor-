@@ -6,7 +6,7 @@ from pathlib import Path
 
 file = Path(__file__).with_name('governance-report.pdf')
 c=Canvas(str(file),pagesize=A4)
-c.setTitle('Visor | Illustrative AI governance report | June 2026')
+c.setTitle('Visor | Illustrative AI governance report | December 2026')
 c.setAuthor('Visor — Fictional example')
 navy='#0d2239'
 grey='#42596e'
@@ -41,7 +41,7 @@ def table(y,cols,headers,rows):
         for x,val in zip(cols,row):
             text(x,y+48+i*30,val,10,navy)
         box(44,y+57+i*30,507,.6,line)
-start(1,'AI governance report','Northbank Learning    /    1–30 June 2026    /    Sample PV-2026-006')
+start(1,'AI governance report','Northbank Learning    /    1–31 December 2026    /    Sample PV-2026-006')
 heading(211,'Executive summary')
 text(44,238,'The application logged 100,000 expected interactions. Three missing decisions were masked',11,grey)
 text(44,255,'by duplicate records. Investigate the gaps and keep the 2.4 release candidate on hold.',11,grey)
@@ -58,19 +58,19 @@ text(44,686,'IN-01 removed personal details from 1,240 requests. OUT-02 blocked 
 text(44,703,'contact details. ACC-03 restricted 12 attempted reads outside the current task. Policies can',11,grey)
 text(44,720,'apply to the same interaction, so these counts must not be added to estimate unique events.',11,grey)
 c.showPage()
-start(2,'Controls and open actions','Northbank Learning    /    Review date 1 July 2026    /    Sample PV-2026-006')
+start(2,'Controls and open actions','Northbank Learning    /    Review date 1 January 2027    /    Sample PV-2026-006')
 heading(214,'Example decision  /  NB-1042')
-text(44,240,'12 June 2026, 09:32 UTC   ·   /tutor   ·   Release 2.3',11,teal,True)
+text(44,240,'12 December 2026, 09:32 UTC   ·   /tutor   ·   Release 2.3',11,teal,True)
 text(44,267,'IN-01 redacted a name and telephone number. ACC-03 allowed read-only access to the',11,grey)
 text(44,284,'current assessment summary. OUT-02 cleared the response. No raw prompt is reproduced.',11,grey)
 heading(337,'Regression tests  /  OUT-02')
 table(356,[54,165,292,374],['DATE','RELEASE','PASSED','DECISION'],[
-('3 June','2.3','20 / 20','Passed'),('28 June','2.4 candidate','19 / 20','Hold release')])
+('3 December','2.3','20 / 20','Passed'),('28 December','2.4 candidate','19 / 20','Hold release')])
 text(44,476,'After a tutor prompt change, one test returned a fictional phone number. The candidate',11,grey)
 text(44,493,'remains outside the monitored release. Fix the prompt and rerun all 20 checks.',11,grey)
 heading(545,'Outstanding actions')
 table(564,[54,136,350,483],['REFERENCE','FOLLOW-UP','OWNER','DUE'],[
-('NB-1842','Compare application and gateway IDs','Platform lead','3 July'),('NB-5237','Review the retry and first attempt','Integration lead','3 July'),('NB-9718','Reconcile the export window','Data lead','4 July'),('OUT-02','Fix prompt and rerun response tests','QA lead','5 July')])
+('NB-1842','Compare application and gateway IDs','Platform lead','3 Jan 2027'),('NB-5237','Review the retry and first attempt','Integration lead','3 Jan 2027'),('NB-9718','Reconcile the export window','Data lead','4 Jan 2027'),('OUT-02','Fix prompt and rerun response tests','QA lead','5 Jan 2027')])
 text(44,749,'All dates, controls, findings and owners are fictional. This report does not certify compliance.',10,grey)
 c.showPage()
 c.save()

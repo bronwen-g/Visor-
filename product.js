@@ -209,9 +209,9 @@ function setupControlCentre() {
 if ($('risks')) setupControlCentre();
 
 const routes = [
-  ['Tutor','/tutor','NB-1842','04 Jun · 09:14','The app logged a request, but no decision matches its ID. Compare the app and gateway logs for a missing ID.'],
-  ['Results','/results','NB-5237','13 Jun · 14:02','A retry was logged. Check whether its decision was attached to the first attempt.'],
-  ['Feedback','/feedback','NB-9718','26 Jun · 11:46','No decision is present in the export. Check the export window and reconcile the source log.']
+  ['Tutor','/tutor','NB-1842','04 Dec · 09:14','The app logged a request, but no decision matches its ID. Compare the app and gateway logs for a missing ID.'],
+  ['Results','/results','NB-5237','13 Dec · 14:02','A retry was logged. Check whether its decision was attached to the first attempt.'],
+  ['Feedback','/feedback','NB-9718','26 Dec · 11:46','No decision is present in the export. Check the export window and reconcile the source log.']
 ];
 if ($('industry')) {
   const modeButtons = document.querySelectorAll('.switch button');
@@ -246,7 +246,8 @@ if ($('industry')) {
   motion.addEventListener('change',()=>animate(motion.matches));
 
   // Split each route's monthly totals into daily amounts without losing units.
-  const weights=[33,39,36,45,42,14,12,38,41,51,40,46,17,12,41,47,45,55,51,21,16,47,51,56,49,52,22,18,54,61];
+  const weights=[39,36,45,42,14,12,38,41,51,40,46,17,12,41,47,45,55,51,21,16,47,51,56,49,18,15,14,22,54,61,48];
+  const intervals=weights.length-1;
   const sum=values=>values.reduce((a,b)=>a+b,0);
   function distribute(total,pattern){
     const scale=total/sum(pattern);
@@ -263,7 +264,7 @@ if ($('industry')) {
     data:distribute(kb,weights.map((w,j)=>w*(1+((j*13+i*3)%19)/17)))
   }));
   // Both charts use the same daily request counts.
-  const points=weights.map((_,i)=>[i*20,150-sum(traffic.map(r=>r.requests[i]))/40]);
+  const points=weights.map((_,i)=>[580*i/intervals,150-sum(traffic.map(r=>r.requests[i]))/40]);
   const line='M'+points.map(p=>p.join(',')).join(' L');
   $('mini-line').setAttribute('d',line);
   $('mini-area').setAttribute('d',line+' L580 150H0Z');
@@ -272,10 +273,10 @@ if ($('industry')) {
   let metric=0, series, maximum;
   function inspectDay(){
     const i=Number($('day').value)-1;
-    const value=i+1+' Jun · '+fmt(series[i])+(metric?' kB protected':' requests');
+    const value=i+1+' Dec · '+fmt(series[i])+(metric?' kB protected':' requests');
     $('daily').textContent=value;
     $('day').setAttribute('aria-valuetext',value);
-    $('cursor').style.left=i*100/29+'%';
+    $('cursor').style.left=i*100/intervals+'%';
     $('cursor').style.top=(1-series[i]/maximum)*100+'%';
   }
   function dashboard(){
@@ -326,7 +327,7 @@ if ($('industry')) {
     const step=metric?10:100;
     maximum=Math.ceil(Math.max(...series)/(4*step))*4*step;
     $('scale').innerHTML=[4,3,2,1,0].map(i=>'<span>'+fmt(maximum*i/4)+'</span>').join('');
-    const path='M'+series.map((n,i)=>[600*i/29,200*(1-n/maximum)].join(',')).join(' L');
+    const path='M'+series.map((n,i)=>[600*i/intervals,200*(1-n/maximum)].join(',')).join(' L');
     $('trend').setAttribute('d',path);
     $('area').setAttribute('d',path+' L600 200H0Z');
     revealChart();
@@ -337,7 +338,7 @@ if ($('industry')) {
   $('day').oninput=inspectDay;
   $('day').onpointermove=e=>{
     if(e.pointerType==='mouse'&&!e.buttons){
-      $('day').value=1+29*e.offsetX/e.currentTarget.clientWidth;
+      $('day').value=1+intervals*e.offsetX/e.currentTarget.clientWidth;
       inspectDay();
     }
   };
@@ -345,7 +346,7 @@ if ($('industry')) {
   $('reset-demo').addEventListener('click', () => {
     $('activity').open = $('breakdown').open = $('reconcile').open = false;
     $('route').selectedIndex = metric = 0;
-    $('day').value = 30;
+    $('day').value = weights.length;
     dashboard();
   });
 

@@ -10,14 +10,14 @@
 <div class="rail"><svg class="glass-mark" viewBox="0 0 200 150"><use href="#v"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><svg><use href="#shield"/></svg><svg><use href="#data"/></svg><svg><use href="#controls"/></svg></div>
 <div class="workspace">
 <div class="crumb">Northbank Learning <i>/</i> Governance <em>Sample data</em></div>
-<div class="summary-title">Control centre <small>1–30 Jun 2026</small></div>
+<div class="summary-title">Control centre <small>1–31 Dec 2026</small></div>
 <div class="numbers"><div>Governance coverage<b>99.997%</b></div><div>Active risks<b id="mini-risks">3</b></div><div>Interventions<b id="mini-actions">1,290</b></div></div>
 <div class="spark-label">Daily AI requests</div>
 <div class="spark"><div>6k<br>4k<br>2k<br>0</div>
 <svg viewBox="0 0 580 150" preserveAspectRatio="none"><defs><linearGradient id="skyfill" x2="0" y2="1"><stop stop-color="#4367ff" stop-opacity=".29"/><stop offset="1" stop-color="#4367ff" stop-opacity=".015"/></linearGradient></defs>
 <path d="M0 1H580M0 50H580M0 100H580M0 150H580" stroke="#e4eaf2" stroke-width="1"/>
 <path id="mini-area" fill="url(#skyfill)" stroke="none"/><path id="mini-line" stroke-width="3.5" stroke="#475df4" /></svg></div>
-<div class="dates"><span>1 Jun</span><span>8 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
+<div class="dates"><span>1 Dec</span><span>8 Dec</span><span>15 Dec</span><span>22 Dec</span><span>31 Dec</span></div>
 <div class="mini-row">Average response time <b>2m 14s</b></div><div class="mini-row">Unresolved incidents <b id="mini-incidents">3</b></div>
 </div></div>
 <div class="notice" aria-hidden="true"><svg><use href="#shield"/></svg><div><b>Sensitive request blocked</b>Personal data kept out of the AI model</div></div>
@@ -92,7 +92,7 @@
 <p>Visor connects every material risk to an accountable owner, a defined response and the ability to intervene.</p>
 <div class="flow console">
 <div class="toolbar overview">
-<div><h3>Northbank Learning</h3><small>Simulation using fictional data · June 2026</small></div>
+<div><h3>Northbank Learning</h3><small>Simulation using fictional data · December 2026</small></div>
 <button id="reset-demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></svg>Reset demo</button>
 </div>
 <div class="metrics">
@@ -146,12 +146,12 @@
 <output id="daily" for="day"></output>
 <div class="plot"><div id="scale"></div>
 <div class="graph"><svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#28ada5" stop-opacity=".22"/><stop offset="1" stop-color="#28ada5" stop-opacity=".015"/></linearGradient></defs><path id="area" fill="url(#wash)" stroke="none"/><path id="trend" vector-effect="non-scaling-stroke"/></svg>
-<i id="cursor"></i><input type="range" id="day" min="1" max="30" value="30" aria-label="Day in June"></div></div>
-<div class="axis"><span>1 Jun</span><span>8 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
+<i id="cursor"></i><input type="range" id="day" min="1" max="31" value="31" aria-label="Day in December"></div></div>
+<div class="axis"><span>1 Dec</span><span>8 Dec</span><span>15 Dec</span><span>22 Dec</span><span>31 Dec</span></div>
 <small>Protected data measures how much content Visor removed from requests before forwarding them to the AI provider.</small>
 <details id="breakdown"><summary>Explore daily figures</summary>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Daily figures for June">
-<table><thead><tr><th>June</th><th>Requests</th><th>Protected (kB)</th></tr></thead><tbody></tbody></table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Daily figures for December">
+<table><thead><tr><th>December</th><th>Requests</th><th>Protected (kB)</th></tr></thead><tbody></tbody></table>
 </div></details></div>
 <div class="audit" id="evidence-review"><h3>Evidence review</h3>
 <dl><dt>Governance records</dt><dd id="records"></dd><dt>Unique verified interactions</dt><dd id="unique"></dd><dt>Duplicate records</dt><dd id="duplicates"></dd><dt>Unaccounted interactions</dt><dd id="missing"></dd></dl>

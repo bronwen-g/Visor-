@@ -185,7 +185,9 @@ def exercise(browser, base, width):
     assert t.inner_text('#interventions')=='1,290'
 
     click('#activity > summary')
-    assert t.locator('#breakdown tbody tr').count()==30
+    assert 'Simulation using fictional data · December 2026' in t.inner_text('.overview')
+    assert t.input_value('#day')=='31'
+    assert t.locator('#breakdown tbody tr').count()==31
     assert t.locator('#gaps details').count()==3
     for summary in t.locator('#problem summary, #breakdown summary, #reconcile summary, '
                              '#gaps summary, #testing summary, #reporting summary').all():
@@ -194,13 +196,15 @@ def exercise(browser, base, width):
     for i,total in enumerate(['100,000','60,000','25,000','15,000']):
         t.select_option('#route',index=i)
         assert t.inner_text('#volume')==total
+        daily=t.locator('#breakdown tbody td:first-of-type').all_inner_texts()
+        assert sum(int(value.replace(',','')) for value in daily)==int(total.replace(',',''))
         assert t.locator('#gaps details').count()==(1 if i else 3)
         for metric in t.locator('.chart-tabs button').all():
             metric.click()
             t.press('#day','Home')
-            assert '1 Jun' in t.inner_text('#daily')
+            assert '1 Dec' in t.inner_text('#daily')
             t.press('#day','End')
-            assert '30 Jun' in t.inner_text('#daily')
+            assert '31 Dec' in t.inner_text('#daily')
             layout()
     for path in ['home','verification']:
         if path=='verification':
