@@ -8,7 +8,11 @@ This website was created to visualise the idea behind Visor and show how the pla
 
 Run `python3 server.py` with Python 3.10 or newer and open http://localhost:3000/.
 The AI policy demo is simulated. The pilot form makes a real same-origin
-POST to `/pilot`. No email is sent automatically.
+POST to `/pilot`. No email is sent automatically. The development server binds to
+loopback by default. Only set `HOST=0.0.0.0` for a controlled preview.
+
+Run `python3 -m unittest -v` for the offline server tests. They use a temporary
+database and do not need live signups.
 
 ## Pilot requests and previous early access signups
 
@@ -27,5 +31,15 @@ on that volume outside the repository. Use a production WSGI server such as
 Gunicorn (`gunicorn server:application`) behind HTTPS with request rate limits.
 The bundled server is for development and private previews. Back up the database
 privately and remove addresses when no longer needed.
+
+The application accepts same-origin JSON requests up to 1 KiB. The two forms
+share a per-process rate limit of ten submissions per peer, replenishing one
+every six seconds. The app uses the immediate network peer and ignores forwarded
+IP headers. At a reverse proxy, configure per-client limits there and ensure
+the WSGI server receives the correct client address from trusted proxies only.
+Enforce HTTPS and HSTS at the TLS terminator. Set request timeouts and body
+size limits there as well. Keep email addresses and request bodies out of logs.
+The server applies a restrictive content security policy and disallows framing.
+The form records interest without verifying ownership of the address.
 
 Earlier registrations remain separate in the waitlist table. The former early-access page redirects to the pilot dialog.

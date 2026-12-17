@@ -1,84 +1,155 @@
-"""Serve Visor and accept write-only early access registrations."""
+"""Small WSGI site with a write-only pilot form."""
 import json
 import os
 import re
 import sqlite3
+from collections import OrderedDict
 from contextlib import closing
 from pathlib import Path
-from wsgiref.simple_server import make_server, WSGIRequestHandler
+from threading import Lock
+from time import monotonic
+from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.getenv('VISOR_DATA_DIR', ROOT.parent / 'visor-data')).resolve()
+DATA = Path(os.getenv("VISOR_DATA_DIR", ROOT.parent / "visor-data")).resolve()
 if DATA.is_relative_to(ROOT):
-    raise RuntimeError('Keep registrations outside the website directory')
+    raise RuntimeError("Keep registrations outside the website directory")
 DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
-DB = DATA / 'waitlist.sqlite3'
+DB = DATA / "waitlist.sqlite3"
+if DB.is_symlink():
+    raise RuntimeError("Use a regular file for registrations")
 DB.touch(mode=0o600, exist_ok=True)
+DB.chmod(0o600)
 with closing(sqlite3.connect(DB)) as db:
-    db.execute('''CREATE TABLE IF NOT EXISTS waitlist (
-        email TEXT PRIMARY KEY COLLATE NOCASE,
-        joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    )''')
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS waitlist (
+            email TEXT PRIMARY KEY COLLATE NOCASE,
+            joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE TABLE IF NOT EXISTS pilots (
+            email TEXT PRIMARY KEY COLLATE NOCASE,
+            requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+    """)
 
-    db.execute('''CREATE TABLE IF NOT EXISTS pilots (
-        email TEXT PRIMARY KEY COLLATE NOCASE,
-        requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    )''')
+FILES = {
+    "/": "text/html; charset=utf-8",
+    "/index.html": "text/html; charset=utf-8",
+    "/early-access.html": "text/html; charset=utf-8",
+    "/style.css": "text/css",
+    "/app.js": "text/javascript",
+    "/signup.js": "text/javascript",
+    "/landscape.webp": "image/webp",
+}
+INSERTS = {
+    "/pilot": "INSERT INTO pilots(email) VALUES (?) ON CONFLICT(email) DO NOTHING",
+    "/signup": "INSERT INTO waitlist(email) VALUES (?) ON CONFLICT(email) DO NOTHING",
+}
+SECURITY_HEADERS = [
+    ("Content-Security-Policy",
+     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+     "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
+    ("X-Frame-Options", "DENY"),
+    ("X-Content-Type-Options", "nosniff"),
+    ("Referrer-Policy", "no-referrer"),
+    ("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()"),
+    ("Cross-Origin-Resource-Policy", "same-origin"),
+    ("Cross-Origin-Opener-Policy", "same-origin"),
+]
+LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+EMAIL = re.compile(r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@" + LABEL + r"(?:\." + LABEL + r")+")
 
-FILES = {'index.html': 'text/html', 'early-access.html': 'text/html',
-         'style.css': 'text/css', 'app.js': 'text/javascript',
-         'signup.js': 'text/javascript', 'landscape.webp': 'image/webp'}
-LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
-EMAIL = re.compile(r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@" + LABEL + r'(?:\.' + LABEL + r')+')
+
+class RateLimit:
+    """Bounded, per-process token buckets. Multi-worker hosts also need edge limits."""
+
+    def __init__(self):
+        self.peers = OrderedDict()
+        self.lock = Lock()
+
+    def allow(self, peer):
+        with self.lock:
+            now = monotonic()
+            tokens, last = self.peers.pop(peer, (10, now))
+            tokens = min(10, tokens + (now - last) / 6)
+            allowed = tokens >= 1
+            self.peers[peer] = (tokens - int(allowed), now)
+            if len(self.peers) > 4096:
+                self.peers.popitem(last=False)
+            return allowed
+
+
+limit = RateLimit()
 
 
 def register(env):
-    if env.get('CONTENT_TYPE', '').split(';')[0] != 'application/json':
-        return '415 Unsupported Media Type'
+    # Only accept JSON from this page. Never trust client-supplied forwarding headers.
+    if env.get("HTTP_SEC_FETCH_SITE", "same-origin") != "same-origin":
+        return "403 Forbidden"
+    if not limit.allow(env.get("REMOTE_ADDR", "unknown")):
+        return "429 Too Many Requests"
+    if env.get("CONTENT_TYPE", "").partition(";")[0].strip().lower() != "application/json":
+        return "415 Unsupported Media Type"
     try:
-        length = int(env.get('CONTENT_LENGTH', ''))
-        if not 0 < length <= 1024:
-            return '413 Payload Too Large'
-        address = json.loads(env['wsgi.input'].read(length))['email'].strip().lower()
-        local = address.partition('@')[0]
-        if (len(address) > 254 or not EMAIL.fullmatch(address) or
-                local.startswith('.') or local.endswith('.') or '..' in local):
-            return '400 Bad Request'
-    except (ValueError, KeyError, AttributeError, TypeError, RecursionError):
-        return '400 Bad Request'
+        length = int(env.get("CONTENT_LENGTH", ""))
+        if length > 1024:
+            return "413 Payload Too Large"
+        if length <= 0:
+            return "400 Bad Request"
+        payload = json.loads(env["wsgi.input"].read(length).decode("utf-8"))
+    except (ValueError, RecursionError):
+        return "400 Bad Request"
+    if not isinstance(payload, dict) or payload.keys() != {"email"}:
+        return "400 Bad Request"
+    if not isinstance(payload["email"], str) or not payload["email"].isascii():
+        return "400 Bad Request"
+    address = payload["email"].strip(" ").lower()
+    local = address.partition("@")[0]
+    if (len(address) > 254 or not EMAIL.fullmatch(address)
+            or local.startswith(".") or local.endswith(".") or ".." in local):
+        return "400 Bad Request"
     try:
-        with closing(sqlite3.connect(DB)) as db, db:
-            statement = ('INSERT INTO pilots(email) VALUES (?) ON CONFLICT(email) DO NOTHING'
-                         if env['PATH_INFO'] == '/pilot' else
-                         'INSERT INTO waitlist(email) VALUES (?) ON CONFLICT(email) DO NOTHING')
-            db.execute(statement, (address,))
+        with closing(sqlite3.connect(DB, timeout=3)) as db, db:
+            db.execute(INSERTS[env["PATH_INFO"]], (address,))
     except sqlite3.Error:
-        return '503 Service Unavailable'
-    return '200 OK'
+        return "503 Service Unavailable"
+    return "200 OK"
 
 
 def application(env, start_response):
-    method = env['REQUEST_METHOD']
-    path = env['PATH_INFO']
-    status, mime, body = '404 Not Found', 'text/plain', b''
-    if path in ('/signup', '/pilot') and method == 'POST':
+    method, path = env["REQUEST_METHOD"], env["PATH_INFO"]
+    status, mime, body = "404 Not Found", "text/plain", b""
+    headers = SECURITY_HEADERS.copy()
+    if env.get("wsgi.url_scheme") == "https":
+        headers.append(("Strict-Transport-Security", "max-age=31536000"))
+    if path in INSERTS and method == "POST":
         status = register(env)
-        mime, body = 'application/json', json.dumps(status == '200 OK').encode()
-    elif method in ('GET', 'HEAD'):
-        name = path[1:] or 'index.html'
-        if name in FILES:
-            status, mime, body = '200 OK', FILES[name], (ROOT / name).read_bytes()
-    start_response(status, [('Content-Type', mime), ('Content-Length', str(len(body))),
-                            ('Cache-Control', 'no-store'), ('X-Content-Type-Options', 'nosniff'),
-                            ('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'")])
-    return [b'' if method == 'HEAD' else body]
+        mime = "application/json"
+        body = json.dumps(status == "200 OK").encode()
+        if status.startswith("429"):
+            headers.append(("Retry-After", "6"))
+    elif path in FILES and method in ("GET", "HEAD"):
+        name = path[1:] or "index.html"
+        status, mime, body = "200 OK", FILES[path], (ROOT / name).read_bytes()
+    headers.extend([
+        ("Content-Type", mime),
+        ("Content-Length", str(len(body))),
+        ("Cache-Control", "no-cache" if path in FILES else "no-store"),
+    ])
+    start_response(status, headers)
+    return [b"" if method == "HEAD" else body]
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     class Handler(WSGIRequestHandler):
+        timeout = 10
+        server_version = "Visor"
+        sys_version = ""
+
         def log_request(self, *args):
             pass
 
-    with make_server('0.0.0.0', int(os.getenv('PORT', '3000')), application,
+    host = os.getenv("HOST", "127.0.0.1")
+    with make_server(host, int(os.getenv("PORT", "3000")), application,
                      handler_class=Handler) as server:
         server.serve_forever()

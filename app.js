@@ -5,10 +5,24 @@ function toggleMenu(open) {
   menu.textContent = open ? '×' : '☰';
   find('nav').classList.toggle('open', open);
 }
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+menu.onclick = () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  toggleMenu(open);
+  if (open) find('nav a').focus({preventScroll: true});
+};
 find('nav').onclick = () => toggleMenu(false);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') toggleMenu(false);
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('nav, #menu')) toggleMenu(false);
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('nav, #menu')) toggleMenu(false);
 });
 
 function openPanel(id) {
