@@ -2,7 +2,7 @@ const find = selector => document.querySelector(selector);
 const menu = find("#menu");
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? '×' : '☰';
+  menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
   find('nav').classList.toggle('open', open);
 }
 menu.onclick = () => {
@@ -10,7 +10,18 @@ menu.onclick = () => {
   toggleMenu(open);
   if (open) find('nav a').focus({preventScroll: true});
 };
-find('nav').onclick = () => toggleMenu(false);
+find('nav').onclick = event => {
+  const link=event.target.closest('a');
+  if(!link) return;
+  toggleMenu(false);
+  if(link.pathname===location.pathname && link.hash){
+    const destination=document.getElementById(link.hash.slice(1));
+    if(destination){
+      destination.tabIndex=-1;
+      destination.focus({preventScroll:true});
+    }
+  }
+};
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     toggleMenu(false);
@@ -46,36 +57,15 @@ document.querySelectorAll('[data-open]').forEach(button => {
 document.querySelectorAll('.close').forEach(button => {
   button.onclick = () => button.closest('dialog').close();
 });
-if (location.hash === '#pilot') {
+if (location.hash === '#access') {
   history.replaceState(null, '', location.pathname + location.search);
-  openPanel('pilot');
+  openPanel('access');
 }
-
-const run = find('#run');
-const result = find('#result');
-run.onclick = () => {
-  const show = result.hidden;
-  if (show) {
-    const copy = find('#original').cloneNode(true);
-    copy.querySelectorAll('mark').forEach(part => { part.textContent = '[REDACTED]'; });
-    find('#output').replaceChildren(...copy.childNodes);
-  }
-  result.hidden = !show;
-  find('#reply').textContent = show ? find('#draft').textContent : '';
-  result.querySelectorAll('details').forEach(step => {
-    step.open = step.hasAttribute('data-start-open');
-  });
-  run.firstChild.textContent = show ? 'Reset simulation ' : 'Run simulation ';
-  run.setAttribute('aria-expanded', String(show));
-  if (show && result.getBoundingClientRect().bottom > innerHeight) {
-    run.scrollIntoView({block: 'start'});
-  }
-};
 
 // Anchor the desktop highlight to the actual link bounds, including at zoom.
 const nav = find('#links');
 const pill = find('.glide');
-const desktop = matchMedia('(min-width: 741px)');
+const desktop = matchMedia('(min-width: 881px)');
 function highlight(link) {
   if (!desktop.matches || !link) {
     nav.classList.remove('tracking');
@@ -113,6 +103,7 @@ document.querySelectorAll('.dark:not([type="submit"])').forEach(button => {
   motion.addEventListener('change', reset);
 });
 
+if (find(".optic")) {
 // Tilt the glass with pointer velocity and settle back as movement stops.
 const optic = find('.optic');
 const glass = optic.querySelector('.lens');
@@ -138,3 +129,66 @@ optic.addEventListener('pointermove', event => {
 });
 optic.addEventListener('pointerleave', settle);
 motion.addEventListener('change', settle);
+}
+
+// Keep the header legible without obscuring fragment destinations.
+const masthead=find('#masthead');
+function syncHeader(){masthead.classList.toggle('scrolled',scrollY>8);}
+syncHeader();
+window.addEventListener('scroll',syncHeader,{passive:true});
+desktop.addEventListener('change',()=>toggleMenu(false));
+const navLinks=[...nav.querySelectorAll('a')];
+navLinks.forEach(link=>{
+  if(link.pathname===location.pathname && !link.hash)link.setAttribute('aria-current','page');
+});
+nav.addEventListener('keydown',event=>{
+  const current=navLinks.indexOf(event.target);
+  if(current<0 || event.altKey || event.ctrlKey || event.metaKey)return;
+  const keys=desktop.matches?['ArrowLeft','ArrowRight']:['ArrowUp','ArrowDown'];
+  const destination={
+    [keys[0]]:(current+navLinks.length-1)%navLinks.length,
+    [keys[1]]:(current+1)%navLinks.length,
+    Home:0,End:navLinks.length-1
+  }[event.key];
+  if(typeof destination==='number'){
+    event.preventDefault();
+    navLinks[destination].focus();
+  }
+});
+
+// Metric descriptions appear on focus, hover or tap and stay in the viewport.
+let currentHint, pinned=false;
+function closeHint(){
+  if(currentHint)currentHint.nextElementSibling.hidden=true;
+  currentHint=null;
+  pinned=false;
+}
+function showHint(button){
+  if(currentHint!==button)closeHint();
+  currentHint=button;
+  const tip=button.nextElementSibling;
+  tip.hidden=false;
+  const box=button.getBoundingClientRect();
+  const x=Math.min(innerWidth-tip.offsetWidth-12,Math.max(12,box.left));
+  const above=box.top-tip.offsetHeight-8;
+  tip.style.left=x+'px';
+  tip.style.top=(above>masthead.offsetHeight?above:box.bottom+8)+'px';
+}
+document.querySelectorAll('.hint').forEach(button=>{
+  button.onfocus=()=>showHint(button);
+  button.onblur=()=>{if(currentHint===button)closeHint();};
+  button.onclick=()=>{
+    if(currentHint===button&&pinned)closeHint();
+    else {showHint(button);pinned=true;}
+  };
+  button.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)showHint(button);};
+  button.parentElement.onpointerleave=()=>{
+    if(currentHint===button&&!pinned&&!button.matches(':focus-visible'))closeHint();
+  };
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHint();});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hint,[role=tooltip]'))closeHint();});
+window.addEventListener('resize',closeHint);
+window.addEventListener('scroll',()=>{
+  if(currentHint)showHint(currentHint);
+},{passive:true});

@@ -1,0 +1,139 @@
+<div class="sky"><section class="hero wrap">
+<div class="copy">
+<div class="label"><strong>Pre-launch</strong> AI governance &amp; security</div>
+<h1>Make AI<br>transparent.<br>Protect your<br>business.</h1>
+<p>Visor gives your business visibility and control over its AI interactions. Protect sensitive information, identify risks and demonstrate that your safeguards are working.</p>
+<div class="actions"><a class="dark" href="#demo">Explore the interactive demo <svg class="forward"><use href="#arr"/></svg></a><button data-open="access">Join the waitlist <svg><use href="#arr"/></svg></button></div>
+</div>
+<a class="preview" href="#coverage" aria-label="Explore the illustrative governance dashboard">
+<div class="window" aria-hidden="true">
+<div class="rail"><svg class="glass-mark" viewBox="0 0 200 150"><use href="#v"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><svg><use href="#shield"/></svg><svg><use href="#data"/></svg><svg><use href="#controls"/></svg></div>
+<div class="workspace">
+<div class="crumb">Northbank Learning <i>/</i> Governance <em>Sample data</em></div>
+<div class="summary-title">Overview <small>1–30 Jun 2026</small></div>
+<div class="numbers"><div>AI requests<b>100,000</b></div><div>Data protected<b>6.4 MB</b></div><div>Coverage<b>99.997%</b></div></div>
+<div class="spark"><div>6k<br>4k<br>2k<br>0</div>
+<svg viewBox="0 0 580 150" preserveAspectRatio="none"><defs><linearGradient id="skyfill" x2="0" y2="1"><stop stop-color="#4367ff" stop-opacity=".29"/><stop offset="1" stop-color="#4367ff" stop-opacity=".015"/></linearGradient></defs>
+<path d="M0 1H580M0 50H580M0 100H580M0 150H580" stroke="#e4eaf2" stroke-width="1"/>
+<path id="mini-area" fill="url(#skyfill)" stroke="none"/><path id="mini-line" stroke-width="3.5" stroke="#475df4" /></svg></div>
+<div class="dates"><span>1 Jun</span><span>8 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
+<div class="mini-row">Requests redacted <b>1,240</b></div><div class="mini-row">Replies blocked <b>37</b></div>
+</div></div>
+<div class="notice" aria-hidden="true"><svg><use href="#shield"/></svg><div><b>Personal data protected</b>2 fields redacted before model access</div></div>
+</a>
+</section></div>
+<section class="wrap duo band" id="problem">
+<div><div class="label">The problem</div><h2>Do you know what your AI is doing?</h2>
+<p>Every AI interaction introduces potential risk. Sensitive information can be exposed, inappropriate responses can reach users and internal policies can go unenforced.</p>
+<details><summary>Why does visibility matter?</summary><p>As AI becomes embedded in your business, understanding what happens during each interaction becomes increasingly important.</p><p>When a customer, auditor or stakeholder asks how your AI is being governed, can you provide the evidence?</p></details></div>
+<ol class="questions"><li>What information is being shared with AI?</li><li>What is your AI communicating to users?</li><li>Are your governance policies being enforced?</li><li>Can you prove your safeguards are working?</li></ol>
+</section>
+<section class="tint" id="product"><div class="wrap band">
+<div class="duo"><div><div class="label">How Visor works</div><h2>One integration. Continuous oversight.</h2>
+<p class="lead">Visor is designed to sit between your applications and AI providers, inspecting interactions in both directions and applying your organisation’s governance policies.</p>
+<a class="link" href="integrations.html">Connect to existing systems →</a>
+</div><div class="journey">
+<div class="diagram" aria-hidden="true">
+<div class="end"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h1m3 0h1M8 13l-2 2 2 2m8-4 2 2-2 2"/></svg><b>Application</b></div>
+<div class="wire"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 21H100M0 43H100"/><path d="M46 15l8 6-8 6m8 10-8 6 8 6"/></svg></div>{{optic}}<div class="wire"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 21H100M0 43H100"/><path d="M46 15l8 6-8 6m8 10-8 6 8 6"/></svg></div>
+<div class="end"><svg><use href="#ai"/></svg><b>AI model</b></div>
+<i class="packet"></i></div>
+<div class="phase"><button id="play" aria-label="Pause illustration"></button><span id="step">01 / 07</span><span id="stage">Application sends a request</span></div>
+<p class="sr">The application sends a request through Visor. Visor inspects it, protects sensitive data and forwards it to the AI model. Visor checks the reply, records the decision and returns the response.</p>
+</div>
+</div><div class="pillars">
+<article><svg><use href="#eye"/></svg><h3>Observe</h3><p>Understand how AI is being used across your business. Identify unusual activity, emerging risks and gaps in monitoring.</p></article>
+<article><svg><use href="#shield"/></svg><h3>Protect</h3><p>Detect sensitive information and intercept potentially harmful interactions before they reach their destination.</p></article>
+<article><svg><use href="#controls"/></svg><h3>Govern</h3><p>Apply consistent policies across your connected AI models, applications and services.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5m-11 6 3 3 5-6"/></svg><h3>Prove</h3><p>Maintain a clear record of governance decisions, interventions and unresolved risks. Give stakeholders evidence they can understand and review.</p></article>
+</div></div></section>
+<section class="wrap band" id="demo">
+<div class="label">Interactive demo</div><h2>See what your AI sees.</h2>
+<p>Discover how Visor can protect sensitive information during an everyday AI interaction.</p>
+<div class="flow simulator">
+<div class="toolbar"><label for="industry">Scenario</label>
+<select id="industry"><option>Education</option><option>Financial services</option><option>Recruitment</option><option>Customer support</option></select>
+<div class="switch" role="group" aria-label="Protection mode"><button aria-pressed="false">Without Visor</button><button aria-pressed="true">With Visor</button></div></div>
+<div class="pipeline">
+<div><h3><svg><use href="#data"/></svg>Original message</h3><p id="original"></p></div>
+<div class="control"><h3><svg><use href="#shield"/></svg>Visor inspection</h3><b id="checks"></b><div id="verdict"></div></div>
+<div aria-live="polite"><h3><svg><use href="#ai"/></svg>What reaches the AI model</h3><p id="output"></p></div>
+</div>
+<div class="traces"><details id="record"><summary>Governance decision record</summary><dl></dl></details>
+<details id="trace"><summary>Inspect model access and reply</summary><ol></ol></details></div>
+</div>
+<small>Interactive simulation using fictional data. No messages leave your browser.</small>
+<a class="link" href="#coverage">Explore how Visor protects your business ↓</a></section>
+<section class="night" id="coverage"><div class="wrap band">
+<div class="label">Governance dashboard · Interactive preview</div>
+<h2>Who’s checking that every interaction is being checked?</h2>
+<p>Track AI requests, see how much data stays on your servers and investigate gaps in monitoring.</p>
+<div class="flow console">
+<div class="toolbar"><div><h3>Northbank Learning</h3><small>Illustrative data · 1–30 June 2026</small></div><label for="route">Application route</label>
+<select id="route"><option>All three routes</option><option>Tutor · /tutor</option><option>Results · /results</option><option>Feedback · /feedback</option></select></div>
+<div class="metrics" aria-live="polite">
+<div><button class="hint" aria-describedby="volume-tip">AI requests <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="volume-tip" hidden>Requests logged by the selected application routes in June, including unmatched requests.</span><b id="volume"></b></div>
+<div><button class="hint" aria-describedby="saved-tip">Data kept on your servers <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="saved-tip" hidden>Original content removed before transmission. One MB represents 1,000 kB.</span><b id="saved"></b></div>
+<div><button class="hint" aria-describedby="redactions-tip">Requests redacted <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="redactions-tip" hidden>Each request counts once, even if several fields were removed.</span><b id="redactions"></b></div>
+<div><button class="hint" aria-describedby="percent-tip">Governance coverage <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="percent-tip" hidden>Unique verified interactions divided by expected requests. Duplicate records do not increase coverage.</span><b id="percent"></b></div>
+</div>
+<div class="insights">
+<div><div class="chart-tabs" role="group" aria-label="Daily trend"><button aria-pressed="true">AI requests</button><button aria-pressed="false">Data protected</button></div>
+<output id="daily" for="day"></output>
+<div class="plot"><div id="scale"></div>
+<div class="graph"><svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#28ada5" stop-opacity=".22"/><stop offset="1" stop-color="#28ada5" stop-opacity=".015"/></linearGradient></defs><path id="area" fill="url(#wash)" stroke="none"/><path id="trend" vector-effect="non-scaling-stroke"/></svg>
+<i id="cursor"></i><input type="range" id="day" min="1" max="30" value="30" aria-label="Day in June"></div></div>
+<div class="axis"><span>1 Jun</span><span>8 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
+<small>Protected data measures the original content removed from requests before they left the business’s servers.</small>
+<details id="breakdown"><summary>Explore daily figures</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Daily figures for June">
+<table><thead><tr><th>June</th><th>Requests</th><th>Protected (kB)</th></tr></thead><tbody></tbody></table>
+</div></details></div>
+<div class="audit"><h3>Evidence review</h3>
+<dl><dt>Governance records</dt><dd id="records"></dd><dt>Unique verified interactions</dt><dd id="unique"></dd><dt>Duplicate records</dt><dd id="duplicates"></dd><dt>Unaccounted interactions</dt><dd id="missing"></dd></dl>
+<details id="reconcile"><summary>How the totals reconcile</summary><p></p></details>
+<h3>Investigate missing evidence</h3><div id="gaps"></div></div>
+</div></div>
+<p>Even when totals match, duplicate records can hide gaps. Missing evidence requires investigation and does not automatically indicate a data breach.</p>
+</div></section>
+<section class="wrap duo band" id="testing">
+<div><div class="label">Continuous protection</div><h2>Your AI evolves.<br>Your protection should keep up.</h2>
+<p>AI systems are constantly changing. A new model, an updated prompt or an additional feature can introduce risks that previous assessments never considered.</p>
+<p>Visor is designed to retest your safeguards as your AI changes, helping you identify emerging vulnerabilities and maintain oversight between reviews.</p></div>
+<div><div class="comparison"><div class="label">Fictional release comparison</div><h3>Block contact details in replies</h3>
+<div class="pair"><div>Release 2.3<b>✓ Passed</b>20 of 20 checks</div><div>Release 2.4<b class="warn">Needs attention</b>19 of 20 checks</div></div>
+<small>A new tutor prompt echoed a fictional phone number in one test. Release 2.4 is on hold pending a fix and retest.</small></div>
+<details><summary>Automated policy testing</summary><p>Check whether existing protections continue to work following changes to your AI systems.</p></details>
+<details><summary>Model change monitoring</summary><p>Identify when a change to an AI model affects the behaviour of your application.</p></details>
+<details><summary>Governance alerts</summary><p>Notify the right people when a control fails or an interaction requires attention.</p></details>
+<details><summary>Historical comparisons</summary><p>Understand how your governance, risks and protections have changed over time.</p></details></div></section>
+<section id="reporting" class="tint"><div class="wrap band duo">
+<div><div class="label">Governance reporting</div><h2>Turn AI activity into evidence your customers can trust.</h2>
+<p>Your customers want to understand how their information is protected. Your leadership team needs visibility into risk. Your compliance team needs evidence.</p>
+<p>Visor brings these requirements together through clear, accessible governance reporting.</p>
+<a class="link" href="governance-report.pdf" download>Download a sample governance report ↓ <small>PDF · Illustrative data</small></a></div>
+<div class="reports">
+<details name="audience" open><summary>For business leaders</summary><p>Understand your organisation’s exposure to AI risk and identify where action is required.</p><div class="excerpt">Illustrative review · 99.997% coverage<br>Keep release 2.4 on hold. Assign owners to three missing records.</div></details>
+<details name="audience"><summary>For developers</summary><p>Investigate individual interactions, identify failed checks and understand how policies affect your applications.</p><div class="excerpt">Illustrative test · OUT-02<br>One phone number passed the output check in 2.4. Review the updated tutor prompt and rerun 20 tests.</div></details>
+<details name="audience"><summary>For customers and auditors</summary><p>Review the protections in place, the evidence supporting them and any outstanding issues.</p><div class="excerpt">Illustrative scope · Three monitored routes<br>99,997 interactions matched a decision. Three remain unresolved. Other routes are outside this review.</div></details></div>
+</div></section>
+<section id="badge" class="wrap band duo">
+<div><div class="label">Protected by Visor</div><h2>Make your commitment to responsible AI visible.</h2>
+<p>Give your customers greater confidence in the AI powering your products and services.</p>
+<p>The proposed Protected by Visor programme will allow businesses to share independently reviewable information about the safeguards applied to their AI features.</p></div>
+<div class="centre"><a href="verification.html" class="seal">{{badge}}Explore a sample verification →</a>
+<small>Proposed programme preview. No official accreditation, regulatory approval or guarantee of compliance.</small></div>
+</section>
+<section class="night" id="assessment"><div class="wrap band duo">
+<div><div class="label">Free AI governance assessment</div><h2>How exposed is your business to AI risk?</h2></div>
+<div><p>Take our free AI governance assessment to identify potential gaps in your organisation’s visibility, protection and accountability.</p>
+<a class="dark" href="assessment.html">Take the free assessment →</a><small>10 questions · Instant results · No email required</small></div>
+</div></section>
+<section class="wrap band duo" id="trust"><div><div class="label">Trust Centre</div><h2>Transparency starts with us.</h2></div><div>
+<p>Businesses should understand how the technology protecting their AI operates.</p>
+<p>Our approach to security, privacy and governance is built around transparency, accountability and continuous improvement.</p>
+<a class="link" href="trust.html">Explore our Trust Centre →</a></div></section>
+<section class="wrap centre band ending"><h2>Can you prove your AI is working as intended?</h2>
+<p>Discover how greater visibility, stronger governance and continuous oversight could help protect your business and the people who rely on it.</p>
+<div class="actions"><button class="dark" data-open="access">Join the waitlist →</button><a href="assessment.html">Take the free assessment →</a></div>
+</section>

@@ -1,0 +1,28 @@
+<section class="wrap reading">
+<div class="label">Developers · Integration preview</div>
+<h1>Integration documentation</h1>
+<p>Visor is designed to sit between your application and its AI provider. This proposed integration uses a fictional tutor request. No SDK, API endpoint or production service is available here.</p>
+<a class="link" href="developers.html">Open the code playground →</a>
+<h2>Run the example</h2><p>Choose Python, JavaScript or Go. Edit the double-quoted values of <code>message</code> and <code>policy</code>, then select Run simulation. Leave the rest of the example intact. Each tab keeps its own edits until you reload the page. Reset restores the selected example.</p>
+<p>The example assumes a fictional <code>visor</code> client. These methods and field names are illustrative. There is no package to install, endpoint to call or API key to supply. The browser reads the two values without executing code or making a network request.</p>
+<h2>Inputs and decisions</h2><dl><dt>message</dt><dd>1–500 characters of fictional text on one line, without double quotes or backslashes</dd><dt>policy</dt><dd>redact or block</dd></dl><p>Try “Email me at tutor@example.com” or “Call 07700 900123”. The simulation recognises simple email addresses and UK mobile numbers. Other sensitive data may pass through unchanged. Never enter real data or secrets.</p>
+<p>With <code>redact</code>, matches become [REDACTED] before the simulated model receives the request. With <code>block</code>, a match stops the request. Either policy permits a message without matches. The reply is scripted and the decision exists only on screen.</p>
+<h2>Trace one interaction</h2><p>The following example shows the proposed wider integration, including checks beyond the playground.</p>
+<h2>01 · Identify the request</h2>
+<p>Create a unique ID in the application before routing the request. Record the route and ID in an independent activity log so missing decisions can be detected.</p>
+<h2>02 · Check both directions</h2>
+<p>Apply IN-01 to remove personal details. Limit record access to the current task with ACC-03. Check the reply against OUT-02 before returning it to the user.</p>
+<h2>03 · Record the outcome</h2>
+<p>This illustrative decision records the outcome and omits the original prompt.</p>
+<pre>{
+  "id": "NB-1042",
+  "route": "/tutor",
+  "input": "redact",
+  "fields": 2,
+  "access": "current task",
+  "output": "allow"
+}</pre>
+<h2>04 · Reconcile the records</h2>
+<p>Match distinct decision IDs to the expected application IDs. Investigate unmatched IDs separately from duplicate records.</p>
+<div class="actions"><a class="dark" href="./#coverage">Inspect coverage →</a><a href="./#demo">Try the demo →</a></div>
+</section>

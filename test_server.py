@@ -1,6 +1,7 @@
 """Offline WSGI checks against a disposable database."""
 import importlib.util
 import io
+import json
 import os
 import sqlite3
 import tempfile
@@ -8,6 +9,11 @@ import unittest
 from pathlib import Path
 from contextlib import closing
 from unittest.mock import patch
+
+
+def registration(**changes):
+    values = dict(email="a@example.com", company="  Northbank  ", job_title="Director", industry="Education")
+    return json.dumps({**values, **changes}).encode()
 
 
 class WebsiteTests(unittest.TestCase):
@@ -23,7 +29,7 @@ class WebsiteTests(unittest.TestCase):
     def setUp(self):
         self.site.limit = self.site.RateLimit()
 
-    def request(self, path="/pilot", method="POST", body=b'{"email":"a@example.com"}', **extra):
+    def request(self, path="/signup", method="POST", body=b'{"email":"a@example.com"}', **extra):
         env = {
             "REQUEST_METHOD": method, "PATH_INFO": path, "wsgi.input": io.BytesIO(body),
             "CONTENT_LENGTH": str(len(body)), "CONTENT_TYPE": "application/json",
@@ -50,21 +56,35 @@ class WebsiteTests(unittest.TestCase):
             self.assertEqual(self.body, b"")
 
     def test_registration(self):
-        for address in (b'{"email":"A@example.com"}', b'{"email":"a@example.com"}'):
+        for address in (registration(email="A@example.com"), registration(company="Other")):
             self.assertEqual(self.request(body=address), 200)
             self.assertEqual(self.body, b"true")
             self.assertEqual(self.headers["Cache-Control"], "no-store")
         with closing(sqlite3.connect(self.site.DB)) as db:
-            self.assertEqual(db.execute("SELECT email FROM pilots").fetchall(), [("a@example.com",)])
-            self.assertEqual(db.execute("SELECT count(*) FROM waitlist").fetchone(), (0,))
+            self.assertEqual(db.execute("SELECT email, company, job_title, industry FROM waitlist").fetchall(), [("a@example.com","Northbank","Director","Education")])
+        self.assertEqual(self.request("/pilot"), 404)
 
     def test_validation(self):
         for body in (b'{}', b'[]', b'{"email":5}', b'{"email":"bad@localhost"}',
                      b'{"email":"a..b@example.com"}', b'{"email":"a@example.com","name":"A"}'):
             self.assertEqual(self.request(body=body), 400)
-        self.assertEqual(self.request(body=b" " * 1025), 413)
+        self.assertEqual(self.request(body=b" " * 2049), 413)
         self.assertEqual(self.request(CONTENT_TYPE="text/plain"), 415)
         self.assertEqual(self.request(HTTP_SEC_FETCH_SITE="cross-site"), 403)
+
+    def test_profile_validation(self):
+        for fields in (dict(email="bad@localhost"), dict(company="  "), dict(company="a"*121),
+                       dict(job_title=None), dict(industry="line\nbreak"), dict(extra=1)):
+            self.assertEqual(self.request(body=registration(**fields)), 400)
+
+    def test_upgrade(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, VISOR_DATA_DIR=directory):
+            with closing(sqlite3.connect(Path(directory)/"waitlist.sqlite3")) as db:
+                db.executescript("CREATE TABLE waitlist(email TEXT PRIMARY KEY,joined_at TEXT);"
+                                 "INSERT INTO waitlist VALUES ('old@example.com','2026-01-01');")
+                self.site.__spec__.loader.exec_module(importlib.util.module_from_spec(self.site.__spec__))
+                self.assertEqual(db.execute("SELECT email,joined_at,company FROM waitlist").fetchone(),
+                                 ("old@example.com","2026-01-01",None))
 
     def test_limit_recovers(self):
         with patch.object(self.site, "monotonic", return_value=100) as clock:

@@ -1,0 +1,10 @@
+<section class="wrap reading">
+<div class="label">Free AI governance assessment</div>
+<h1>How exposed is your business to AI risk?</h1>
+<p>Choose the answer that best reflects your organisation today. Your answers stay in this browser tab. No email is required.</p>
+<form id="quiz">
+<div id="questions"></div>
+<div class="actions"><button class="dark">See my results →</button><output id="completed" aria-live="polite"></output></div>
+</form>
+<details><summary>How we score your answers</summary><p>Each Yes earns 2 points, Partially earns 1, and No or Unsure earns 0. Readiness is your percentage of 20 available points. Domain scores use the available points in each domain. Uncertainty highlights an evidence gap. This is an indicative self-assessment.</p></details>
+</section>

@@ -1,0 +1,27 @@
+<section class="connect tint"><div class="wrap band duo">
+<div>
+<div class="label">Integrations · Pre-launch</div>
+<h1>Connect to existing systems.</h1>
+<p>Keep the applications and AI providers your business already uses. Visor is designed to check what passes between them and send a record of each decision to your monitoring tools.</p>
+<div class="actions"><button class="dark" data-open="access">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button><a class="link" href="developers.html">Try the code playground →</a></div>
+</div>
+<div class="flow">
+<label for="workflow">Explore an example connection</label>
+<select id="workflow"><option>Customer support</option><option>Internal knowledge search</option><option>Recruitment</option></select>
+<ol class="route-map" aria-live="polite">
+<li><svg aria-hidden="true"><use href="#data"/></svg><div><b id="source-name"></b><p id="source-info"></p></div></li>
+<li><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Visor policy check</b><p id="policy-info"></p></div></li>
+<li><svg aria-hidden="true"><use href="#ai"/></svg><div><b>AI provider</b><p id="model-info"></p></div></li>
+<li><svg aria-hidden="true"><use href="#controls"/></svg><div><b>Response and audit record</b><p id="return-info"></p></div></li>
+</ol>
+<small>Illustrative workflows only. No live connectors are available and no data leaves your browser when you switch examples.</small>
+</div></div></section>
+<section class="wrap band duo">
+<div><div class="label">Planning an integration</div><h2>Start with one AI feature.</h2><p>Choose a feature your team can test with fictional data. Agree which information the model needs, what must stay inside your organisation and who reviews exceptions.</p>
+<a class="link" href="./#demo">Try the interactive demo →</a></div>
+<div>
+<details open><summary>Where would Visor sit?</summary><p>Your application or existing AI gateway would route requests and replies through Visor. Checks must run inside your trusted environment if sensitive information needs to stay on your servers.</p></details>
+<details><summary>What would your team need to configure?</summary><p>Identify the application route, AI provider and permitted data sources. Keep existing user permissions in place. Define when to redact information, block a request or refer it to a reviewer.</p></details>
+<details><summary>How would you check coverage?</summary><p>Give each request a unique ID in your application. Compare those IDs with the decisions in your logs to find missing or duplicate records. An interaction that bypasses Visor cannot be inspected by it.</p><a class="link" href="./#coverage">Explore the example dashboard →</a></details>
+</div>
+</section>

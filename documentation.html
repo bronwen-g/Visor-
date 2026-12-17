@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integration documentation | Visor</title>
+<meta name="description" content="Visor helps businesses deploy AI with confidence by protecting sensitive information, enforcing governance policies and providing evidence that those controls are working.">
+<link rel="icon" href="visor.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="product.js"></script>
+<script defer src="signup.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="slate" x2="0.85" y2="1"><stop offset="0%" stop-color="#293747"/><stop offset="12%" stop-color="#a4afbb"/><stop offset="24%" stop-color="#6f8094"/><stop offset="49%" stop-color="#384a5e"/><stop offset="67%" stop-color="#162433"/><stop offset="89%" stop-color="#798898"/><stop offset="100%" stop-color="#f2f8ff"/></linearGradient>
+<linearGradient id="navy" x2="0.85" y2="1"><stop offset="0%" stop-color="#25476a"/><stop offset="15%" stop-color="#cadff7"/><stop offset="33%" stop-color="#7fa6ce"/><stop offset="64%" stop-color="#446d98"/><stop offset="86%" stop-color="#9cbfe5"/><stop offset="100%" stop-color="#eaf5ff"/></linearGradient>
+<linearGradient id="bevel" x2="0.85" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="27%" stop-color="#cbd6e2"/><stop offset="48%" stop-color="#ffffff"/><stop offset="65%" stop-color="#485360"/><stop offset="82%" stop-color="#f8fbff"/><stop offset="100%" stop-color="#b2bfce"/></linearGradient>
+<linearGradient id="lens" x2="0.85" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="29%" stop-color="#e6f1ff"/><stop offset="58%" stop-color="#b2c9e3"/><stop offset="86%" stop-color="#7392b6"/><stop offset="100%" stop-color="#d6e8ff"/></linearGradient>
+<linearGradient id="rim" x2="0.85" y2="1"><stop offset="0%" stop-color="#1b2735"/><stop offset="20%" stop-color="#647582"/><stop offset="42%" stop-color="#0d1722"/><stop offset="65%" stop-color="#263444"/><stop offset="90%" stop-color="#f2f8ff"/><stop offset="100%" stop-color="#384859"/></linearGradient>
+<radialGradient id="glint" cx=".3" cy=".08" r=".96">
+<stop stop-color="white" stop-opacity=".95"/><stop offset=".57" stop-color="#f9fbff" stop-opacity=".12"/>
+<stop offset=".82" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".74"/>
+</radialGradient>
+<linearGradient id="glass-clear" x1="0" y1="0" x2=".4" y2="1">
+  <stop stop-color="#fff" stop-opacity=".85"/>
+  <stop offset=".12" stop-color="#fff" stop-opacity=".18"/>
+  <stop offset=".42" stop-color="#121d29" stop-opacity=".12"/>
+  <stop offset=".46" stop-color="#fff" stop-opacity=".38"/>
+  <stop offset=".66" stop-color="#fff" stop-opacity=".04"/>
+  <stop offset=".93" stop-color="#121d29" stop-opacity=".31"/>
+  <stop offset="1" stop-color="#fff" stop-opacity=".78"/>
+</linearGradient>
+<linearGradient id="edge" x2=".94" y2=".32">
+  <stop stop-color="#fff"/><stop offset=".24" stop-color="#fff" stop-opacity=".3"/>
+  <stop offset=".5" stop-color="#172130" stop-opacity=".32"/>
+  <stop offset=".7" stop-color="white"/><stop offset=".86" stop-color="#fff" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#fff"/>
+</linearGradient>
+<path id="silhouette" d="M9 17Q4 8 16 8H46Q53 8 56 14L100 94L144 14Q147 8 154 8H184Q196 8 191 17L125 134Q121 142 113 142H87Q79 142 75 134Z M70 16Q66 8 76 8H124Q134 8 130 16L105 61Q100 70 95 61Z"/>
+<path id="crest" d="M50 5Q70 17 89 19V45Q89 76 50 96Q11 76 11 45V19Q30 17 50 5Z"/>
+<path id="tick" d="M30 49L44 63L72 34"/>
+</defs>
+<symbol id="v" viewBox="0 0 200 150">
+  <use href="#silhouette" fill="url(#glass-clear)" stroke="#151f29" stroke-opacity=".48" stroke-width="5"/>
+  <use href="#silhouette" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M14 15L78 130M186 15L121 131Q118 137 112 137H88M75 14L99 57M104 94L148 15" fill="none" stroke="white" stroke-opacity=".8" stroke-width="3"/>
+  <path d="M18 15H45Q49 15 52 21L68 50Q49 47 40 56Z M151 15H183L172 34Q148 35 130 54Z M76 14H124L118 24L86 32Z" stroke="none" fill="white" fill-opacity=".48"/>
+  <path d="M82 131L100 99L119 131Q102 122 82 131" stroke="none" fill="white" fill-opacity=".35"/>
+</symbol>
+<symbol id="safe" viewBox="0 0 100 100">
+<use href="#crest" fill="url(#rim)" stroke="#142032" transform="translate(0 2)"/>
+<use href="#crest" fill="url(#slate)" stroke="url(#bevel)" stroke-width="3"/>
+<use href="#crest" transform="translate(5 5) scale(.9)" stroke="white" stroke-opacity=".7" fill="url(#glint)"/>
+<path d="M17 24Q33 21 50 11Q67 21 82 24Q51 24 20 57Z" fill="white" opacity=".24" stroke="none"/>
+<use href="#tick" stroke="#182434" stroke-width="12" transform="translate(0 3)" fill="none"/>
+<use href="#tick" stroke="white" stroke-width="11" fill="none"/>
+</symbol>
+<symbol id="secure" viewBox="0 0 100 100">
+<path d="M26 50V34a24 24 0 0 1 48 0v16" fill="none" stroke="url(#rim)" stroke-width="16"/>
+<path d="M26 50V34a24 24 0 0 1 48 0v16" fill="none" stroke="url(#bevel)" stroke-width="9"/>
+<rect x="10" y="38" width="80" height="56" rx="14" fill="url(#navy)" stroke="#31577e" stroke-width="3"/>
+<rect x="12" y="39" width="76" height="52" rx="12" fill="url(#glint)" stroke="#ebf5ff" stroke-width="1.5"/>
+<path d="M15 54Q15 42 28 42H74Q49 47 15 70Z" fill="white" opacity=".33" stroke="none"/>
+<path d="M46 67a8 8 0 1 1 8 0l2 11H44Z" fill="white" stroke="#2f4f74"/>
+</symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 1 1 .5-10A6 6 0 0 1 18 11a4 4 0 1 1 0 8Z" transform="translate(0 -1)"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-5 23 12 12 29 1 12Z"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="icon-layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="icon-paths" viewBox="0 0 24 24"><path d="M3 5h5c5 0 3 14 9 14h4m-4-4 4 4-4 4M3 19h4c2 0 3-2 4-4m2-6c1-3 2-4 5-4h3m-4-4 4 4-4 4"/></symbol>
+<symbol id="icon-plug" viewBox="0 0 24 24"><path d="M3 21l4-4m-3-4 7 7m-6-6 3-3 5 5-3 3M21 3l-4 4m-4-3 7 7m-6-6-3 3 5 5 3-3M9 12l2-2m1 5 2-2"/></symbol>
+<symbol id="icon-brackets" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+<symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V5m5 11V9"/></symbol>
+<symbol id="icon-info" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M12 11v5m0-9v.5"/></symbol>
+<symbol id="icon-done" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</svg>
+<a class="skip" href="#intro">Skip navigation</a>
+<div id="masthead">
+<header class="wrap">
+<a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a>
+<nav id="links" aria-label="Main navigation"><span class="glide" aria-hidden="true"></span><a href="./#product"><svg aria-hidden="true"><use href="#icon-layers"/></svg>Product<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo"><svg aria-hidden="true"><use href="#icon-paths"/></svg>Solutions<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html"><svg aria-hidden="true"><use href="#icon-plug"/></svg>Integrations<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="developers.html"><svg aria-hidden="true"><use href="#icon-brackets"/></svg>Developers<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html"><svg aria-hidden="true"><use href="#shield"/></svg>Trust Centre<svg aria-hidden="true"><use href="#arr"/></svg></a><a href="./#coverage"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Dashboard<svg aria-hidden="true"><use href="#arr"/></svg></a></nav>
+<button class="dark" data-open="access">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+</header>
+</div><main id="intro" tabindex="-1"><section class="wrap reading">
+<div class="label">Developers · Integration preview</div>
+<h1>Integration documentation</h1>
+<p>Visor is designed to sit between your application and its AI provider. This proposed integration uses a fictional tutor request. No SDK, API endpoint or production service is available here.</p>
+<a class="link" href="developers.html">Open the code playground <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
+<h2>Run the example</h2><p>Choose Python, JavaScript or Go. Edit the double-quoted values of <code>message</code> and <code>policy</code>, then select Run simulation. Leave the rest of the example intact. Each tab keeps its own edits until you reload the page. Reset restores the selected example.</p>
+<p>The example assumes a fictional <code>visor</code> client. These methods and field names are illustrative. There is no package to install, endpoint to call or API key to supply. The browser reads the two values without executing code or making a network request.</p>
+<h2>Inputs and decisions</h2><dl><dt>message</dt><dd>1–500 characters of fictional text on one line, without double quotes or backslashes</dd><dt>policy</dt><dd>redact or block</dd></dl><p>Try “Email me at tutor@example.com” or “Call 07700 900123”. The simulation recognises simple email addresses and UK mobile numbers. Other sensitive data may pass through unchanged. Never enter real data or secrets.</p>
+<p>With <code>redact</code>, matches become [REDACTED] before the simulated model receives the request. With <code>block</code>, a match stops the request. Either policy permits a message without matches. The reply is scripted and the decision exists only on screen.</p>
+<h2>Trace one interaction</h2><p>The following example shows the proposed wider integration, including checks beyond the playground.</p>
+<h2>01 · Identify the request</h2>
+<p>Create a unique ID in the application before routing the request. Record the route and ID in an independent activity log so missing decisions can be detected.</p>
+<h2>02 · Check both directions</h2>
+<p>Apply IN-01 to remove personal details. Limit record access to the current task with ACC-03. Check the reply against OUT-02 before returning it to the user.</p>
+<h2>03 · Record the outcome</h2>
+<p>This illustrative decision records the outcome and omits the original prompt.</p>
+<pre>{
+  "id": "NB-1042",
+  "route": "/tutor",
+  "input": "redact",
+  "fields": 2,
+  "access": "current task",
+  "output": "allow"
+}</pre>
+<h2>04 · Reconcile the records</h2>
+<p>Match distinct decision IDs to the expected application IDs. Investigate unmatched IDs separately from duplicate records.</p>
+<div class="actions"><a class="dark" href="./#coverage">Inspect coverage <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="./#demo">Try the demo <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>To make every AI interaction observable, secure and accountable.</p><a href="#top">Back to top ↑</a></footer>
+<dialog id="access" aria-labelledby="accessTitle">
+<button class="close" aria-label="Close waitlist form">×</button>
+<div id="join">
+<h2 id="accessTitle">Join the waitlist</h2>
+<p class="audience">For people interested in following the product’s development.</p>
+<h3>Be among the first to experience Visor.</h3>
+<p>We’re building the infrastructure to make AI more transparent, secure and accountable. Join our early access list to receive product updates and opportunities to test Visor before launch.</p>
+<form method="post" action="./signup" aria-describedby="notice error">
+<div class="wait-fields">
+<label>Work email<input type="email" id="email" name="email" autocapitalize="none" spellcheck="false" placeholder="you@company.com" required autocomplete="email" maxlength="254" pattern=".+@.+[.].+"></label>
+<label>Company name<input id="company" name="company" required autocomplete="organization" maxlength="120" pattern=".*\S.*"></label>
+<label>Job title<input id="job-title" name="job_title" required autocomplete="organization-title" maxlength="100" pattern=".*\S.*"></label>
+<label>Industry<input id="industry-name" name="industry" required maxlength="100" pattern=".*\S.*"></label>
+</div>
+<button class="dark" type="submit">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button>
+<p role="alert" id="error"></p>
+<small id="notice">This private preview saves your details locally. No automated emails are sent.</small>
+</form></div>
+<div id="thanks" hidden tabindex="-1"><h2 id="thanksTitle">You’re on the waitlist.</h2><p>Thank you for your interest in Visor. Your registration is saved in this private preview.</p></div>
+</dialog>
+</body></html>

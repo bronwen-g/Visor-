@@ -1,4 +1,4 @@
-"""Small WSGI site with a write-only pilot form."""
+"""Small WSGI site with a write-only early access form."""
 import json
 import os
 import re
@@ -11,7 +11,7 @@ from time import monotonic
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.getenv("VISOR_DATA_DIR", ROOT.parent / "visor-data")).resolve()
+DATA = Path(os.getenv("VISOR_DATA_DIR", ROOT.parent / "visor-preview-data")).resolve()
 if DATA.is_relative_to(ROOT):
     raise RuntimeError("Keep registrations outside the website directory")
 DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -20,19 +20,32 @@ if DB.is_symlink():
     raise RuntimeError("Use a regular file for registrations")
 DB.touch(mode=0o600, exist_ok=True)
 DB.chmod(0o600)
-with closing(sqlite3.connect(DB)) as db:
+PROFILE = {"company": 120, "job_title": 100, "industry": 100}
+with closing(sqlite3.connect(DB)) as db, db:
     db.executescript("""
         CREATE TABLE IF NOT EXISTS waitlist (
             email TEXT PRIMARY KEY COLLATE NOCASE,
             joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
-        CREATE TABLE IF NOT EXISTS pilots (
-            email TEXT PRIMARY KEY COLLATE NOCASE,
-            requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        );
     """)
 
+    # Keep existing email-only registrations and their original timestamps.
+    db.execute("BEGIN IMMEDIATE")
+    columns = {row[1] for row in db.execute("PRAGMA table_info(waitlist)")}
+    for column in PROFILE.keys() - columns:
+        db.execute(f"ALTER TABLE waitlist ADD COLUMN {column} TEXT")
+
 FILES = {
+    "/developers.html": "text/html; charset=utf-8",
+    "/documentation.html": "text/html; charset=utf-8",
+    "/playground.js": "text/javascript",
+    "/integrations.html": "text/html; charset=utf-8",
+    "/trust.html": "text/html; charset=utf-8",
+    "/verification.html": "text/html; charset=utf-8",
+    "/assessment.html": "text/html; charset=utf-8",
+    "/results.html": "text/html; charset=utf-8",
+    "/product.js": "text/javascript",
+    "/governance-report.pdf": "application/pdf",
     "/": "text/html; charset=utf-8",
     "/index.html": "text/html; charset=utf-8",
     "/early-access.html": "text/html; charset=utf-8",
@@ -40,10 +53,10 @@ FILES = {
     "/app.js": "text/javascript",
     "/signup.js": "text/javascript",
     "/landscape.webp": "image/webp",
+    "/visor.svg": "image/svg+xml",
 }
 INSERTS = {
-    "/pilot": "INSERT INTO pilots(email) VALUES (?) ON CONFLICT(email) DO NOTHING",
-    "/signup": "INSERT INTO waitlist(email) VALUES (?) ON CONFLICT(email) DO NOTHING",
+    "/signup": "INSERT INTO waitlist(email,company,job_title,industry) VALUES (?,?,?,?) ON CONFLICT(email) DO NOTHING",
 }
 SECURITY_HEADERS = [
     ("Content-Security-Policy",
@@ -92,17 +105,23 @@ def register(env):
         return "415 Unsupported Media Type"
     try:
         length = int(env.get("CONTENT_LENGTH", ""))
-        if length > 1024:
+        if length > 2048:
             return "413 Payload Too Large"
         if length <= 0:
             return "400 Bad Request"
         payload = json.loads(env["wsgi.input"].read(length).decode("utf-8"))
     except (ValueError, RecursionError):
         return "400 Bad Request"
-    if not isinstance(payload, dict) or payload.keys() != {"email"}:
+    if not isinstance(payload, dict) or payload.keys() != {"email", *PROFILE}:
         return "400 Bad Request"
     if not isinstance(payload["email"], str) or not payload["email"].isascii():
         return "400 Bad Request"
+    profile = []
+    for field, max_length in PROFILE.items():
+        value = payload[field]
+        if not isinstance(value, str) or not value.strip() or len(value) > max_length or not value.isprintable():
+            return "400 Bad Request"
+        profile.append(value.strip())
     address = payload["email"].strip(" ").lower()
     local = address.partition("@")[0]
     if (len(address) > 254 or not EMAIL.fullmatch(address)
@@ -110,7 +129,7 @@ def register(env):
         return "400 Bad Request"
     try:
         with closing(sqlite3.connect(DB, timeout=3)) as db, db:
-            db.execute(INSERTS[env["PATH_INFO"]], (address,))
+            db.execute(INSERTS[env["PATH_INFO"]], (address, *profile))
     except sqlite3.Error:
         return "503 Service Unavailable"
     return "200 OK"
