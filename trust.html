@@ -92,23 +92,24 @@
 </div><main id="intro" tabindex="-1"><section class="wrap reading">
 <div class="label">Trust Centre · Pre-launch</div>
 <h1>How Visor protects your AI requests</h1>
-<p>Your organisation decides which information can reach an AI provider. Visor checks supported requests on managed devices or at a filtering proxy. Both can remove sensitive details, block a request or let it through unchanged.</p>
+<p>Your organisation decides which information can reach an AI provider. Visor can block a request or remove sensitive details on a managed device or at a shared proxy.</p>
 <h2>What reaches the AI provider?</h2>
 <p>Suppose a support agent asks AI to draft a reply and includes a customer’s email address. The policy your security team sets determines what happens next.</p>
 <dl class="policy-outcomes">
-<dt>Redact</dt><dd>Visor replaces the address with a placeholder. The provider receives the rest of the request.</dd>
+<dt>Redact</dt><dd>The local gateway or shared proxy replaces the address with a placeholder. The provider receives the rest of the request.</dd>
 <dt>Block</dt><dd>Visor stops the request. The provider receives nothing from that request.</dd>
 <dt>Allow or warn</dt><dd>The original text can reach the provider, including the address. A warning alone does not remove data.</dd>
 </dl>
 <p>In observation mode, Visor records matches and lets the original request through. To stop or redact sensitive requests, administrators must enable enforcement.</p>
 <a class="link" href="developers.html">Test a policy with a sample prompt <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
 <h2>What can your security team see?</h2>
-<p>Enrolled devices send decision records to a console hosted by your organisation. Each record includes the device alias, time, data category, policy version and action. Visor leaves the original prompt, tool output and matched values out of those records.</p>
+<p>Enrolled devices send decision records to your organisation’s console. These show the device alias, time, data category, policy version and action. They exclude prompts, tool output and the original values.</p>
+<details open><summary>How can a reviewer identify a blocked or redacted key?</summary><p>If your organisation enables match review, someone with explicit permission can open a decision, select a reason and see a masked identifier and a fingerprint. Visor records who reviewed the match, when and why.</p><p>For example, a reviewer can compare the fingerprint with one generated locally from a known API key. If they match, the team can revoke the key with its provider. Visor never stores the full key for review. Masked identifiers and fingerprints stay out of standard dashboards and audit exports.</p></details>
 <details open><summary>Who can change the rules?</summary><p>Administrators publish policies. Administrators and analysts can investigate incidents and export audit records. IT can lock the background service and its settings on managed devices so only administrators can disable protection.</p></details>
-<details><summary>How long does Visor keep records?</summary><p>A device keeps up to 500 recent decisions and 100 policy updates, plus any records waiting to sync. The organisation’s console keeps a separate audit history. It has no automatic expiry, so your organisation must set and manage its retention schedule.</p></details>
-<details><summary>What happens to redacted values?</summary><p>When local restoration is enabled, Visor temporarily holds a mapping between supported values and their placeholders in memory. This lets Visor display the original values in a reply on the device. The mapping stays out of the organisation’s decision records.</p></details>
+<details><summary>How long does Visor keep records?</summary><p>Devices retain decision and policy history after sync. New entries do not replace older ones. The organisation’s console keeps a separate audit history. These records have no automatic expiry. Your organisation manages retention and available storage.</p></details>
+<details><summary>What happens to redacted values?</summary><p>With local restoration enabled, Visor temporarily keeps a list of placeholders and their original values in memory on the device. This lets it restore supported values in a reply. The list stays on the device. Privileged reviewers see only the separate masked match information.</p></details>
 <h2>Where does protection apply?</h2>
-<details open><summary>Managed devices and proxies</summary><p>On a managed device, Visor uses supported API hooks to check activity. Some hooks can block a prompt but cannot rewrite it. For redaction, IT can route requests through a local gateway. A shared proxy can apply the same policies to requests from connected applications.</p></details>
+<details open><summary>Where does the original text go?</summary><p>On a managed device, native hooks can block prompts and tool results but cannot rewrite them. A local gateway can redact sensitive details before the request leaves the device.</p><p>With a shared proxy, the original request travels to your organisation’s proxy in the cloud or on your own infrastructure. The proxy filters it before forwarding anything to the AI provider.</p></details>
 <details><summary>What can Visor miss?</summary><p>Requests that bypass the configured checks are outside Visor’s coverage. Detection relies on patterns and configured terms, so unfamiliar formats or information split across messages can go undetected. A decision record shows what Visor did. It cannot confirm what a provider received.</p></details>
 <details><summary>How has Visor been tested?</summary><p>Internal pilot tests used synthetic prompts and a test provider to check which values passed through, which were replaced and which requests stopped. Results apply to the configurations tested. Visor is pre-launch and makes no claim of independent certification.</p></details>
 <a class="link" href="documentation.html">Read the deployment guide <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>

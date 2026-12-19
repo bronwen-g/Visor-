@@ -9,10 +9,12 @@
 
   function simulate() {
     const managed = document.querySelector('input[name="deployment"]:checked').value === 'endpoint';
-    get('location').textContent = managed ? 'On the managed device' : 'At the filtering proxy';
+    get('location').textContent = managed ? 'On the managed device' : 'At the shared proxy';
     get('inspection').textContent = managed
-      ? 'Visor checks the prompt locally before it leaves the device. Only administrators can disable protection on this managed device.'
-      : 'The app routes the request through the proxy for inspection before it reaches the provider.';
+      ? (rule.value === 'redact'
+        ? 'The local gateway checks the prompt before it leaves the device. Native hooks can block a prompt but cannot redact it.'
+        : 'A native hook checks the prompt on the device before it reaches the local gateway.')
+      : 'The app sends the original prompt to your organisation’s proxy in the cloud or on your own network.';
 
     const message = prompt.value;
     let count = 0;
@@ -32,11 +34,11 @@
       received = message;
     } else if (rule.value === 'block') {
       decision = 'Blocked';
-      reason = 'The policy matched ' + matches + '. Remove the contact information to try again.';
+      reason = (managed ? 'The native hook' : 'The shared proxy') + ' detected ' + matches + ' and stopped the request.';
       received = 'Nothing. The request stops ' + (managed ? 'on the device.' : 'at the proxy.');
     } else {
       decision = 'Redacted';
-      reason = (managed ? 'The local gateway' : 'The proxy') + ' replaced ' + matches + ' before forwarding the request.';
+      reason = (managed ? 'The local gateway' : 'The shared proxy') + ' replaced ' + matches + ' before forwarding the request.';
       received = filtered;
     }
     get('decision').textContent = decision;

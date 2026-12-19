@@ -91,13 +91,13 @@
 </header>
 </div><main id="intro" tabindex="-1"><section class="lab tint"><div class="wrap">
 <h1>Test an AI policy.</h1>
-<p>Choose whether to redact contact details or block the whole request. Switch between the managed device and the proxy to see how each enforces the same policy.</p>
+<p>Compare two ways to apply the same policy. On a managed device, hooks can block requests and a local gateway can redact them. A shared proxy can do both centrally.</p>
 <div class="bench">
 <div class="editor">
 <fieldset class="deployments">
 <legend class="sr">Simulated deployment</legend>
-<label><input type="radio" name="deployment" value="endpoint" checked>Endpoint protection</label>
-<label><input type="radio" name="deployment" value="proxy">Filtering proxy</label>
+<label><input type="radio" name="deployment" value="endpoint" checked>Managed device</label>
+<label><input type="radio" name="deployment" value="proxy">Shared proxy</label>
 </fieldset>
 <div class="controls">
 <label for="action">When Visor detects contact details</label>

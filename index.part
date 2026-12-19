@@ -2,7 +2,7 @@
 <div class="copy">
 <div class="label"><strong>Pre-launch</strong> Enterprise AI security</div>
 <h1>Control what<br>your teams<br>send to AI.</h1>
-<p>Visor helps IT and security teams control what reaches AI providers. Redact sensitive details or block entire requests on managed devices or at a proxy.</p>
+<p>Visor helps IT and security teams control what reaches AI providers. Block requests or redact sensitive details on managed devices or at a shared proxy.</p>
 <div class="actions"><a class="dark" href="#coverage">Explore the interactive demo <svg class="forward"><use href="#arr"/></svg></a><button data-open="access">Join the waitlist <svg><use href="#arr"/></svg></button></div>
 </div>
 <a class="preview" href="#coverage" aria-label="Explore the illustrative governance dashboard">
@@ -26,15 +26,15 @@
 <section class="wrap duo band" id="problem">
 <div><div class="label">Active AI governance</div><h2>What happens when a prompt contains customer data?</h2>
 <p>A support agent pastes a customer’s email into an AI tool to draft a reply. The model needs the question. The email address can stay private.</p>
-<p>Your security team decides whether Visor removes the email address or stops the request. The same rule works on the device and at the proxy.</p></div>
+<p>Your security team can block the request or remove the email address and send the question. The filtering can happen on the agent’s device or at a shared proxy.</p></div>
 <ol class="questions"><li>What information is being shared with AI?</li><li>Who is responsible when a risk appears?</li><li>Can you stop the affected AI feature?</li><li>How do you know it’s safe to restart?</li></ol>
 </section>
 <section class="tint" id="product"><div class="wrap band">
 <div class="duo"><div><div class="label">How Visor works</div><h2>Two ways to enforce your AI policies.</h2>
 <h3>Endpoint protection</h3>
-<p>Visor runs in the background on managed devices. It uses supported API hooks and a local gateway to redact sensitive data or block requests before they leave the device. IT can lock the service so only administrators can turn it off.</p>
+<p>Visor runs in the background on a managed device. Native hooks can block prompts and tool results. A local gateway can redact sensitive details before the request leaves the device. IT can restrict changes to administrators.</p>
 <h3>Filtering proxy</h3>
-<p>Route AI traffic from connected applications through Visor. The proxy applies the same rules to redact sensitive data or block requests before they reach the provider.</p>
+<p>Applications send requests to a shared proxy in your cloud or on your own network. The proxy can block a request or remove sensitive details before forwarding it to the AI provider.</p>
 <a class="link" href="integrations.html">Compare deployment options →</a>
 </div><div class="journey">
 <div class="diagram" aria-hidden="true">
@@ -43,8 +43,8 @@
 <div class="end"><svg><use href="#ai"/></svg><b>AI model</b></div>
 <i class="packet"></i></div>
 <div class="phase"><button id="play" aria-label="Pause illustration"></button><span id="step">01 / 07</span><span id="stage">Application sends a request</span></div>
-<small class="centre">Request redaction on a device or at a proxy</small>
-<p class="sr">Visor inspects a request on the device or at the proxy, removes sensitive details and forwards the rest to the AI model. Visor checks the reply, records the decision and returns the response.</p>
+<small class="centre">Redaction through a local gateway or shared proxy</small>
+<p class="sr">A local gateway or shared proxy removes sensitive details before forwarding the request to the AI model. Visor checks the reply, records the decision and returns the response.</p>
 </div>
 </div><div class="pillars">
 <article>
@@ -71,7 +71,7 @@
 </div></section>
 <section class="wrap band" id="demo">
 <div class="label">Interactive demo</div><h2>See what your AI sees.</h2>
-<p>Compare the original request with the version the AI provider receives after Visor redacts sensitive details on the device or at the proxy.</p>
+<p>Compare the original request with the version the AI provider receives after a local gateway or shared proxy removes sensitive details.</p>
 <div class="flow simulator">
 <div class="toolbar"><label for="industry">Scenario</label>
 <select id="industry"><option>Education</option><option>Financial services</option><option>Recruitment</option><option>Customer support</option></select>

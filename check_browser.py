@@ -30,6 +30,8 @@ def exercise(browser, base, width):
         if target=='trust.html':
             content=t.inner_text('main')
             assert 'AI provider' in content and 'decision records' in content
+            assert 'fingerprint' in content and 'explicit permission' in content
+            assert '500 recent decisions' not in t.text_content('main')
             assert 'Formspree' not in content and 'website preview' not in content
             assert t.get_attribute('#notice a','href')=='privacy.html'
             t.goto(base+'privacy.html')
@@ -43,6 +45,7 @@ def exercise(browser, base, width):
             assert t.is_visible('#action') and t.input_value('#action')=='redact'
             assert t.inner_text('#location')=='On the managed device'
             assert t.inner_text('#decision')=='Redacted'
+            assert 'local gateway' in t.inner_text('#reason') and 'cannot redact' in t.inner_text('#inspection')
             assert '[REDACTED]' in t.inner_text('#received') and '@' not in t.inner_text('#received')
             t.fill('#prompt',original+' Call 07700 900123.')
             edited=t.input_value('#prompt')
@@ -50,7 +53,8 @@ def exercise(browser, base, width):
             assert redacted.count('[REDACTED]')==2 and '@' not in redacted
             t.press('input[value="endpoint"]','ArrowRight')
             assert t.is_checked('input[value="proxy"]')
-            assert t.inner_text('#location')=='At the filtering proxy'
+            assert t.inner_text('#location')=='At the shared proxy'
+            assert 'original prompt' in t.inner_text('#inspection') and 'shared proxy' in t.inner_text('#reason')
             assert t.input_value('#prompt')==edited and t.input_value('#action')=='redact'
             assert t.inner_text('#decision')=='Redacted' and t.inner_text('#received')==redacted
             t.select_option('#action','block')
@@ -61,6 +65,7 @@ def exercise(browser, base, width):
             assert t.input_value('#prompt')==edited and t.input_value('#action')=='block'
             assert t.inner_text('#decision')=='Blocked'
             assert 'on the device' in t.inner_text('#received')
+            assert 'native hook' in t.inner_text('#reason')
             for mode in ['endpoint','proxy']:
                 click(f'.deployments label:has([value="{mode}"])')
                 assert t.is_visible('#action')

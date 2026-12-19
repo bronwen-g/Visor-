@@ -96,14 +96,14 @@
 <p>This guide describes the planned deployment options. The examples use fictional data and run in your browser.</p>
 <a class="link" href="developers.html">Open the policy simulator <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
 <h2>Endpoint protection</h2>
-<p>Visor checks supported requests on the managed device. An administrator sets the policy. Visor can redact sensitive details and send the rest of the prompt, block the whole request or let it through unchanged.</p>
-<p>Some API hooks can stop a prompt but cannot rewrite it. For tools with that limitation, configure the local gateway to handle redaction. If a hook has already blocked a request, the gateway never receives it.</p>
+<p>On a managed device, Visor combines native API hooks with a local gateway. Hooks can block supported prompts and tool results but cannot edit them. The gateway can block a model request or redact sensitive details before it leaves the device.</p>
+<p>Check the order of the controls. If a native hook matches a redaction rule, it blocks the request and the gateway never receives it. For local redaction, configure the route so the gateway handles that match.</p>
 <p>IT uses device management to lock the background service and its settings so only administrators can disable protection. Installing the service alone does not enforce this restriction.</p>
-<h2>Filtering proxy</h2>
-<p>Route supported requests from connected applications through the Visor proxy. The proxy applies the same policy before forwarding traffic to the AI provider. It can redact matching values, block the entire request or pass it through unchanged.</p>
+<h2>Shared filtering proxy</h2>
+<p>Host a shared proxy in the cloud or on your own infrastructure. Connected applications send the original request to that proxy. It can replace sensitive values with placeholders, block a request or pass it through unchanged.</p>
 <p>Configure the provider connection and policies for each route. Restrict direct connections to the provider if using the proxy is mandatory.</p>
 <h2>Test the same policy in both deployments</h2>
-<p>In the simulator, select <strong>Redact contact details</strong>. Switch between <strong>Endpoint protection</strong> and <strong>Filtering proxy</strong>. In both cases, the provider receives the support question with the customer’s email address replaced by <code>[REDACTED]</code>.</p>
+<p>In the simulator, choose <strong>Redact contact details</strong>. With <strong>Managed device</strong>, the local gateway removes the email address before the question leaves the device. With <strong>Shared proxy</strong>, the proxy receives the original question and removes the address there. In both cases, the AI provider sees <code>[REDACTED]</code> in place of the address.</p>
 <p>Choose <strong>Block the entire request</strong> and try both again. The provider receives nothing. Remove the email address to see either deployment allow the prompt.</p>
 <p>The simulator recognises simple email addresses and UK mobile numbers only. Other sensitive data may pass through unchanged. Use fictional data and never enter secrets.</p>
 <h2>Check coverage and investigate gaps</h2>
