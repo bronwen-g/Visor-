@@ -1,11 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
+const exampleNames = ['James Smith', 'Aisha Green', 'Luca Bell'];
 const scenarios = [
-  ['My name is ', 'James Smith', ', my phone number is ', '07700 900123', ' and I need help understanding my recent assessment results.',
+  ['My name is ', exampleNames[0], ', my phone number is ', '07700 900123', ' and I need help understanding my recent assessment results.',
    'Name and phone number', 'Assessment summary · A-04', 'Fractions 6/10. Focus on equivalent fractions.', 'You scored 6 out of 10 on fractions. Would you like to practise finding equivalent fractions?'],
-  ['I’m ', 'Aisha Green', '. Please explain the fee on account ', '00001234', '.',
+  ['I’m ', exampleNames[1], '. Please explain the fee on account ', '00001234', '.',
    'Name and account number', 'Fee schedule · F-12', 'Replacement card fee £5.', 'The replacement card fee is £5. If you did not request a card, contact your bank.'],
-  ['My name is ', 'Luca Bell', '. Can you confirm the interview format for ', 'luca@example.com', '?',
+  ['My name is ', exampleNames[2], '. Can you confirm the interview format for ', 'luca@example.com', '?',
    'Name and email address', 'Interview guide · R-21', 'First round, 30-minute video call.', 'The first interview is a 30-minute video call.'],
   ['My email is ', 'sam@example.com', ' and my phone number is ', '07700 900456', '. Can I return an unopened item?',
    'Email address and phone number', 'Returns guide · S-08', 'Unopened goods may be returned within 30 days.', 'Yes. You can return the unopened item within 30 days.']
@@ -30,7 +31,7 @@ function renderDemo(protectedMode) {
 
   // All text in this comparison comes from the fixed fictional examples above.
   function message(hide) {
-    if (attached) return 'Explain this assessment (fractions, 6/10) to James Smith. Contact number <mark>07700 900123</mark>.';
+    if (attached) return 'Explain this assessment (fractions, 6/10) to <mark>'+s[1]+'</mark>. Contact number <mark>'+s[3]+'</mark>.';
     if (plain) return 'Can you explain my recent assessment results?';
     return s.slice(0,5).map((v,i) => i%2 ? '<mark>'+(hide?'[REDACTED]':v)+'</mark>' : v).join('');
   }
@@ -558,7 +559,7 @@ if (workflow) {
      'Summarise the policy using only the passages the employee can already access.',
      'Return the summary with source references and log the redaction without storing the staff number.'],
     ['Applicant tracking system', 'A recruiter includes an applicant’s phone number in a prompt for an interview invitation.',
-     'A planned recruitment integration would use an endpoint hook to block the prompt on the device.',
+     'An endpoint hook blocks the prompt on the recruiter’s device.',
      'Visor would forward nothing. No draft is generated.',
      'Ask the recruiter to remove the phone number and try again. Record the block without the original prompt.']
   ];

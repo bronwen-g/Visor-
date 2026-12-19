@@ -23,8 +23,7 @@ class Quiet(WSGIRequestHandler):
 
 def check_education(t, base, layout):
     t.select_option('#industry', index=0)
-    assert 'email and UK mobile' in t.inner_text('#demo a[href="developers.html"]')
-    assert 'fewer data types' in t.inner_text('#demo a[href="developers.html"]')
+    assert 'Try these examples' in t.inner_text('#demo a[href="developers.html"]')
     for example, decision, rule, reference in [
         ('question', 'Redacted', 'IN-01', 'NB-1042'),
         ('plain', 'Allowed', 'IN-01', 'SIM-101'),

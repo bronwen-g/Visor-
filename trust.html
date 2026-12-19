@@ -92,7 +92,7 @@
 </div><main id="intro" tabindex="-1"><section class="wrap reading">
 <div class="label">Trust Centre · Pre-launch</div>
 <h1>How Visor protects your AI requests</h1>
-<p>Your organisation chooses what can reach an AI provider. The managed device pilot checks supported local Codex requests. The shared proxy and application controls are planned. Only traffic through a configured control is in scope.</p>
+<p>Your organisation chooses what can reach an AI provider. Visor can check supported local Codex requests on a managed device or application traffic routed through a shared proxy. Only requests that pass through a configured control are in scope.</p>
 
 <h2>What would Visor forward?</h2>
 <p>Suppose a support agent asks AI to draft a reply and includes a customer’s email address. The policy your security team sets determines what happens next.</p>
@@ -114,23 +114,23 @@
 <p>If your organisation enables match review, someone with explicit permission can open a decision, select a reason and see a masked identifier and a fingerprint. Visor records who reviewed the match, when and why.</p>
 <p>A reviewer can compare the fingerprint with one generated locally from a known API key and verify the key with its issuer. Visor never stores the full key for review. Masked identifiers and fingerprints stay out of standard dashboards and audit exports.</p></details>
 <details open id="roles"><summary>Who can pause and restart a feature?</summary>
-<p>In the planned school workflow, the incident owner acknowledges the alert. A platform operator can pause the affected route independently. If the owner misses the deadline, the Duty Manager receives the alert. The Head of Operations is the backup.</p>
+<p>In the school example, the incident owner acknowledges the alert. A platform operator can pause the affected route independently. If the owner misses the deadline, the Duty Manager receives the alert. The Head of Operations is the backup.</p>
 <p>The owner approves recovery after investigation and passing tests. The operator restarts the approved release and verifies service. A missed deadline never grants restart permission.</p>
 <a class="link" href="./#coverage">Try the fictional school dashboard <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
 
 <h2>Where does the data go?</h2>
 <details open><summary>Where is the original text processed?</summary>
 <p>On a managed device, native hooks can block supported prompts and withhold tool results but cannot rewrite them. The local gateway can redact sensitive details before the request leaves the device.</p>
-<p>In the planned shared deployment, the original reaches your organisation’s proxy in the cloud or on site. The design processes the body in memory and discards it after the request. Operators must exclude bodies, credentials and removed values from proxy logs, error reports and tracing, and verify those settings. Application and provider logs have their own retention rules.</p></details>
+<p>With a shared proxy, the original request reaches your organisation’s infrastructure in the cloud or on site. The proxy is designed to process the body in memory and discard it after the request. Operators must exclude bodies, credentials and removed values from proxy logs, error reports and tracing, and verify those settings. Application and provider logs have their own retention rules.</p></details>
 <details><summary>Can a reply contain restored values?</summary>
 <p>With local restoration enabled, a temporary map in device memory lets Visor restore supported placeholders in assistant text. The standalone gateway discards the map after the request. The macOS launcher can keep a thread’s map for up to 30 minutes of inactivity. Restored text may appear in local chat history. Privileged reviewers see only the separate masked match information.</p></details>
 <details><summary>Who deletes records and manages storage?</summary>
-<p>Decision and policy history on devices survives sync. The organisation’s console has a separate audit history. Neither has automatic expiry. The pilot has no per-record deletion control.</p>
+<p>Decision and policy history on devices survives sync. The organisation’s console has a separate audit history. Neither has automatic expiry. There is no control to delete individual records.</p>
 <p>Your organisation sets retention periods and monitors disk space. At retirement, IT stops collection and uses its storage tools to erase expired device and console databases, including separate match records. Administrators also remove expired exports, diagnostics and backups. Before rollout, check that this process can meet your deletion deadlines. Disabling capture leaves earlier records in place.</p></details>
 
 <h2>How are decisions checked?</h2>
 <details open><summary>How would a grade recommendation be recognised?</summary>
-<p>The pilot checks for patterns and configured terms. It can miss unfamiliar formats or values split across messages. The fictional school adds a planned check for a grade change flagged by the application or a phrase such as “raise the grade”.</p>
+<p>Visor checks for patterns and configured terms. It can miss unfamiliar formats or values split across messages. The fictional school checks for a grade change flagged by the application or a phrase such as “raise the grade”.</p>
 <p>Under OUT-04 v1.0, the school checks its approval log for a signed-in teacher’s decision on that exact draft. Missing approval or an uncertain match holds the draft. A teacher reviews it in the school application and releases or rejects it. Edits require a fresh review. The Learning Lead reviews false alarms with analysts. OUT-02 v1.0 still withholds replies containing contact details.</p></details>
 <details><summary>What triggers another test?</summary>
 <p>In the school example, a change to the model, prompt or integration triggers regression tests before release. The new tutor prompt in 2.4 failed one of 20 checks under OUT-02 v1.0. Release 2.4 stays on hold even if 2.3 restarts.</p>
@@ -138,7 +138,7 @@
 <a class="link" href="verification.html">See the sample verification record <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
 <details><summary>What do the tests prove?</summary>
 <p>The website uses fictional examples and sends no prompts to a provider. A decision record documents what Visor did. It cannot confirm delivery.</p>
-<p>In separate local pilot tests, a mock HTTP server stood in for the AI provider. Testers inspected the requests it captured for synthetic values and placeholders and counted requests after a block. This evidence applies only to the tested routes and examples. It cannot establish live provider receipt or certify the service.</p></details>
+<p>In separate local tests, a mock HTTP server stood in for the AI provider. Testers inspected the requests it captured for synthetic values and placeholders and counted requests after a block. This evidence applies only to the tested routes and examples. It cannot establish live provider receipt or certify the service.</p></details>
 <a class="link" href="documentation.html#failures">See what happens when checks fail <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
 </section>
 </main>

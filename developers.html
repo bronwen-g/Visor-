@@ -92,7 +92,7 @@
 </div><main id="intro" tabindex="-1"><section class="lab tint"><div class="wrap">
 <div class="label">Pre-launch demo · Fictional data only</div>
 <h1>Test an AI policy.</h1>
-<p id="policy"><strong>CONTACT-01 v1.0</strong> checks only simple email addresses and UK mobile numbers. Try the same rule on a managed device or a planned shared proxy.</p>
+<p id="policy">See how Visor handles names, email addresses, UK mobile numbers and account numbers on a managed device or at a shared proxy.</p>
 <div class="bench">
 <div class="editor">
 <fieldset class="deployments">
@@ -101,15 +101,19 @@
 <label><input type="radio" name="deployment" value="proxy">Shared proxy</label>
 </fieldset>
 <div class="controls">
-<label for="action">When Visor detects contact details</label>
-<select id="action"><option value="redact">Redact contact details</option><option value="block">Block the entire request</option></select>
+<label for="action">When Visor detects personal details</label>
+<select id="action"><option value="redact">Redact personal details</option><option value="block">Block the entire request</option></select>
 <div class="prompt-tools"><label for="prompt">Sample prompt</label><button id="reset-prompt">Reset</button></div>
 <textarea id="prompt" aria-describedby="policy scope" maxlength="500" rows="3" autocomplete="off" spellcheck="false">Draft a reply to customer@example.test about a jacket return.</textarea>
-<div class="prompt-tools samples">
-<button data-prompt="Can I return this jacket?">Try a question</button>
-<button data-prompt="customer@example.test and +44 7700 900123">Try email + mobile</button>
+<div class="samples" role="group" aria-label="Load a sample prompt">
+<button data-scenario="0">Education</button>
+<button data-scenario="1">Finance</button>
+<button data-scenario="2">Recruitment</button>
+<button data-scenario="3">Support</button>
+<button data-prompt="Can I return this jacket?">Plain question</button>
+<button data-prompt="customer@example.test and +44 7700 900123">Email + mobile</button>
 </div>
-<small id="scope">Names and account numbers alone won’t trigger this rule. Your prompt stays in this browser. No AI provider is contacted.</small>
+<small id="scope">Try the example names and eight-digit account numbers. Use fictional data only. Your prompt stays in this browser.</small>
 </div>
 </div>
 <div class="simulation">

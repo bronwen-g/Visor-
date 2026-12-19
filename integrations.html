@@ -95,13 +95,13 @@
 <h1>Where should Visor check a request?</h1>
 <p>Start with where the original request can travel. Only traffic that passes through a configured control can be checked.</p>
 <h2>On a managed device</h2>
-<p>In the local Codex pilot, native hooks can stop supported prompts or withhold tool results. They cannot edit them. A local gateway can redact or block model requests before they leave the device.</p>
-<h2>At a shared proxy · Planned</h2>
+<p>In supported local Codex sessions, native hooks can stop prompts or withhold tool results. They cannot edit them. A local gateway can redact or block model requests before they leave the device.</p>
+<h2>At a shared proxy</h2>
 <p>Applications send the original request to a shared filtering proxy in the cloud or on your own infrastructure. The proxy can redact sensitive details or block the request before it reaches the AI provider.</p>
 <div class="actions"><button class="dark" data-open="access">Join the waitlist <svg aria-hidden="true"><use href="#arr"/></svg></button><a class="link" href="developers.html">Try the simulator <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
 </div>
 <div class="flow">
-<label for="workflow">Explore a planned workflow</label>
+<label for="workflow">Explore a workflow</label>
 <select id="workflow"><option>Customer support · Shared proxy</option><option>Internal search · Local gateway</option><option>Recruitment · Endpoint hook</option></select>
 <ol class="route-map" aria-live="polite">
 <li><svg aria-hidden="true"><use href="#data"/></svg><div><b id="source-name"></b><p id="source-info"></p></div></li>
@@ -109,14 +109,14 @@
 <li><svg aria-hidden="true"><use href="#ai"/></svg><div><b>What Visor would forward</b><p id="model-info"></p></div></li>
 <li><svg aria-hidden="true"><use href="#controls"/></svg><div><b>Outcome and audit record</b><p id="return-info"></p></div></li>
 </ol>
-<small>Fictional examples of planned connections. No requests leave your browser.</small>
+<small>These fictional examples run entirely in your browser.</small>
 </div></div></section>
 <section class="wrap band duo">
 <div><div class="label">Planning a rollout</div><h2>Start with one team.</h2><p>Choose a tool your team uses every day. Agree what the AI provider needs to see, what should stay private and who can change the policy.</p>
 <a class="link" href="documentation.html">Read the deployment guide <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
 <div>
 <details open><summary>Which option fits our environment?</summary><p>Use a local gateway when sensitive values must stay on the device. Use a shared proxy when several applications need one place to enforce policy. You can combine both. A request stopped by a native hook never reaches either gateway or proxy.</p></details>
-<details><summary>Can an employee switch protection off?</summary><p>IT needs to restrict service and settings changes through device management and prevent direct connections to the provider. The installer alone cannot enforce those restrictions. In the planned proxy deployment, an outage stops new requests without a direct retry.</p></details>
+<details><summary>Can an employee switch protection off?</summary><p>IT needs to restrict service and settings changes through device management and prevent direct connections to the provider. The installer alone cannot enforce those restrictions. If the shared proxy goes offline, requests stop without a direct retry.</p></details>
 <details><summary>Does our application need to change?</summary><p>Basic filtering can use an existing supported route. To restrict a pupil record, the application must verify the signed-in user, task and permissions before returning data. To pause one feature, it needs a dedicated route, a trusted feature identifier or an application switch.</p><a class="link" href="documentation.html#application-controls">See how the school example works <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
 <details><summary>How do we check coverage?</summary><p>Compare the requests you expect from device and application logs with the decisions Visor records. Investigate gaps and duplicates separately. Visor can only check requests that pass through a configured control.</p><a class="link" href="./#coverage">Explore the example dashboard <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
 </div>

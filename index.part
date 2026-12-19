@@ -33,8 +33,8 @@
 <div class="duo"><div><div class="label">How Visor works</div><h2>Two ways to enforce your AI policies.</h2>
 <h3>Endpoint protection</h3>
 <p>On a managed device, supported Codex hooks can block a prompt or withhold a tool result. A local gateway can redact a request before it leaves the device if a hook hasn’t already stopped it.</p>
-<h3>Filtering proxy · Planned</h3>
-<p>Applications would send the original request to a shared proxy in your cloud or on your network. The proxy would block or redact it before forwarding. Both options cover only traffic routed through a configured control.</p>
+<h3>Filtering proxy</h3>
+<p>Applications send the original request to a shared proxy in your cloud or on your network. The proxy can block or redact it before forwarding. Both options cover only traffic routed through a configured control.</p>
 <a class="link" href="integrations.html">Compare deployment options →</a>
 </div><div class="journey">
 <div class="diagram" aria-hidden="true">
@@ -95,12 +95,12 @@
 <div class="traces"><details id="record"><summary>Governance decision record</summary><dl></dl></details>
 <details id="trace"><summary>Inspect model access and reply</summary><ol></ol></details></div>
 </div>
-<small>Pre-launch simulation. The school connection is planned. All messages and checks stay in your browser.</small>
-<a class="link" href="developers.html">Try the email and UK mobile policy →<small>This simulator checks fewer data types than the industry examples above.</small></a></section>
+<small>All messages and checks in this simulation stay in your browser.</small>
+<a class="link" href="developers.html">Try these examples in the simulator →</a></section>
 <section class="night" id="coverage"><div class="wrap band">
 <div class="label">Control centre · Interactive demo</div>
 <h2>See the risk. Take control.</h2>
-<p>This fictional school has connected three AI features. Investigate an incident, pause one feature and approve its return to service. The planned controls run here as a browser simulation.</p>
+<p>This fictional school has connected three AI features. Investigate an incident, pause one feature and approve its return to service. The simulation runs in your browser.</p>
 <div class="flow console">
 <div class="toolbar overview">
 <div><h3>Northbank Learning</h3><small>December 2026 review · Fictional incidents on 1 January 2027</small></div>
@@ -187,7 +187,7 @@
 <section class="wrap duo band" id="testing">
 <div><div class="label">Continuous protection</div><h2>Your AI evolves.<br>Your protection should keep up.</h2>
 <p>AI systems are constantly changing. A new model, an updated prompt or an additional feature can introduce risks that previous assessments never considered.</p>
-<p>In Northbank’s planned release process, a new model ID, prompt revision or connector change triggers a test run before rollout.</p></div>
+<p>At Northbank, a new model ID, prompt revision or connector change triggers a test run before rollout.</p></div>
 <div><div class="comparison"><div class="label">Fictional release comparison</div><h3><a class="rule" href="verification.html#OUT-02">OUT-02 v1.0</a> · Withhold replies with contact details</h3>
 <div class="pair"><div>Release 2.3<b>✓ Passed</b>20 of 20 checks</div><div>Release 2.4<b class="warn">Needs attention</b>19 of 20 checks</div></div>
 <small>A new tutor prompt echoed a fictional phone number in one test. The QA Lead must fix the prompt and rerun all 20 checks by 5 January 2027. Restarting 2.3 leaves 2.4 on hold.</small></div>
@@ -208,7 +208,7 @@
 <section id="badge" class="wrap band duo">
 <div><div class="label">Protected by Visor</div><h2>Make your commitment to responsible AI visible.</h2>
 <p>Give your customers greater confidence in the AI powering your products and services.</p>
-<p>The proposed Protected by Visor programme will allow businesses to share independently reviewable information about the safeguards applied to their AI features.</p></div>
+<p>Protected by Visor is designed to help businesses share evidence of the safeguards they apply to their AI features.</p></div>
 <div class="centre"><a href="verification.html" class="seal">{{badge}}Explore a sample verification →</a>
 <small>Illustrative example only. No official accreditation, regulatory approval or guarantee of compliance.</small></div>
 </section>
