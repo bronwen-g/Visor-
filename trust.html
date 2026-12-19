@@ -108,7 +108,7 @@
 <p>Administrators publish policies. Administrators and analysts can investigate incidents and export audit records. Enrolled devices send decision records with an ID, device alias, time, category, policy version and action. These exclude prompts, tool output and original values.</p>
 <details open><summary>How can an analyst investigate a pupil incident?</summary>
 <p>In the fictional school, the connector links decision IDs to application request IDs. For NB-2001, an analyst compares the route, release and categories with permitted application logs. The tutor had combined an assessment with contact details. IN-02 v1.0 blocked the request before redaction. The analyst can investigate without opening a pupil record.</p>
-<p>If the ID link is missing, the analyst asks the application owner to investigate the gap.</p>
+<p>If the link is missing, the analyst asks the application owner to investigate. Access to individual cases does not establish how many requests the organisation made.</p>
 <a class="link" href="verification.html#NB-2001">See the test for NB-2001 <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
 <details open><summary>How can a reviewer identify a blocked or redacted key?</summary>
 <p>If your organisation enables match review, someone with explicit permission can open a decision, select a reason and see a masked identifier and a fingerprint. Visor records who reviewed the match, when and why.</p>
@@ -129,6 +129,10 @@
 <p>Your organisation sets retention periods and monitors disk space. At retirement, IT stops collection and uses its storage tools to erase expired device and console databases, including separate match records. Administrators also remove expired exports, diagnostics and backups. Before rollout, check that this process can meet your deletion deadlines. Disabling capture leaves earlier records in place.</p></details>
 
 <h2>How are decisions checked?</h2>
+<details open><summary>What does the decision recording rate tell me?</summary>
+<p>Visor checks how many distinct request IDs in its intake log have a recorded decision. Duplicate decisions count once. Even a perfect recording rate cannot rule out traffic bypassing Visor.</p>
+<p>Visor can show organisation-wide coverage only with a connected, independent source that logs all AI requests for the same period. It compares those request IDs with the IDs Visor received. An unmatched ID needs investigation and does not by itself prove a bypass.</p>
+<a class="link" href="documentation.html#recording">See how the two measures work <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
 <details open><summary>How would a grade recommendation be recognised?</summary>
 <p>Visor checks for patterns and configured terms. It can miss unfamiliar formats or values split across messages. The fictional school checks for a grade change flagged by the application or a phrase such as “raise the grade”.</p>
 <p>Under OUT-04 v1.0, the school checks its approval log for a signed-in teacher’s decision on that exact draft. Missing approval or an uncertain match holds the draft. A teacher reviews it in the school application and releases or rejects it. Edits require a fresh review. The Learning Lead reviews false alarms with analysts. OUT-02 v1.0 still withholds replies containing contact details.</p></details>

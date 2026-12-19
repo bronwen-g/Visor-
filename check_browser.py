@@ -1,5 +1,5 @@
 """Exercise a temporary local instance with synthetic data."""
-import os, shutil, tempfile, threading, sqlite3
+import json, os, shutil, tempfile, threading, sqlite3
 from pathlib import Path
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 from playwright.sync_api import expect, sync_playwright
@@ -192,6 +192,78 @@ def check_deadlines(t):
         expect(entries).to_contain_text(due+':00 · '+owner+' acknowledgement overdue')
 
 
+def check_report(t, filename):
+    report = t.locator('a[download]')
+    expect(report).to_have_attribute('href', filename)
+    with t.expect_download() as download:
+        report.click()
+    assert download.value.path().read_bytes() == Path(__file__).with_name(filename).read_bytes()
+
+
+def check_source(t, base, layout, width):
+    source = base+'sample-gateway.json'
+    toggle = t.locator('#toggle-source')
+    summary = t.locator('#source-review')
+    metric = t.locator('#org-coverage')
+
+    def disconnected():
+        expect(toggle).to_be_enabled()
+        expect(toggle).to_have_attribute('aria-expanded', 'false')
+        expect(metric).to_be_hidden()
+        expect(t.locator('a[download]')).to_have_attribute('href', 'governance-report.pdf')
+        assert '99.751%' not in t.inner_text('main')
+
+    def connected():
+        expect(metric).to_be_visible()
+        expect(toggle).to_have_attribute('aria-expanded', 'true')
+        expect(metric.locator('#org-rate')).to_have_text('99.751%')
+        for value in ['Organisation-wide coverage', '100,000', '100,250', 'Northbank API gateway']:
+            expect(summary).to_contain_text(value)
+        assert '99.997%' in t.inner_text('main')
+        check_report(t, 'governance-report-connected.pdf')
+        layout()
+
+    t.goto(base+'#source-review')
+    expect(toggle).to_be_visible()
+    disconnected()
+    with t.expect_response(source):
+        toggle.press('Enter')
+    connected()
+    t.click('.recording-summary a[href="#evidence-review"]')
+    expect(t.locator('#evidence-review')).to_be_visible()
+    assert t.inner_text('#percent') == '99.997%'
+    t.select_option('#route', index=1)
+    assert t.inner_text('#percent') == '99.998%'
+    # Changing the Visor route filter must leave the independent comparison alone.
+    expect(t.locator('#org-rate')).to_have_text('99.751%')
+    with t.expect_response(source):
+        t.click('.seal')
+    t.wait_for_url(base+'verification.html')
+    connected()
+    toggle.click()
+    disconnected()
+    t.goto(base+'#source-review')
+    disconnected()
+    toggle.click()
+    expect(metric).to_be_visible()
+    t.click('#reset-demo')
+    disconnected()
+    assert t.text_content('#percent') == '99.997%'
+
+    if width == 1440:
+        # A remembered selection must never stand in for complete, current evidence.
+        fixture = json.loads(Path(__file__).with_name('sample-gateway.json').read_text())
+        for change in [{'period':'2026-11'}, {'scope':'tutor'}, {'uniqueRequests':0,'matchedIntake':0},
+                       {'uniqueRequests':100300}, {'matchedIntake':99997}]:
+            toggle.click()
+            expect(metric).to_be_visible()
+            t.route(source, lambda route: route.fulfill(json={**fixture, **change}), times=1)
+            with t.expect_response(source):
+                t.reload()
+            disconnected()
+            assert t.text_content('#percent') == '99.997%'
+
+
 def exercise(browser, base, width):
     t = browser.new_page(viewport={'width':width,'height':850}, reduced_motion='reduce',
                          is_mobile=width<800, has_touch=width<800)
@@ -328,6 +400,8 @@ def exercise(browser, base, width):
     t.wait_for_url(base+'#coverage')
     assert t.locator('header').bounding_box()['y']==0
     assert t.locator('.metrics b').count()==5
+    assert 'Decision recording rate' in t.inner_text('.metrics')
+    assert '99.997%' in t.inner_text('.metrics')
     assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='3'
     t.locator('.hint').first.focus()
     assert t.is_visible('#percent-tip')
@@ -354,6 +428,7 @@ def exercise(browser, base, width):
         assert sum(int(value.replace(',','')) for value in daily)==int(total.replace(',',''))
         expected_gaps=GAPS[i-1:i] if i else GAPS
         assert t.inner_text('#records')==records and t.inner_text('#unique')==unique
+        assert t.inner_text('#percent')==['99.997%', '99.998%', '99.996%', '99.993%'][i]
         assert t.inner_text('#duplicates')==duplicates and t.inner_text('#redactions')==redactions
         assert t.inner_text('#missing')==str(len(expected_gaps))
         assert t.locator('#gaps details').count()==len(expected_gaps)
@@ -380,9 +455,9 @@ def exercise(browser, base, width):
                 assert all(value in t.inner_text('main') for value in gap)
             assert '1,289 actions' in t.inner_text('main') and '19/20' in t.inner_text('main')
             layout()
-        with t.expect_download() as download:
-            click('a[download]')
-        assert download.value.path().read_bytes()==Path(__file__).with_name('governance-report.pdf').read_bytes()
+        expect(t.locator('#org-coverage')).to_be_hidden()
+        check_report(t, 'governance-report.pdf')
+    check_source(t, base, layout, width)
     t.goto(base)
     t.locator('a[href="assessment.html"]').first.click()
     for answer,score in [(0,'100%'),(1,'50%'),(3,'0%'),(2,'0%')]:

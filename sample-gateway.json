@@ -1,0 +1,7 @@
+{
+  "source": "Northbank API gateway",
+  "period": "2026-12",
+  "scope": "organisation",
+  "uniqueRequests": 100250,
+  "matchedIntake": 100000
+}

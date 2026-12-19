@@ -102,8 +102,8 @@
 <div class="workspace">
 <div class="crumb">Northbank Learning <i>/</i> Governance <em>Sample data</em></div>
 <div class="summary-title">Control centre <small>December review · 1 Jan 2027</small></div>
-<div class="numbers"><div>Governance coverage<b>99.997%</b></div><div>Active risks<b id="mini-risks">3</b></div><div>Actions + pauses<b id="mini-actions">1,289</b></div></div>
-<div class="spark-label">Daily AI requests · December 2026</div>
+<div class="numbers"><div>Decision recording rate<b id="mini-rate">99.997%</b></div><div>Active risks<b id="mini-risks">3</b></div><div>Actions + pauses<b id="mini-actions">1,289</b></div></div>
+<div class="spark-label">Requests received by Visor · December 2026</div>
 <div class="spark"><div>6k<br>4k<br>2k<br>0</div>
 <svg viewBox="0 0 580 150" preserveAspectRatio="none"><defs><linearGradient id="skyfill" x2="0" y2="1"><stop stop-color="#4367ff" stop-opacity=".29"/><stop offset="1" stop-color="#4367ff" stop-opacity=".015"/></linearGradient></defs>
 <path d="M0 1H580M0 50H580M0 100H580M0 150H580" stroke="#e4eaf2" stroke-width="1"/>
@@ -223,12 +223,24 @@
 <button id="reset-demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></svg>Reset demo</button>
 </div>
 <div class="metrics">
-<div><button class="hint" aria-describedby="percent-tip">Governance coverage <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="percent-tip" hidden>99,997 of 100,000 expected December requests across three routes have a matching decision. Three are under investigation.</span><b>99.997%</b></div>
+<div><button class="hint" aria-describedby="percent-tip">Decision recording rate <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="percent-tip" hidden>Requests with a recorded decision divided by distinct requests Visor received. Each request ID counts once, even if a decision was logged twice.</span><b id="recording-rate">99.997%</b></div>
 <div><button class="hint" aria-describedby="risks-tip">Active risks <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="risks-tip" hidden>Risks that still need action, including those contained by a pause.</span><b id="active-risks">3</b></div>
 <div><button class="hint" aria-describedby="actions-tip">Interventions <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="actions-tip" hidden>December policy actions plus pauses you make in this demo. A restart keeps the pause in the count.</span><b id="interventions">1,289</b></div>
 <div><button class="hint" aria-describedby="response-tip">Average response time <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="response-tip" hidden>Mean time to first acknowledgement for incidents closed before this simulation.</span><b>2m 14s</b></div>
 <div><button class="hint" aria-describedby="incidents-tip">Unresolved incidents <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="incidents-tip" hidden>Open incidents across all three features. In this example each risk has one incident.</span><b id="unresolved">3</b></div>
 </div>
+<p class="recording-summary">Visor recorded decisions for <strong>99,997 of 100,000</strong> requests it received in December. <a class="rule" href="#evidence-review">Review the 3 missing decisions</a></p>
+<div id="source-review">
+  <div class="source-controls">
+    <div role="status">
+      <strong id="source-status">No independent source connected</strong>
+      <p id="source-help">Visor only sees requests that reach it. Compare them with Northbank’s fictional API gateway log for all AI traffic in December.</p>
+    </div>
+    <button type="button" id="toggle-source" aria-controls="org-coverage" aria-expanded="false">Connect sample log</button>
+  </div>
+  <div id="org-coverage" aria-live="polite" hidden></div>
+</div>
+
 <div class="ledger">
 <div><b>December interventions</b><p>1,240 redactions · 37 withheld replies · 12 denied reads · 0 input blocks · 0 grade holds</p></div>
 <div><b>1,289 actions + <span id="pauses">0 demo pauses</span></b><p>One request can trigger several actions.</p></div>
@@ -271,14 +283,14 @@
 </details>
 </template>
 <div id="changes" class="sr" role="status"></div>
-<details id="activity"><summary><svg aria-hidden="true"><use href="#icon-chart"/></svg>December usage, coverage and missing evidence</summary>
+<details id="activity"><summary><svg aria-hidden="true"><use href="#icon-chart"/></svg>December requests and recorded decisions</summary>
 <div class="toolbar"><label for="route">Application route</label>
 <select id="route"><option>All three routes</option><option>Tutor · /tutor</option><option>Results · /results</option><option>Feedback · /feedback</option></select></div>
 <div class="totals" aria-live="polite">
-<div>AI requests <b id="volume"></b></div>
+<div>Requests received by Visor <b id="volume"></b></div>
 <div>Data withheld from AI <b id="saved"></b></div>
 <div>Requests redacted <b id="redactions"></b></div>
-<div>Governance coverage <b id="percent"></b></div>
+<div>Decision recording rate <b id="percent"></b></div>
 </div>
 <div class="insights">
 <div><div class="chart-tabs" role="group" aria-label="Daily trend"><button aria-pressed="true">AI requests</button><button aria-pressed="false">Data protected</button></div>
@@ -292,12 +304,12 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="Daily figures for December">
 <table><thead><tr><th>December</th><th>Requests</th><th>Protected (kB)</th></tr></thead><tbody></tbody></table>
 </div></details></div>
-<div class="audit" id="evidence-review"><h3>Evidence review</h3>
-<dl><dt>Governance records</dt><dd id="records"></dd><dt>Unique matched requests</dt><dd id="unique"></dd><dt>Duplicate records</dt><dd id="duplicates"></dd><dt>Unaccounted interactions</dt><dd id="missing"></dd></dl>
-<details id="reconcile"><summary>How the totals reconcile</summary><p></p></details>
-<h3>Investigate missing evidence</h3><div id="gaps"></div></div>
+<div class="audit" id="evidence-review"><h3>Decision records</h3>
+<dl><dt>Decision log entries</dt><dd id="records"></dd><dt>Requests with a decision</dt><dd id="unique"></dd><dt>Duplicate records</dt><dd id="duplicates"></dd><dt>Missing decisions</dt><dd id="missing"></dd></dl>
+<details id="reconcile"><summary>How the rate is calculated</summary><p></p></details>
+<h3>Investigate missing decisions</h3><div id="gaps"></div></div>
 </div>
-<small>The three December gaps are separate from the January incidents. Resolving an incident leaves coverage unchanged. Coverage measures decision evidence on these three routes. It cannot establish detection accuracy or provider receipt. A missing decision alone does not establish a breach.</small>
+<small>Visor compares its own intake log with its decision log. These figures cannot show how accurately Visor detected sensitive data or what a provider received. Resolving a January incident leaves the December records unchanged.</small>
 </details></div>
 </div></section>
 <section class="wrap duo band" id="testing">
@@ -313,13 +325,13 @@
 <details><summary>Historical comparisons</summary><p>Understand how your governance, risks and protections have changed over time.</p></details></div></section>
 <section id="reporting" class="tint"><div class="wrap band duo">
 <div><div class="label">Governance reporting</div><h2>Turn AI activity into evidence your customers can trust.</h2>
-<p>Your customers want to understand how their information is protected. Your leadership team needs visibility into risk. Your compliance team needs evidence.</p>
-<p>Visor brings these requirements together through clear, accessible governance reporting.</p>
-<a class="link" href="governance-report.pdf" download>Download a sample governance report <svg class="arrow below" aria-hidden="true"><use href="#arr"/></svg> <small>PDF · Illustrative data</small></a></div>
+<p>See how often Visor recorded a decision for the requests it received. Compare routes, review missing decisions and see who is following up.</p>
+<p>The report includes a comparison with the organisation’s total AI traffic only when you <a class="rule" href="#source-review">connect an independent log</a> covering the same period.</p>
+<a class="link" href="governance-report.pdf" download>Download a sample governance report <svg class="arrow below" aria-hidden="true"><use href="#arr"/></svg> <small>PDF · Visor records only</small></a></div>
 <div class="reports">
-<details name="audience" open><summary>For business leaders</summary><p>Understand your organisation’s exposure to AI risk and identify where action is required.</p><div class="excerpt">Illustrative review · 99.997% coverage<br>Keep release 2.4 on hold. Follow up with the three assigned owners on 3 and 4 January 2027.</div></details>
+<details name="audience" open><summary>For business leaders</summary><p>Understand your organisation’s exposure to AI risk and identify where action is required.</p><div class="excerpt">Illustrative review · 99.997% decision recording rate<br>Keep release 2.4 on hold. Follow up with the three assigned owners on 3 and 4 January 2027.</div></details>
 <details name="audience"><summary>For developers</summary><p>Investigate individual interactions, identify failed checks and understand how policies affect your applications.</p><div class="excerpt">Illustrative test · OUT-02 v1.0<br>One phone number passed the output check in 2.4. Review the updated tutor prompt and rerun 20 tests.</div></details>
-<details name="audience"><summary>For customers and auditors</summary><p>Review the protections in place, the evidence supporting them and any outstanding issues.</p><div class="excerpt">Illustrative scope · Three monitored routes<br>99,997 of 100,000 expected requests matched a decision. Three are under investigation. Other routes are outside this review.</div></details></div>
+<details name="audience"><summary>For customers and auditors</summary><p>Review the protections in place, the evidence supporting them and any outstanding issues.</p><div class="excerpt">Illustrative scope · Three monitored routes<br>Visor received 100,000 requests and recorded decisions for 99,997. The three missing decisions are under investigation.</div></details></div>
 </div></section>
 <section id="badge" class="wrap band duo">
 <div><div class="label">Protected by Visor</div><h2>Make your commitment to responsible AI visible.</h2>

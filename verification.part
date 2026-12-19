@@ -1,20 +1,22 @@
 <section class="wrap reading">
 <div class="label">Pre-launch · Sample verification · Fictional data</div>
 <h1>Northbank Learning</h1>
-<p>Three requests lack a matching decision. Release 2.3 remains in use while the school investigates. A separate test failure keeps release 2.4 on hold.</p>
-<div class="certificate">{{badge}}<div><strong>Sample record · PV-2026-006</strong><p>Three evidence gaps · One release on hold</p></div></div>
+<p>Visor received three requests with no matching decision in the log. Release 2.3 remains in use while the school investigates. A separate test failure keeps release 2.4 on hold.</p>
+<div class="certificate">{{badge}}<div><strong>Sample record · PV-2026-006</strong><p>Three missing decisions · One release on hold</p></div></div>
 <dl><dt>Monitoring period</dt><dd>1–31 December 2026</dd><dt>Review date</dt><dd>1 January 2027</dd><dt>Sample expiry date</dt><dd>1 April 2027</dd></dl>
 <small>This example illustrates the Protected by Visor programme. It confers no accreditation, regulatory approval or guarantee of compliance. No provider receives these examples.</small>
-<a class="link" href="governance-report.pdf" download>Download the illustrative report ↓</a>
+<a class="link" href="governance-report.pdf" download>Download the illustrative report ↓ <small>PDF · Visor records only</small></a>
 
-<h2>December coverage</h2>
-<p><strong>99,997 of 100,000 expected requests (99.997%)</strong> across /tutor, /results and /feedback have a matching decision. The 100,000 records include three duplicates. Coverage measures the evidence available on these routes. It cannot establish detection accuracy or what reached a provider.</p>
+<h2>December decision recording rate</h2>
+<p><strong>99.997%</strong> of the requests Visor received had a recorded decision. Visor logged 100,000 distinct requests across /tutor, /results and /feedback. After excluding three duplicate decision records, 99,997 request IDs had a match.</p>
+{{source-review}}
+<p>The recording rate cannot establish detection accuracy or confirm what reached a provider. The school is investigating three missing decisions.</p>
 <dl class="policy-outcomes">
-<dt>NB-1842</dt><dd>/tutor · Platform Lead to compare application and gateway IDs by 3 January 2027.</dd>
+<dt>NB-1842</dt><dd>/tutor · Platform Lead to compare Visor intake and decision IDs by 3 January 2027.</dd>
 <dt>NB-5237</dt><dd>/results · Integration Lead to compare the retry with the first attempt by 3 January 2027.</dd>
 <dt>NB-9718</dt><dd>/feedback · Data Lead to check the export window by 4 January 2027.</dd>
 </dl>
-<a class="link" href="./#evidence-review">Investigate the three gaps →</a>
+<a class="link" href="./#evidence-review">Investigate the three missing decisions →</a>
 
 <h2>How the school counts interventions</h2>
 <p>The school recorded <strong>1,289 actions</strong> in December. One request can trigger several actions. Removing two fields from one prompt counts as one redaction. January incidents and pauses in the demo sit outside this total.</p>

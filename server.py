@@ -47,6 +47,8 @@ FILES = {
     "/results.html": "text/html; charset=utf-8",
     "/product.js": "text/javascript",
     "/governance-report.pdf": "application/pdf",
+    "/governance-report-connected.pdf": "application/pdf",
+    "/sample-gateway.json": "application/json",
     "/": "text/html; charset=utf-8",
     "/index.html": "text/html; charset=utf-8",
     "/early-access.html": "text/html; charset=utf-8",

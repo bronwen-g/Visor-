@@ -127,8 +127,15 @@
 <p>On all three routes, a proxy outage stops new requests without a direct retry. Failed filtering, identity checks or audit writes stop forwarding. If a reply cannot be checked or recorded, the application holds it for review. Held drafts stay private until the required checks and approval succeed.</p>
 <p>Allowing a request with a warning sends the original text. This requires an explicit policy choice. The school never uses warnings as a fallback for unavailable checks.</p></details>
 
-<h2>Check coverage and investigate gaps</h2>
-<p>Test whether a standard user can disable controls or reach the provider directly. Compare expected request IDs from an independent application log with decision IDs linked by the connector. Count distinct matches and investigate gaps and duplicates separately.</p>
+<h2 id="recording">What can Visor measure on its own?</h2>
+<p>Visor logs a request ID when a request arrives. The <strong>decision recording rate</strong> measures the percentage of distinct request IDs with a matching decision. Count each request once, even if the decision log contains duplicates. A missing decision means Visor saw the request but the reviewer cannot verify the outcome.</p>
+<p>At Northbank, Visor recorded decisions for 99,997 of the 100,000 requests it received in December. The recording rate was 99.997%. Visor’s own logs cannot reveal traffic that never reached it.</p>
+<details open><summary>How can we measure traffic outside Visor?</summary>
+<p>Connect an independent source, such as an upstream API gateway that logs all AI requests across the organisation. Check that it covers every route for the same period and shares request IDs with Visor. Test whether users can bypass the gateway.</p>
+<p>Visor shows organisation-wide coverage only when that evidence is available. It checks what percentage of distinct gateway request IDs appear in Visor’s intake log. A request that reached Visor still counts here even if its decision is missing.</p>
+<a class="link" href="./#source-review">Try the sample gateway log <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></details>
+
+<h2>What does a decision record contain?</h2>
 <p>In NB-1042 the school counts one redaction for two fields. A tool then fetches the authorised summary for task A-04. The decision excludes the original prompt and values.</p>
 <pre>{
   "id": "NB-1042",
@@ -140,8 +147,8 @@
     "name", "phone"
   ]
 }</pre>
-<p>Coverage measures decision evidence for the routes in scope. It cannot establish detection accuracy or provider receipt.</p>
-<div class="actions"><a class="dark" href="./#evidence-review">Inspect coverage <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html">Compare deployments <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html">Access and retention <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
+<p>A recorded decision alone cannot establish detection accuracy or confirm what reached the provider.</p>
+<div class="actions"><a class="dark" href="./#evidence-review">Inspect decision records <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="integrations.html">Compare deployments <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a><a href="trust.html">Access and retention <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a></div>
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>To make every AI interaction observable, secure and accountable.</p><a href="#top">Back to top ↑</a></footer>

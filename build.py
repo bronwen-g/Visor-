@@ -13,7 +13,7 @@ for slug, title in {
     'privacy':'Waitlist privacy'
 }.items():
     content = (root / (slug + '.part')).read_text()
-    for item in ['optic', 'badge']:
+    for item in ['optic', 'badge', 'source-review']:
         content = content.replace('{{' + item + '}}', (root / (item + '.html')).read_text())
     for arrow, direction in [('→','right'),('↓','below')]:
         content = content.replace(' '+arrow, f' <svg class="arrow {direction}" aria-hidden="true"><use href="#arr"/></svg>')

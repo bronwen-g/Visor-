@@ -332,17 +332,139 @@ function setupControlCentre() {
 }
 if ($('risks')) setupControlCentre();
 
-const routes = [
-  ['Tutor','/tutor','NB-1842','04 Dec · 09:14','The app logged a request, but no decision matches its ID. Platform Lead · Compare application and gateway IDs by 3 January 2027.'],
-  ['Results','/results','NB-5237','13 Dec · 14:02','A retry was logged. Integration Lead · Compare the retry with the first attempt by 3 January 2027.'],
-  ['Feedback','/feedback','NB-9718','26 Dec · 11:46','No decision is present in the export. Data Lead · Reconcile the export window by 4 January 2027.']
+// Two logs from Visor. The decision entries below include duplicates and
+// all belong to IDs in the intake log. Each route has one missing decision.
+const decemberRoutes = [
+  {name:'Tutor', path:'/tutor', received:60000, entries:60001, duplicates:2, redacted:720, kb:3640,
+    id:'NB-1842', time:'04 Dec · 09:14', note:'Visor received the request but has no matching decision. Platform Lead · Compare Visor intake and decision IDs by 3 January 2027.'},
+  {name:'Results', path:'/results', received:25000, entries:25000, duplicates:1, redacted:310, kb:1920,
+    id:'NB-5237', time:'13 Dec · 14:02', note:'A retry was logged. Integration Lead · Compare the retry with the first attempt by 3 January 2027.'},
+  {name:'Feedback', path:'/feedback', received:15000, entries:14999, duplicates:0, redacted:210, kb:840,
+    id:'NB-9718', time:'26 Dec · 11:46', note:'No decision is present in the export. Data Lead · Reconcile the export window by 4 January 2027.'}
 ];
+const fmt = n => n.toLocaleString('en-GB');
+const percentage = (count, total) => (100 * count / total).toFixed(3)+'%';
+
+function recordingStats(routes) {
+  const total = key => routes.reduce((n,route) => n+route[key],0);
+  const received = total('received');
+  const entries = total('entries');
+  const duplicates = total('duplicates');
+  const recorded = entries - duplicates;
+  return {received, entries, duplicates, recorded, missing:received-recorded, rate:percentage(recorded,received)};
+}
+const december = recordingStats(decemberRoutes);
+
+// Only the selection is remembered in this tab. Recheck the independent
+// fictional summary before showing any comparison or linking its report.
+function setupSampleSource() {
+  const button = $('toggle-source');
+  const status = $('source-status');
+  const help = $('source-help');
+  const panel = $('org-coverage');
+  const report = document.querySelector('a[download]');
+  const key = 'visor-sample-gateway-2026-12';
+  const initialHelp = help.textContent;
+  const initialStatus = status.textContent;
+  let request;
+
+  function remember(connected) {
+    try {
+      if (connected) sessionStorage.setItem(key,'selected');
+      else sessionStorage.removeItem(key);
+    } catch {} // A blocked storage API only limits this demo to the current page.
+  }
+
+  function show(source, error = '') {
+    const connected = Boolean(source);
+    panel.hidden = !connected;
+    panel.replaceChildren();
+    button.disabled = false;
+    button.textContent = connected ? 'Disconnect sample log' : 'Connect sample log';
+    button.setAttribute('aria-expanded',String(connected));
+    report.href = connected ? 'governance-report-connected.pdf' : 'governance-report.pdf';
+    report.querySelector('small').textContent = connected ? 'PDF · Visor records and sample gateway log' : 'PDF · Visor records only';
+    if (!connected) {
+      status.textContent = initialStatus;
+      help.textContent = error || initialHelp;
+      return;
+    }
+
+    const {uniqueRequests, matchedIntake} = source;
+    const rate = percentage(matchedIntake,uniqueRequests);
+    status.textContent = source.source+' · Sample log connected';
+    help.textContent = 'This independent log covers all AI requests at the fictional school from 1 to 31 December 2026.';
+    const metric = document.createElement('div');
+    const label = document.createElement('strong');
+    label.textContent = 'Organisation-wide coverage';
+    const value = document.createElement('b');
+    value.id = 'org-rate';
+    value.textContent = rate;
+    metric.append(label,value);
+    const detail = document.createElement('p');
+    detail.textContent = fmt(matchedIntake)+' of '+fmt(uniqueRequests)+' distinct gateway request IDs appear in Visor’s intake log, including the three without a recorded decision. The '+fmt(uniqueRequests-matchedIntake)+' unmatched IDs need investigation.';
+    panel.append(metric,detail);
+  }
+
+  function disconnect() {
+    request?.abort();
+    request = null;
+    remember(false);
+    show(null);
+  }
+
+  async function connect() {
+    request?.abort();
+    const controller = new AbortController();
+    request = controller;
+    show(null);
+    button.disabled = true;
+    status.textContent = 'Checking the sample gateway log…';
+    const timeout = setTimeout(() => controller.abort(),10000);
+    try {
+      const response = await fetch('./sample-gateway.json',{signal:controller.signal,cache:'no-store'});
+      if (!response.ok) throw new Error('Source unavailable');
+      const source = await response.json();
+      if (request !== controller) return;
+      // Only the specific December sample has a matching downloadable PDF.
+      if (source.source !== 'Northbank API gateway' || source.period !== '2026-12' ||
+          source.scope !== 'organisation' || source.uniqueRequests !== 100250 ||
+          source.matchedIntake !== december.received) {
+        throw new Error('Incompatible gateway summary');
+      }
+      show(source);
+      remember(true);
+    } catch {
+      if (request !== controller) return;
+      remember(false);
+      show(null,'The sample log could not be verified for December. Only Visor records are shown. Try connecting again.');
+    } finally {
+      clearTimeout(timeout);
+      if (request === controller) request = null;
+    }
+  }
+
+  function restore() {
+    let selected = false;
+    try { selected = sessionStorage.getItem(key) === 'selected'; } catch {}
+    if (selected) connect();
+    else disconnect();
+  }
+
+  button.onclick = () => panel.hidden ? connect() : disconnect();
+  $('reset-demo')?.addEventListener('click',disconnect);
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  restore();
+}
+if ($('source-review')) setupSampleSource();
+
 if ($('industry')) {
   const modeButtons = document.querySelectorAll('.switch button');
   modeButtons.forEach((button,index) => button.onclick = () => renderDemo(index===1));
   $('industry').onchange = $('example').onchange = () => renderDemo(modeButtons[1].getAttribute('aria-pressed')==='true');
   renderDemo(true);
-  const investigations = routes.map(([name,path,id,time,note]) =>
+  $('mini-rate').textContent = $('recording-rate').textContent = december.rate;
+  const investigations = decemberRoutes.map(({name,path,id,time,note}) =>
     '<details><summary>'+name+' · '+path+' · '+id+'</summary><p>'+time+' UTC · Open investigation</p><p>'+note+'</p></details>');
   const phases = ['Application sends a request','Visor inspects the request','Personal data redacted','AI model generates a reply','Visor checks the response','Decision recorded','Reply returned to the app'];
   const diagram = document.querySelector('.diagram');
@@ -382,17 +504,16 @@ if ($('industry')) {
       return Math.round(cumulative)-start;
     });
   }
-  const traffic=[[60000,720,3640,2],[25000,310,1920,1],[15000,210,840,0]].map(([requests,redacted,kb,duplicates],i)=>({
-    redacted,duplicates,
-    requests:distribute(requests,weights.map((w,j)=>w+i*((j*7)%11-5))),
-    data:distribute(kb,weights.map((w,j)=>w*(1+((j*13+i*3)%19)/17)))
+  const traffic=decemberRoutes.map((route,i)=>({
+    ...route,
+    requests:distribute(route.received,weights.map((w,j)=>w+i*((j*7)%11-5))),
+    data:distribute(route.kb,weights.map((w,j)=>w*(1+((j*13+i*3)%19)/17)))
   }));
   // Both charts use the same daily request counts.
   const points=weights.map((_,i)=>[580*i/intervals,150-sum(traffic.map(r=>r.requests[i]))/40]);
   const line='M'+points.map(p=>p.join(',')).join(' L');
   $('mini-line').setAttribute('d',line);
   $('mini-area').setAttribute('d',line+' L580 150H0Z');
-  const fmt=n=>n.toLocaleString('en-GB');
   const tabs=document.querySelectorAll('.chart-tabs button');
   let metric=0, series, maximum;
   function inspectDay(){
@@ -406,20 +527,18 @@ if ($('industry')) {
   function dashboard(){
     const route=$('route').selectedIndex;
     const active=route?[traffic[route-1]]:traffic;
-    const total=sum(active.map(r=>sum(r.requests)));
-    const unique=total-active.length;
-    const duplicates=sum(active.map(r=>r.duplicates));
-    $('volume').textContent=fmt(total);
+    const {received, entries, duplicates, recorded, missing, rate} = recordingStats(active);
+    $('volume').textContent=fmt(received);
     $('redactions').textContent=fmt(sum(active.map(r=>r.redacted)));
     $('saved').textContent=fmt(sum(active.map(r=>sum(r.data)))/1000)+' MB';
-    $('percent').textContent=(100*unique/total).toFixed(3)+'%';
-    $('missing').textContent=active.length;
-    $('unique').textContent=fmt(unique);
+    $('percent').textContent=rate;
+    $('missing').textContent=missing;
+    $('unique').textContent=fmt(recorded);
     $('duplicates').textContent=duplicates;
-    $('records').textContent=fmt(unique+duplicates);
+    $('records').textContent=fmt(entries);
     document.querySelector('#reconcile p').textContent =
-      fmt(unique+duplicates)+' records − '+duplicates+' duplicate'+(duplicates===1?'':'s')+' = '+fmt(unique)+' unique matches. '+
-      fmt(total)+' expected − '+fmt(unique)+' matched = '+active.length+' unaccounted for.';
+      fmt(entries)+' decision entries − '+duplicates+' duplicate'+(duplicates===1?'':'s')+' = '+fmt(recorded)+' requests with a decision. '+
+      fmt(recorded)+' ÷ '+fmt(received)+' received by Visor = '+rate+'.';
     document.querySelector('#breakdown tbody').innerHTML=weights.map((_,i)=>
       '<tr><th scope="row">'+(i+1)+'</th><td>'+fmt(sum(active.map(r=>r.requests[i])))+'</td><td>'+fmt(sum(active.map(r=>r.data[i])))+'</td></tr>'
     ).join('');
@@ -480,6 +599,11 @@ if ($('industry')) {
       $('activity').open = true;
     }
   }
+  document.querySelector('.recording-summary a').addEventListener('click', () => {
+    $('activity').open = true;
+    $('route').selectedIndex = 0;
+    dashboard();
+  });
   showActivity();
   window.addEventListener('hashchange', showActivity);
 }
@@ -490,7 +614,7 @@ const questions=[
   [0,'Can you identify what information is being shared with AI providers?','Data flows','Map the data fields sent to each provider and classify sensitive fields.'],
   [1,'Can you prevent sensitive information from reaching external AI models?','Sensitive inputs','Test a redaction rule using fictional personal data before sending requests.'],
   [1,'Are AI-generated responses checked against your organisation’s policies?','Response controls','Define blocked response types and test them before showing replies to users.'],
-  [0,'Can you identify AI interactions that have bypassed your monitoring?','Monitoring gaps','Compare unique request IDs in application logs with governance decisions.'],
+  [0,'Can you identify AI interactions that have bypassed your monitoring?','Monitoring gaps','Compare an independent log of all AI requests with Visor’s intake IDs for the same period.'],
   [2,'Can you investigate an individual AI interaction?','Traceability','Use a shared interaction ID to trace an example from request to response.'],
   [1,'Are your safeguards retested when your AI systems change?','Regression testing','Run policy tests after each model, prompt or integration change.'],
   [2,'Can you provide customers with evidence of your AI governance controls?','Customer evidence','Prepare a dated summary of controls, test results and unresolved gaps.'],

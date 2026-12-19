@@ -5,7 +5,8 @@ from shutil import copyfile
 out = Path('_site')
 out.mkdir(exist_ok=True)
 for name in ['app.js', 'playground.js', 'product.js', 'visor.svg', 'style.css',
-             'governance-report.pdf', 'landscape.webp']:
+             'governance-report.pdf', 'governance-report-connected.pdf',
+             'sample-gateway.json', 'landscape.webp']:
     copyfile(name, out / name)
 copyfile('formspree.js', out / 'formspree.js')
 for name in ['index', 'assessment', 'results', 'developers', 'documentation',
