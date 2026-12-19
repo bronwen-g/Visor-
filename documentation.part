@@ -1,31 +1,54 @@
 <section class="wrap reading">
 <div class="label">Enterprise IT · Pre-launch</div>
 <h1>Deployment guide</h1>
-<p>Visor is an enterprise AI security platform. IT and security teams choose where to enforce policy, which data to protect and who can change the controls. Neither deployment option requires developers to embed Visor in application code.</p>
-<p>This guide describes the planned deployment options. The examples use fictional data and run in your browser.</p>
-<a class="link" href="developers.html">Open the policy simulator →</a>
-<h2>Endpoint protection</h2>
-<p>On a managed device, Visor combines native API hooks with a local gateway. Hooks can block supported prompts and tool results but cannot edit them. The gateway can block a model request or redact sensitive details before it leaves the device.</p>
-<p>Check the order of the controls. If a native hook matches a redaction rule, it blocks the request and the gateway never receives it. For local redaction, configure the route so the gateway handles that match.</p>
-<p>IT uses device management to lock the background service and its settings so only administrators can disable protection. Installing the service alone does not enforce this restriction.</p>
-<h2>Shared filtering proxy</h2>
-<p>Host a shared proxy in the cloud or on your own infrastructure. Connected applications send the original request to that proxy. It can replace sensitive values with placeholders, block a request or pass it through unchanged.</p>
-<p>Configure the provider connection and policies for each route. Restrict direct connections to the provider if using the proxy is mandatory.</p>
-<h2>Test the same policy in both deployments</h2>
-<p>In the simulator, choose <strong>Redact contact details</strong>. With <strong>Managed device</strong>, the local gateway removes the email address before the question leaves the device. With <strong>Shared proxy</strong>, the proxy receives the original question and removes the address there. In both cases, the AI provider sees <code>[REDACTED]</code> in place of the address.</p>
-<p>Choose <strong>Block the entire request</strong> and try both again. The provider receives nothing. Remove the email address to see either deployment allow the prompt.</p>
-<p>The simulator recognises simple email addresses and UK mobile numbers only. Other sensitive data may pass through unchanged. Use fictional data and never enter secrets.</p>
+<p>Basic filtering can work on supported routes without embedding Visor in your application. Only requests that pass through a configured check are in scope. Restricting record access or pausing one feature depends on the identity, permissions and controls your application supplies.</p>
+<p>The managed device pilot covers supported local Codex traffic. The shared proxy and school controls below are planned. Website simulations use fictional data and contact no provider.</p>
+<a class="link" href="developers.html">Try the email and UK mobile policy →</a>
+
+<h2>On a managed device</h2>
+<p>IT uses device management to deploy the agent and Codex settings, limit configuration changes to administrators and restrict direct provider connections. Verify agent health and policy versions. Installing the agent alone cannot enforce these restrictions.</p>
+<details open><summary>Which events can a native hook stop?</summary>
+<p>In supported local Codex sessions, <code>UserPromptSubmit</code> can stop a prompt. <code>PostToolUse</code> can withhold a tool result, such as shell output. The command has already run and the hook cannot undo it.</p>
+<p>These hooks cannot edit sensitive text. In enforcement mode a redaction match stops the prompt or withholds the result. A blocked prompt never reaches the gateway.</p>
+<a class="link" href="https://learn.chatgpt.com/docs/hooks">Read the Codex hook reference →</a></details>
+<details open><summary>Which requests can the gateway redact?</summary>
+<p>Route supported Codex text requests through the local gateway’s <code>POST /v1/responses</code> endpoint. It can redact or block messages, instructions and supported tool results before forwarding. <code>GET /v1/models</code> lists models. Separate tool traffic, remote sessions and other provider routes need their own controls.</p>
+<p>For redaction, let the gateway handle the match without an earlier hook blocking it. The macOS pilot launcher can also mask supported Codex prompts locally before the hook runs.</p></details>
+
+<h2>At a shared proxy</h2>
+<p>In the planned deployment, applications send the original request to an organisation-controlled proxy in the cloud or on site. IT configures approved routes, keeps provider credentials at the proxy and restricts outbound network access so applications cannot connect directly. The proxy checks policy before forwarding.</p>
+<details><summary>How can I compare both options?</summary>
+<p>In the simulator, CONTACT-01 v1.0 checks only simple email addresses and UK mobile numbers. Choose <strong>Redact contact details</strong>. The local gateway replaces the email on the device. The shared proxy receives the original and replaces it there. Both previews show <code>[REDACTED]</code>. Choose <strong>Block the entire request</strong> to stop the same example or remove the address to allow it unchanged.</p></details>
+
+<h2 id="application-controls">What the application must supply</h2>
+<p>Northbank Learning is a fictional school. Its planned application connection would support two controls beyond filtering.</p>
+<ol>
+<li><strong>Authorise each read.</strong> The school server takes the user’s identity from the signed-in session and links it to a task and pupil. Under ACC-03 v1.0, its records service checks the server-issued task reference, user permissions and requested record before returning a summary. It denies the read if the reference is missing or untrusted, or the record belongs to another pupil. Prompt text cannot grant access.</li>
+<li><strong>Pause one feature.</strong> Each feature uses a dedicated route. The platform operator pauses <code>/tutor</code> and checks that a sample tutor request stops while <code>/feedback</code> and <code>/results</code> still work. If features share a route, the application must supply a trusted feature identifier or a separate switch through a connector. Without one, the proxy can only pause the whole route.</li>
+</ol>
+<a class="link" href="./#coverage">Try the incident workflow →</a>
+
+<h2 id="failures">What happens if a check fails?</h2>
+<details open><summary>Managed device pilot</summary>
+<p>A running hook blocks if it cannot inspect content or write a decision. A missing, untrusted or timed-out hook can leave a gap. The gateway rejects invalid local credentials and stops requests it cannot inspect or record. A gateway outage stops that route. Neither control establishes which pupil a user may access.</p>
+<p>If the console is offline, enrolled devices can use a current cached policy for up to 15 minutes and queue decisions locally. The device blocks new checks when the policy expires or the queue reaches 20,000 pending decisions.</p></details>
+<details open><summary>Planned proxy and school routes</summary>
+<p>On all three routes, a proxy outage stops new requests without a direct retry. Failed filtering, identity checks or audit writes stop forwarding. If a reply cannot be checked or recorded, the application holds it for review. Held drafts stay private until the required checks and approval succeed.</p>
+<p>Allowing a request with a warning sends the original text. This requires an explicit policy choice. The school never uses warnings as a fallback for unavailable checks.</p></details>
+
 <h2>Check coverage and investigate gaps</h2>
-<p>Compare an independent log of expected requests with Visor’s decisions. Use a shared request ID where available. Confirm that standard users cannot disable managed checks, and test whether requests can reach the provider outside the approved route.</p>
-<p>This example records the proxy’s decision without storing the original prompt or the removed values.</p>
+<p>Test whether a standard user can disable controls or reach the provider directly. Compare expected request IDs from an independent application log with decision IDs linked by the connector. Count distinct matches and investigate gaps and duplicates separately.</p>
+<p>In NB-1042 the school counts one redaction for two fields. A tool then fetches the authorised summary for task A-04. The decision excludes the original prompt and values.</p>
 <pre>{
-  "id": "NB-1843",
-  "route": "/support",
-  "deployment": "proxy",
-  "policy": "IN-01",
+  "id": "NB-1042",
+  "route": "/tutor",
+  "policy": "IN-01 v1.0",
   "action": "redact",
-  "fields": 1
+  "fields": 2,
+  "categories": [
+    "name", "phone"
+  ]
 }</pre>
-<p>Count distinct IDs and investigate missing and duplicate records separately. An interaction that bypasses both controls is outside Visor’s coverage.</p>
-<div class="actions"><a class="dark" href="./#activity">Inspect coverage →</a><a href="integrations.html">Compare deployment options →</a></div>
+<p>Coverage measures decision evidence for the routes in scope. It cannot establish detection accuracy or provider receipt.</p>
+<div class="actions"><a class="dark" href="./#evidence-review">Inspect coverage →</a><a href="integrations.html">Compare deployments →</a><a href="trust.html">Access and retention →</a></div>
 </section>

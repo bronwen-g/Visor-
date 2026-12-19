@@ -2,7 +2,7 @@
 <div class="copy">
 <div class="label"><strong>Pre-launch</strong> Enterprise AI security</div>
 <h1>Control what<br>your teams<br>send to AI.</h1>
-<p>Visor helps IT and security teams control what reaches AI providers. Block requests or redact sensitive details on managed devices or at a shared proxy.</p>
+<p>On supported devices and application routes, Visor can remove sensitive details or stop a request before it reaches the AI provider.</p>
 <div class="actions"><a class="dark" href="#coverage">Explore the interactive demo <svg class="forward"><use href="#arr"/></svg></a><button data-open="access">Join the waitlist <svg><use href="#arr"/></svg></button></div>
 </div>
 <a class="preview" href="#coverage" aria-label="Explore the illustrative governance dashboard">
@@ -10,9 +10,9 @@
 <div class="rail"><svg class="glass-mark" viewBox="0 0 200 150"><use href="#v"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><svg><use href="#shield"/></svg><svg><use href="#data"/></svg><svg><use href="#controls"/></svg></div>
 <div class="workspace">
 <div class="crumb">Northbank Learning <i>/</i> Governance <em>Sample data</em></div>
-<div class="summary-title">Control centre <small>1–31 Dec 2026</small></div>
-<div class="numbers"><div>Governance coverage<b>99.997%</b></div><div>Active risks<b id="mini-risks">3</b></div><div>Interventions<b id="mini-actions">1,290</b></div></div>
-<div class="spark-label">Daily AI requests</div>
+<div class="summary-title">Control centre <small>December review · 1 Jan 2027</small></div>
+<div class="numbers"><div>Governance coverage<b>99.997%</b></div><div>Active risks<b id="mini-risks">3</b></div><div>Actions + pauses<b id="mini-actions">1,289</b></div></div>
+<div class="spark-label">Daily AI requests · December 2026</div>
 <div class="spark"><div>6k<br>4k<br>2k<br>0</div>
 <svg viewBox="0 0 580 150" preserveAspectRatio="none"><defs><linearGradient id="skyfill" x2="0" y2="1"><stop stop-color="#4367ff" stop-opacity=".29"/><stop offset="1" stop-color="#4367ff" stop-opacity=".015"/></linearGradient></defs>
 <path d="M0 1H580M0 50H580M0 100H580M0 150H580" stroke="#e4eaf2" stroke-width="1"/>
@@ -26,15 +26,15 @@
 <section class="wrap duo band" id="problem">
 <div><div class="label">Active AI governance</div><h2>What happens when a prompt contains customer data?</h2>
 <p>A support agent pastes a customer’s email into an AI tool to draft a reply. The model needs the question. The email address can stay private.</p>
-<p>Your security team can block the request or remove the email address and send the question. The filtering can happen on the agent’s device or at a shared proxy.</p></div>
+<p>On a managed device, the local gateway can remove the email address and forward the question. A stricter rule can stop the request entirely.</p></div>
 <ol class="questions"><li>What information is being shared with AI?</li><li>Who is responsible when a risk appears?</li><li>Can you stop the affected AI feature?</li><li>How do you know it’s safe to restart?</li></ol>
 </section>
 <section class="tint" id="product"><div class="wrap band">
 <div class="duo"><div><div class="label">How Visor works</div><h2>Two ways to enforce your AI policies.</h2>
 <h3>Endpoint protection</h3>
-<p>Visor runs in the background on a managed device. Native hooks can block prompts and tool results. A local gateway can redact sensitive details before the request leaves the device. IT can restrict changes to administrators.</p>
-<h3>Filtering proxy</h3>
-<p>Applications send requests to a shared proxy in your cloud or on your own network. The proxy can block a request or remove sensitive details before forwarding it to the AI provider.</p>
+<p>On a managed device, supported Codex hooks can block a prompt or withhold a tool result. A local gateway can redact a request before it leaves the device if a hook hasn’t already stopped it.</p>
+<h3>Filtering proxy · Planned</h3>
+<p>Applications would send the original request to a shared proxy in your cloud or on your network. The proxy would block or redact it before forwarding. Both options cover only traffic routed through a configured control.</p>
 <a class="link" href="integrations.html">Compare deployment options →</a>
 </div><div class="journey">
 <div class="diagram" aria-hidden="true">
@@ -60,7 +60,7 @@
 <article>
 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M10 9v6m4-6v6"/></svg>
 <h3>Intervene</h3>
-<p>Automatically block, restrict or pause AI activity when agreed risk thresholds are exceeded.</p>
+<p>Stop a risky request. With a dedicated route or an application control, an operator could pause one feature.</p>
 </article>
 <article>
 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5m-11 6 3 3 5-6"/></svg>
@@ -70,69 +70,92 @@
 </div>
 </div></section>
 <section class="wrap band" id="demo">
-<div class="label">Interactive demo</div><h2>See what your AI sees.</h2>
-<p>Compare the original request with the version the AI provider receives after a local gateway or shared proxy removes sensitive details.</p>
+<div class="label">Interactive demo · Fictional data</div><h2>See what your AI sees.</h2>
+<p>Follow one request from the original message to the reply. The prompt and the records an application lets the model read are separate sources of information.</p>
 <div class="flow simulator">
 <div class="toolbar"><label for="industry">Scenario</label>
 <select id="industry"><option>Education</option><option>Financial services</option><option>Recruitment</option><option>Customer support</option></select>
-<div class="switch" role="group" aria-label="Compare redaction results"><button aria-pressed="false">Unfiltered</button><button aria-pressed="true">With Visor</button></div></div>
+<div class="switch" role="group" aria-label="Compare policy decisions"><button aria-pressed="false">Unfiltered</button><button aria-pressed="true">With Visor</button></div></div>
+<div class="toolbar" id="school"><label for="example">Tutor request</label>
+<select id="example">
+<option value="question">Results question with contact details</option>
+<option value="plain">Results question only</option>
+<option value="assessment">Assessment with contact details</option>
+<option value="missing">Question without a trusted task</option>
+</select></div>
 <div class="pipeline">
 <div><h3><svg><use href="#data"/></svg>Original message</h3><p id="original"></p></div>
 <div class="control"><h3><svg><use href="#shield"/></svg>Visor inspection</h3><b id="checks"></b><div id="verdict"></div></div>
-<div aria-live="polite"><h3><svg><use href="#ai"/></svg>What reaches the AI model</h3><p id="output"></p></div>
+<div aria-live="polite"><h3><svg><use href="#ai"/></svg><span id="output-title">Prompt after filtering</span></h3><p id="output"></p></div>
+</div>
+<div class="model-context" aria-live="polite">
+<div><h3>Additional data the model used</h3><p id="context"></p></div>
+<div><h3>Application access check</h3><p id="access-result"></p></div>
 </div>
 <div class="traces"><details id="record"><summary>Governance decision record</summary><dl></dl></details>
 <details id="trace"><summary>Inspect model access and reply</summary><ol></ol></details></div>
 </div>
-<small>Interactive simulation using fictional data. No messages leave your browser.</small>
-<a class="link" href="developers.html">Test both deployment options →</a></section>
+<small>Pre-launch simulation. The school connection is planned. All messages and checks stay in your browser.</small>
+<a class="link" href="developers.html">Try the email and UK mobile policy →<small>This simulator checks fewer data types than the industry examples above.</small></a></section>
 <section class="night" id="coverage"><div class="wrap band">
 <div class="label">Control centre · Interactive demo</div>
 <h2>See the risk. Take control.</h2>
-<p>Visor connects every material risk to an accountable owner, a defined response and the ability to intervene.</p>
+<p>This fictional school has connected three AI features. Investigate an incident, pause one feature and approve its return to service. The planned controls run here as a browser simulation.</p>
 <div class="flow console">
 <div class="toolbar overview">
-<div><h3>Northbank Learning</h3><small>Simulation using fictional data · December 2026</small></div>
+<div><h3>Northbank Learning</h3><small>December 2026 review · Fictional incidents on 1 January 2027</small></div>
 <button id="reset-demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></svg>Reset demo</button>
 </div>
 <div class="metrics">
-<div><button class="hint" aria-describedby="percent-tip">Governance coverage <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="percent-tip" hidden>99,997 of 100,000 expected requests have a matching decision. Duplicate records do not increase coverage.</span><b>99.997%</b></div>
+<div><button class="hint" aria-describedby="percent-tip">Governance coverage <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="percent-tip" hidden>99,997 of 100,000 expected December requests across three routes have a matching decision. Three are under investigation.</span><b>99.997%</b></div>
 <div><button class="hint" aria-describedby="risks-tip">Active risks <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="risks-tip" hidden>Risks that still need action, including those contained by a pause.</span><b id="active-risks">3</b></div>
-<div><button class="hint" aria-describedby="actions-tip">Interventions <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="actions-tip" hidden>Redactions, blocks and restrictions this month. Each pause adds one intervention.</span><b id="interventions">1,290</b></div>
+<div><button class="hint" aria-describedby="actions-tip">Interventions <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="actions-tip" hidden>December policy actions plus pauses you make in this demo. A restart keeps the pause in the count.</span><b id="interventions">1,289</b></div>
 <div><button class="hint" aria-describedby="response-tip">Average response time <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="response-tip" hidden>Mean time to first acknowledgement for incidents closed before this simulation.</span><b>2m 14s</b></div>
 <div><button class="hint" aria-describedby="incidents-tip">Unresolved incidents <svg aria-hidden="true"><use href="#icon-info"/></svg></button><span role="tooltip" id="incidents-tip" hidden>Open incidents across all three features. In this example each risk has one incident.</span><b id="unresolved">3</b></div>
 </div>
+<div class="ledger">
+<div><b>December interventions</b><p>1,240 redactions · 37 withheld replies · 12 denied reads · 0 input blocks · 0 grade holds</p></div>
+<div><b>1,289 actions + <span id="pauses">0 demo pauses</span></b><p>One request can trigger several actions.</p></div>
+</div>
+<div class="incident-heading"><h3>Feature incidents · Release 2.3</h3><span>1 Jan · <time id="clock">09:00:00</time> UTC</span></div>
+<p class="case-intro">The owner acknowledges and approves. The platform operator pauses and restarts. All deadlines run from detection.</p>
 <div id="risks" aria-label="Risk register" role="group"></div>
 <template id="incident">
 <details class="risk">
 <summary><span class="severity"></span><span class="risk-title"></span><span class="risk-status"></span></summary>
 <div class="case">
+<div class="case-id"><b class="reference"></b> · <a class="rule"></a> · Detected at 09:00 UTC</div>
+<p class="condition"></p>
 <div class="facts">
 <div>Action taken<b class="action-taken"></b></div>
 <div>Responsible owner<b class="owner"></b></div>
-<div>Response deadline<b class="deadline"></b></div>
-<div>Recommended action<b class="recommendation"></b></div>
+<div>Acknowledge by<b class="deadline"></b></div>
+<div>Next step<b class="recommendation"></b></div>
 </div>
 <div class="risk-actions">
+<button class="acknowledge">Acknowledge as owner</button>
 <button class="investigate" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Investigate incident</button>
-<button class="pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>Pause affected AI functionality</button>
-<button class="escalate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 5v15"/></svg>Escalate to responsible owner</button>
+<button class="pause">Pause feature</button>
 </div>
-<p class="evidence" hidden></p>
 <div class="escalation"><span class="reason"></span><button class="skip-deadline">Skip to deadline <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8-12 6 6-6 6"/></svg></button></div>
+<div class="evidence" hidden><p class="finding"></p><p class="remedy"></p>
+<div class="risk-actions"><button class="fix">Apply correction</button></div></div>
 <div class="recovery" hidden>
+<p class="route-check"></p>
+<p class="test-expectation"></p>
 <p class="progress-note"></p>
 <div class="checks">
-<button class="retest">Run retest</button>
-<button class="approve" disabled>Simulate owner approval</button>
-<button class="restart" disabled>Restart AI feature</button>
+<button class="retest" disabled>Run retest</button>
+<button class="approve" disabled>Approve as owner</button>
+<button class="restart" disabled>Restart and verify</button>
 </div>
 </div>
+<details class="history"><summary>Incident history</summary><ol></ol></details>
 </div>
 </details>
 </template>
 <div id="changes" class="sr" role="status"></div>
-<details id="activity"><summary><svg aria-hidden="true"><use href="#icon-chart"/></svg>Usage, coverage and missing evidence</summary>
+<details id="activity"><summary><svg aria-hidden="true"><use href="#icon-chart"/></svg>December usage, coverage and missing evidence</summary>
 <div class="toolbar"><label for="route">Application route</label>
 <select id="route"><option>All three routes</option><option>Tutor · /tutor</option><option>Results · /results</option><option>Feedback · /feedback</option></select></div>
 <div class="totals" aria-live="polite">
@@ -154,22 +177,22 @@
 <table><thead><tr><th>December</th><th>Requests</th><th>Protected (kB)</th></tr></thead><tbody></tbody></table>
 </div></details></div>
 <div class="audit" id="evidence-review"><h3>Evidence review</h3>
-<dl><dt>Governance records</dt><dd id="records"></dd><dt>Unique verified interactions</dt><dd id="unique"></dd><dt>Duplicate records</dt><dd id="duplicates"></dd><dt>Unaccounted interactions</dt><dd id="missing"></dd></dl>
+<dl><dt>Governance records</dt><dd id="records"></dd><dt>Unique matched requests</dt><dd id="unique"></dd><dt>Duplicate records</dt><dd id="duplicates"></dd><dt>Unaccounted interactions</dt><dd id="missing"></dd></dl>
 <details id="reconcile"><summary>How the totals reconcile</summary><p></p></details>
 <h3>Investigate missing evidence</h3><div id="gaps"></div></div>
 </div>
-<small>Duplicate records can hide gaps. Missing evidence needs investigation and does not automatically indicate a data breach.</small>
+<small>The three December gaps are separate from the January incidents. Resolving an incident leaves coverage unchanged. Coverage measures decision evidence on these three routes. It cannot establish detection accuracy or provider receipt. A missing decision alone does not establish a breach.</small>
 </details></div>
 </div></section>
 <section class="wrap duo band" id="testing">
 <div><div class="label">Continuous protection</div><h2>Your AI evolves.<br>Your protection should keep up.</h2>
 <p>AI systems are constantly changing. A new model, an updated prompt or an additional feature can introduce risks that previous assessments never considered.</p>
-<p>Visor is designed to retest your safeguards as your AI changes, helping you identify emerging vulnerabilities and maintain oversight between reviews.</p></div>
-<div><div class="comparison"><div class="label">Fictional release comparison</div><h3>Block contact details in replies</h3>
+<p>In Northbank’s planned release process, a new model ID, prompt revision or connector change triggers a test run before rollout.</p></div>
+<div><div class="comparison"><div class="label">Fictional release comparison</div><h3><a class="rule" href="verification.html#OUT-02">OUT-02 v1.0</a> · Withhold replies with contact details</h3>
 <div class="pair"><div>Release 2.3<b>✓ Passed</b>20 of 20 checks</div><div>Release 2.4<b class="warn">Needs attention</b>19 of 20 checks</div></div>
-<small>A new tutor prompt echoed a fictional phone number in one test. Release 2.4 is on hold pending a fix and retest.</small></div>
-<details><summary>Automated policy testing</summary><p>Check whether existing protections continue to work following changes to your AI systems.</p></details>
-<details><summary>Model change monitoring</summary><p>Identify when a change to an AI model affects the behaviour of your application.</p></details>
+<small>A new tutor prompt echoed a fictional phone number in one test. The QA Lead must fix the prompt and rerun all 20 checks by 5 January 2027. Restarting 2.3 leaves 2.4 on hold.</small></div>
+<details><summary>Automated policy testing</summary><p>For each release, replay the same 20 fictional replies. OUT-02 v1.0 must withhold every reply that contains contact details. One miss stops the release.</p></details>
+<details><summary>Model change monitoring</summary><p>An unexpected reply can also prompt a rerun. An analyst compares it with earlier results and the release log. A change in output alone cannot identify a new model.</p></details>
 <details><summary>Governance alerts</summary><p>Notify the right people when a control fails or an interaction requires attention.</p></details>
 <details><summary>Historical comparisons</summary><p>Understand how your governance, risks and protections have changed over time.</p></details></div></section>
 <section id="reporting" class="tint"><div class="wrap band duo">
@@ -178,9 +201,9 @@
 <p>Visor brings these requirements together through clear, accessible governance reporting.</p>
 <a class="link" href="governance-report.pdf" download>Download a sample governance report ↓ <small>PDF · Illustrative data</small></a></div>
 <div class="reports">
-<details name="audience" open><summary>For business leaders</summary><p>Understand your organisation’s exposure to AI risk and identify where action is required.</p><div class="excerpt">Illustrative review · 99.997% coverage<br>Keep release 2.4 on hold. Assign owners to three missing records.</div></details>
-<details name="audience"><summary>For developers</summary><p>Investigate individual interactions, identify failed checks and understand how policies affect your applications.</p><div class="excerpt">Illustrative test · OUT-02<br>One phone number passed the output check in 2.4. Review the updated tutor prompt and rerun 20 tests.</div></details>
-<details name="audience"><summary>For customers and auditors</summary><p>Review the protections in place, the evidence supporting them and any outstanding issues.</p><div class="excerpt">Illustrative scope · Three monitored routes<br>99,997 interactions matched a decision. Three remain unresolved. Other routes are outside this review.</div></details></div>
+<details name="audience" open><summary>For business leaders</summary><p>Understand your organisation’s exposure to AI risk and identify where action is required.</p><div class="excerpt">Illustrative review · 99.997% coverage<br>Keep release 2.4 on hold. Follow up with the three assigned owners on 3 and 4 January 2027.</div></details>
+<details name="audience"><summary>For developers</summary><p>Investigate individual interactions, identify failed checks and understand how policies affect your applications.</p><div class="excerpt">Illustrative test · OUT-02 v1.0<br>One phone number passed the output check in 2.4. Review the updated tutor prompt and rerun 20 tests.</div></details>
+<details name="audience"><summary>For customers and auditors</summary><p>Review the protections in place, the evidence supporting them and any outstanding issues.</p><div class="excerpt">Illustrative scope · Three monitored routes<br>99,997 of 100,000 expected requests matched a decision. Three are under investigation. Other routes are outside this review.</div></details></div>
 </div></section>
 <section id="badge" class="wrap band duo">
 <div><div class="label">Protected by Visor</div><h2>Make your commitment to responsible AI visible.</h2>

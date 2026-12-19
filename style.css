@@ -338,6 +338,16 @@ progress{display:block;width:100%;accent-color:var(--teal);margin:10px 0}
 #verdict strong{font-weight:400}
 .simulator:has(.switch button:first-child[aria-pressed=true]) .control{background:#f4f6fa;border-color:#ccd6e3;color:var(--ink)}
 .simulator:has(.switch button:first-child[aria-pressed=true]) #verdict{background:none;color:#405266}
+#school{margin-top:10px}
+#output-title{color:inherit}
+.rule{color:#344dbf;text-decoration:underline;text-underline-offset:3px}
+.rule:hover{color:#162582}
+.simulator.stopped .control{background:#fff5ea;border-color:#f0d0af;color:#783715}
+.simulator.stopped #verdict{background:transparent;color:inherit}
+.model-context{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;margin:22px 0 6px;background:var(--tint);border-radius:10px;padding:22px}
+.model-context h3{margin:0 0 7px}
+.model-context p{font-size:15px}
+.policy-outcomes dt:target,.policy-outcomes dt:target+dd{background:#e5f6f2}
 .traces{grid-template-columns:1fr 1fr}
 .traces:has([hidden]){grid-template-columns:1fr}
 #coverage .label{color:#94dfda}
@@ -377,6 +387,8 @@ progress{display:block;width:100%;accent-color:var(--teal);margin:10px 0}
  .toolbar{flex-wrap:wrap}
  .toolbar .switch{max-width:100%}
  .traces{grid-template-columns:1fr;gap:0}
+ .model-context{grid-template-columns:1fr;gap:18px;padding:16px}
+ #school select{max-width:100%;min-width:0}
 }
 @media(max-width:700px){
  .metrics{grid-template-columns:1fr 1fr;gap:10px 12px;font-size:13px}
@@ -543,6 +555,9 @@ h2{font-weight:650;letter-spacing:-.05em}
 
 /* Enterprise policy simulator */
 .lab{padding:clamp(44px,5vw,80px) 0 85px}
+.lab .label{margin-bottom:10px}
+.prompt-tools.samples{justify-content:flex-start;gap:0 20px;flex-wrap:wrap;margin-top:4px}
+.prompt-tools.samples button{padding:0}
 .lab h1{font-weight:700;font-size:clamp(40px,5.1vw,78px);letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
 .lab .wrap>p{max-width:710px;font-size:18px}
 .bench{display:grid;grid-template-columns:52% 48%;border-radius:16px;background:white;box-shadow:0 18px 52px #132c4714;margin:34px 0 22px;overflow:hidden}
@@ -752,10 +767,22 @@ header .brand{gap:7px}
 #reset-demo svg,.skip-deadline svg{width:17px;height:17px}
 .metrics>div{display:flex;flex-direction:column;justify-content:space-between}
 .metrics b{font-variant-numeric:tabular-nums}
+.ledger,.incident-heading{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ledger{background:var(--tint);padding:15px 18px;border-radius:9px;margin:14px 0 28px;font-size:14px}
+.ledger p,.console .case-intro{font-size:14px;margin-top:5px}
+.ledger span{color:var(--teal)}
+.incident-heading{gap:6px;align-items:baseline}
+.incident-heading span{font-variant-numeric:tabular-nums;font-size:14px;color:#40566a}
+.console .case-intro{border-bottom:1px solid var(--line);padding-bottom:14px}
+.case-id{font-size:14px;line-height:1.5;color:#40566a}
+.case .condition{margin:8px 0 16px;max-width:56em}
+.history{border:0;margin-top:6px}
+.history summary{font-size:14px;padding:7px 0;justify-content:flex-start;color:#384fc8}
+.history li{font-size:14px;font-variant-numeric:tabular-nums}
 .risk,#activity{margin:0;border:0;border-bottom:1px solid var(--line)}
-.risk summary{display:grid;grid-template-columns:72px 1fr auto 20px;gap:16px;padding:18px 0}
+.risk>summary{display:grid;grid-template-columns:72px 1fr auto 20px;gap:16px;padding:18px 0}
 details.risk>summary:after,#activity>summary:after{content:"";width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);color:#385372;margin:0 5px 4px auto}
-.risk[open] summary:after,#activity[open]>summary:after{transform:rotate(225deg);margin-block:5px 0}
+.risk[open]>summary:after,#activity[open]>summary:after{transform:rotate(225deg);margin-block:5px 0}
 .risk-title{font-size:17px;letter-spacing:-.025em;color:inherit}
 .severity{font-size:12px;text-align:center;padding:5px 8px;border-radius:16px;color:#805012;background:#fff5d8}
 .high{color:#a42944;background:#ffedf1}
@@ -769,15 +796,23 @@ details.risk>summary:after,#activity>summary:after{content:"";width:8px;height:8
 .risk-actions button,.checks button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);border:1px solid #cbd7e5;border-radius:8px;box-shadow:0 2px 3px #16345209}
 .risk-actions svg{width:17px;height:17px;flex:none}
 .risk-actions button:enabled:hover{background:#f2f6ff;border-color:#b4bdde}
-.risk-actions .investigate,.checks button:enabled{background:#3e51cd;color:white;border-color:#3e51cd}
-.risk-actions .investigate:is(:hover,[aria-expanded=true]),.checks button:enabled:hover{background:#243599;border-color:#243599}
+.risk-actions .acknowledge,.risk-actions .fix,.checks button:enabled{background:#3e51cd;color:white;border-color:#3e51cd}
+.risk-actions :is(.acknowledge,.fix):enabled:hover,.checks button:enabled:hover{background:#243599;border-color:#243599}
 .case button:disabled{cursor:default;background:#f5f8fc;opacity:1;color:#5c7085;border-color:#e1e9f2;box-shadow:none}
 .escalation{margin-top:9px;gap:0 12px;font-size:14px;line-height:1.5;min-height:40px}
 .reason{color:#465e73}
 .recovery,.case .evidence{padding:14px 18px;margin:14px 0 4px;border-radius:9px;background:var(--tint)}
 .recovery{background:#ebf9f6;margin:6px 0 11px}
 .case p{font-size:15px;line-height:1.5}
-.case .progress-note{margin:0;color:#094c47}
+.case .progress-note{margin:0;color:#094c47;font-weight:600}
+.case .failed{background:#fff5ea}
+.case .failed .progress-note{color:#853a18}
+.case .route-check,.case .finding{margin-top:0}
+.probes{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.probes b{padding:5px 9px;background:white;color:#00675c;border:1px solid #b3dfd5;border-radius:6px;font-size:14px}
+.probes b.stopped{color:#92351c;border-color:#f1ceb6}
+.case .test-expectation{border-top:1px solid var(--line);padding-top:10px}
+.case .evidence .risk-actions{display:flex}
 .checks{margin-top:12px}
 .checks button:disabled:has(~ button:enabled),.resolved .checks button:disabled{background:none;border:0;padding-inline:0 10px;color:var(--teal)}
 .checks button:disabled:has(~ button:enabled)::before,.resolved .checks button:disabled::before{content:'✓'}
@@ -807,11 +842,13 @@ details.risk>summary:after,#activity>summary:after{content:"";width:8px;height:8
 }
 @media(max-width:700px){
  .console{padding:18px}
+ .ledger{gap:10px;padding:14px}
+ .ledger p,.console .case-intro{font-size:13px}
  .metrics{padding-block:12px 18px;margin-top:16px;gap:10px 14px}
  .metrics b{font-size:23px}
  .metrics>div:first-child{grid-column:1/-1;display:flex;align-items:center;flex-direction:row;border-bottom:1px solid var(--line);padding-bottom:7px}
  .metrics .hint{line-height:1.35;min-height:36px}
- .risk summary{grid-template-columns:1fr auto 16px;gap:6px 9px;padding:15px 0}
+ .risk>summary{grid-template-columns:1fr auto 16px;gap:6px 9px;padding:15px 0}
  .risk-title{font-size:16px;grid-column:1;grid-row:1}
  .risk-status{grid-column:1/3;grid-row:2;font-size:13px}
  .severity{grid-column:2;grid-row:1;padding:3px 8px}

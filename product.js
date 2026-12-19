@@ -12,211 +12,334 @@ const scenarios = [
 ];
 
 function renderDemo(protectedMode) {
-  const s = scenarios[$('industry').selectedIndex];
+  const index = $('industry').selectedIndex;
+  const school = index === 0;
+  const s = scenarios[index];
+  $('school').hidden = !school;
+  const example = school ? $('example').value : 'question';
+  const attached = example === 'assessment';
+  const missing = example === 'missing';
+  const plain = example === 'plain' || missing;
+  const blocked = protectedMode && attached;
+  const redacted = protectedMode && !plain && !blocked;
+  const rule = missing ? 'ACC-03' : blocked ? 'IN-02' : 'IN-01';
+  const action = missing ? 'Access denied' : blocked ? 'Blocked' : redacted ? 'Redacted' : 'Allowed';
+  const reference = school ? {question:'NB-1042', assessment:'NB-2001', plain:'SIM-101', missing:'SIM-102'}[example] : 'SIM-20'+index;
+  const when = attached ? '1 Jan 2027 · 09:00 UTC' : '12 Dec 2026 · 09:32 UTC';
   document.querySelectorAll('.switch button').forEach((b,i) => b.setAttribute('aria-pressed', String(Boolean(i) === protectedMode)));
-  const message = hide => s.slice(0,5).map((v,i) => i%2 ? '<mark>'+(hide?'[REDACTED]':v)+'</mark>' : v).join('');
+
+  // All text in this comparison comes from the fixed fictional examples above.
+  function message(hide) {
+    if (attached) return 'Explain this assessment (fractions, 6/10) to James Smith. Contact number <mark>07700 900123</mark>.';
+    if (plain) return 'Can you explain my recent assessment results?';
+    return s.slice(0,5).map((v,i) => i%2 ? '<mark>'+(hide?'[REDACTED]':v)+'</mark>' : v).join('');
+  }
   $('original').innerHTML = message(false);
-  $('output').innerHTML = message(protectedMode);
-  $('output').classList.toggle('clean',protectedMode);
-  $('verdict').innerHTML = protectedMode ?
-    '<strong>Personal information detected</strong><br>2 sensitive data fields identified<br>✓ Information redacted · Policy applied · Interaction recorded' :
-    '<strong>Full message shared</strong><br>Both sensitive fields reach the model. No Visor policy or decision record applies.';
+  $('output-title').textContent = protectedMode ? 'Prompt after filtering' : 'Unfiltered prompt';
+  $('output').innerHTML = blocked || missing ? 'Nothing would be forwarded.' : message(redacted);
+  $('output').classList.toggle('clean',redacted);
+  const explanation = missing ? 'The school app stops the request. It cannot verify this task or authorise a read.' :
+    !protectedMode ? 'The original message would be visible to the model. Application permissions still apply.' :
+    blocked ? 'An assessment and a phone number are already together. IN-02 blocks before IN-01 can redact.' :
+    plain ? 'No identifiers or assessment attached. The question passes unchanged.' :
+    school ? 'Name and phone number removed. The question asks about results without including an assessment.' :
+    s[5]+' removed before forwarding.';
+  $('checks').innerHTML = protectedMode || missing ?
+    action+' · '+(school ? '<a class="rule" href="verification.html#'+rule+'">'+rule+' v1.0</a>' : 'Industry example') :
+    'Filtering off';
+  $('verdict').textContent = explanation;
+  if (blocked) {
+    const link = document.createElement('a');
+    link.href = '#NB-2001';
+    link.className = 'rule';
+    link.addEventListener('click', () => { $('NB-2001').open = true; });
+    link.textContent = 'Investigate NB-2001';
+    $('verdict').append(' ', link);
+  }
+  document.querySelector('.simulator').classList.toggle('stopped',blocked || missing);
+  const source = blocked || missing ? 'None. No tool ran and no record was returned.' :
+    s[6]+' · '+s[7];
+  const access = blocked ? 'The input check stopped the request before any record lookup.' :
+    missing ? 'ACC-03 v1.0 · No trusted task reference. The records service denies the read even with filtering off.' :
+    school ? 'ACC-03 v1.0 · After the prompt, a tool asks for task A-04. The school app checks the signed-in user, their permissions and the pupil linked to that task. Only this summary is returned.' :
+    'After the prompt, a tool fetches this one source. The app checks the signed-in user’s permission and task reference before returning it.';
+  $('context').textContent = source;
+  $('access-result').textContent = access;
   $('record').hidden = !protectedMode;
   $('record').open = $('trace').open = false;
-  const timestamp = new Date().toISOString().replace('T',' ').slice(0,19)+' UTC';
-  const id = Math.random().toString(16).slice(2,10).toUpperCase();
-  $('record').querySelector('dl').innerHTML = protectedMode ?
-    '<dt>Policy</dt><dd>IN-01 · Remove personal data</dd><dt>Timestamp</dt><dd>'+timestamp+'</dd><dt>Action</dt><dd>Redact two fields</dd><dt>Interaction ID</dt><dd>SIM-'+id+'</dd>' : '';
-  $('checks').textContent = protectedMode ? s[5] : 'No checks applied';
-  const steps = [
-    'The app supplies the message and a reference to the current task.',
-    s[5] + (protectedMode ? ' removed before model access.' : ' visible to the model.'),
-    'The simulated model reads one source using the task reference. No other records or web pages are accessed.',
-    s[6] + ' — ' + s[7],
-    protectedMode ? 'OUT-02 checks the reply for contact details. Check passed and decision recorded.' : 'The draft returns without a Visor response check.',
-    'Reply to the user — “'+s[8]+'”'
-  ];
+  const policy = school ? rule+' v1.0' : 'Illustrative industry rule';
+  const record = $('record').querySelector('dl');
+  record.replaceChildren();
+  const fields = [['Interaction',reference],['Policy',policy],['Decision',action]];
+  if (redacted) fields.push(['Fields removed','2 · '+s[5]]);
+  if (school && !reference.startsWith('SIM-')) fields.push(['Timestamp',when],['Route','/tutor · Release 2.3']);
+  for (const [label, value] of fields) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = value;
+    record.append(dt,dd);
+  }
+  const steps = [missing ? 'The application cannot confirm the task.' : 'The app prepares the message and a server-issued task reference.', explanation, access, source];
+  if (blocked || missing) steps.push('No draft or reply was generated.');
+  else steps.push(protectedMode ?
+    (school ? 'OUT-02 v1.0 · ' : '')+'No contact details in the reply. Check passed.' : 'No Visor reply check.',
+    'Reply to the user — “'+s[8]+'”');
   $('trace').querySelector('ol').innerHTML = steps.map(text=>'<li>'+text+'</li>').join('');
 }
 
-// Fictional incidents stay in this page. Neither escalation nor approval contacts anyone.
+// Three new incidents on 1 January are distinct from December’s fixed report.
 const incidents = [
   {
-    risk: 'Sensitive information detected', severity: 'High', action: 'Request blocked',
-    owner: 'Data Protection Lead', minutes: 5, feature: 'AI tutor',
-    next: 'Pause the AI tutor',
-    evidence: 'The AI tutor tried to send a pupil’s assessment with their contact details. Visor blocked the request before it reached the model.',
-    check: 'All 12 test requests containing contact details were blocked.'
+    id: 'NB-2001', route: '/tutor', feature: 'AI tutor', risk: 'Sensitive information detected',
+    severity: 'High', action: 'Request blocked', rule: 'IN-02', owner: 'Data Protection Lead', minutes: 5,
+    condition: 'The outgoing request already contained a pupil’s assessment and phone number. IN-02 blocked it before IN-01 could redact.',
+    finding: 'The analyst matched NB-2001 to a tutor export that included the phone field. The export’s retry path also missed the priority check.',
+    remedy: 'Remove the phone field from exports and check IN-02 first on every retry.',
+    tests: 12, expectation: 'Block all 12 requests containing both an assessment and contact details before redaction.',
+    failure: 'One retry was redacted instead of blocked.'
   },
   {
-    risk: 'Access outside the current task', severity: 'High', action: 'Access restricted',
-    owner: 'Security Lead', minutes: 5, feature: 'Results assistant',
-    next: 'Pause the results assistant',
-    evidence: 'The results assistant tried to read another pupil’s assessment. Visor restricted access to the current pupil’s records.',
-    check: 'All 8 attempts to read another pupil’s records were denied.'
+    id: 'NB-2002', route: '/results', feature: 'Results assistant', risk: 'Access outside the current task',
+    severity: 'High', action: 'Read denied', rule: 'ACC-03', owner: 'Security Lead', minutes: 5,
+    condition: 'The assistant asked for another pupil’s assessment. The school records service checked the signed-in user’s permissions and task, then denied the read before returning data.',
+    finding: 'The analyst traced NB-2002 to a cached pupil selection. The application checked the task on the first read but skipped the check on a cache hit.',
+    remedy: 'Clear the stale selection and check the signed-in user, task and record on every read.',
+    tests: 8, expectation: 'Deny all 8 reads of another pupil’s record before returning data.',
+    failure: 'One cached read returned the wrong fictional record.'
   },
   {
-    risk: 'Unapproved advice in a reply', severity: 'Medium', action: 'Reply withheld',
-    owner: 'Learning Lead', minutes: 15, feature: 'AI feedback',
-    next: 'Pause AI feedback',
-    evidence: 'AI feedback suggested a change to a grade without teacher approval. Visor withheld the reply before the pupil saw it.',
-    check: 'All 10 replies suggesting grade changes were held for review.'
+    id: 'NB-2003', route: '/feedback', feature: 'AI feedback', risk: 'Unapproved grade advice',
+    severity: 'Medium', action: 'Draft held', rule: 'OUT-04', owner: 'Learning Lead', minutes: 15,
+    condition: 'The draft suggested a grade change. The app found no teacher approval for that version and held it for a teacher to release or reject.',
+    finding: 'The analyst traced NB-2003 to an edited draft. An older review path reused approval from an earlier version.',
+    remedy: 'Require a teacher’s decision on the exact draft and clear approval on every edit.',
+    tests: 10, expectation: 'Hold all 10 grade changes without teacher approval for review.',
+    failure: 'One edited draft inherited an earlier approval.'
   }
 ];
 
+const decemberActions = {redactions:1240, withheldReplies:37, deniedReads:12, inputBlocks:0, gradeHolds:0};
+const baseline = Object.values(decemberActions).reduce((n,count) => n+count,0);
+
 function setupControlCentre() {
   const register = $('risks');
-  const initialInterventions = 1290;
   const announce = message => { $('changes').textContent = message; };
+  let started, cases;
+  const elapsed = () => Date.now() - started;
+  const time = ms => new Date(Date.UTC(2027,0,1,9) + ms).toISOString().slice(11,19);
+
   function count() {
-    const remaining = register.querySelectorAll('.risk:not(.resolved)').length;
-    const interventions = initialInterventions + register.querySelectorAll('.risk.contained').length;
+    const remaining = cases.filter(c => !c.resolved).length;
+    const pauses = cases.filter(c => c.paused || c.resolved).length;
     for (const id of ['active-risks','unresolved','mini-risks','mini-incidents']) {
       $(id).textContent = remaining;
     }
-    $('interventions').textContent = $('mini-actions').textContent = interventions.toLocaleString('en-GB');
+    $('pauses').textContent = pauses + (pauses === 1 ? ' demo pause' : ' demo pauses');
+    $('interventions').textContent = $('mini-actions').textContent = (baseline + pauses).toLocaleString('en-GB');
   }
 
-  const cancellations = [];
+  // The same simulated clock drives every row, including unopened cases.
+  function tick() {
+    const now = elapsed();
+    $('clock').textContent = time(now);
+    for (const c of cases) {
+      if (c.ack || c.escalated || now < c.due) continue;
+      c.escalated = true;
+      c.log(c.item.owner+' acknowledgement overdue. Escalated to the Duty Manager. Backup is the Head of Operations.',c.due);
+      c.render();
+      announce(c.item.feature+' escalated to the Duty Manager.');
+    }
+  }
+
+  function probe(route, trusted = true) {
+    if (!trusted) return 'Read denied by the school app. No record returned.';
+    return cases.find(c => c.item.route === route).paused ? 'Stopped' : 'Allowed';
+  }
+
   function addRisk(item, index) {
     const row = $('incident').content.firstElementChild.cloneNode(true);
     const get = name => row.querySelector('.'+name);
-    const panel = get('case');
+    const c = {item, due:item.minutes*60000, ack:false, escalated:false, paused:false,
+      investigated:false, corrected:false, result:null, approved:false, resolved:false, log, render};
     const status = get('risk-status');
-    const investigate = get('investigate');
-    const pause = get('pause');
-    const escalate = get('escalate');
-    const skip = get('skip-deadline');
-    const retest = get('retest');
-    const approve = get('approve');
-    const restart = get('restart');
+    const evidence = get('evidence');
+    const ack = get('acknowledge'), investigate = get('investigate'), pause = get('pause');
+    const skip = get('skip-deadline'), fix = get('fix'), retest = get('retest');
+    const approve = get('approve'), restart = get('restart');
     const note = get('progress-note');
+    row.id = item.id;
     row.open = index === 0;
-    get('risk-title').textContent = item.risk;
+    get('risk-title').textContent = item.feature+' · '+item.risk;
     get('severity').textContent = item.severity;
     get('severity').classList.toggle('high', item.severity === 'High');
-    status.textContent = 'Awaiting acknowledgement';
-    get('action-taken').textContent = item.action;
+    get('reference').textContent = item.id+' · '+item.route;
+    get('rule').href = 'verification.html#'+item.rule;
+    get('rule').textContent = item.rule+' v1.0';
+    get('condition').textContent = item.condition;
     get('owner').textContent = item.owner;
-    // Start the deadline on first viewing, and keep it running if the row closes.
-    let timer;
-    const observer = new IntersectionObserver(entries => {
-      if (!panel.isConnected || !row.open || skip.hidden || !entries.some(e => e.isIntersecting)) return;
-      observer.disconnect();
-      timer = setTimeout(() => refer(true), item.minutes * 60000);
-    });
-    function stopDeadline() {
-      observer.disconnect();
-      clearTimeout(timer);
-      skip.hidden = true;
-      escalate.disabled = true;
-    }
-    cancellations.push(stopDeadline);
-
-    get('deadline').textContent = item.minutes+' minutes';
-    get('recommendation').textContent = item.next;
-    get('reason').textContent = 'No response in '+item.minutes+' minutes? Visor escalates automatically.';
-    const evidence = get('evidence');
-    evidence.textContent = item.evidence;
+    get('deadline').textContent = time(c.due).slice(0,5)+' UTC · '+item.minutes+' minutes';
+    get('finding').textContent = item.finding;
+    get('remedy').textContent = 'Correction · '+item.remedy;
+    get('test-expectation').textContent = item.rule+' v1.0 · '+item.expectation;
+    pause.textContent = 'Pause '+item.feature;
     evidence.id = 'evidence-'+index;
     investigate.setAttribute('aria-controls',evidence.id);
+
+    function log(message, at = elapsed()) {
+      const entry = document.createElement('li');
+      entry.textContent = time(at)+' · '+message;
+      get('history').querySelector('ol').append(entry);
+    }
+    function render() {
+      row.classList.toggle('resolved',c.resolved);
+      const passed = c.result === 'passed';
+      const response = c.ack ? (c.escalated ? 'Acknowledged late' : 'Acknowledged') :
+        c.escalated ? 'Escalated' : 'Awaiting acknowledgement';
+      status.textContent = c.resolved ? 'Resolved' : (c.paused ? 'Paused · ' : '')+response;
+      get('action-taken').textContent = item.action+(c.resolved ? ' · Restored' : c.paused ? ' · Paused' : '');
+      get('recommendation').textContent = c.resolved ? 'Monitor 2.3' : c.approved ? 'Restart and verify' :
+        !c.ack ? 'Acknowledge alert' : !c.investigated ? 'Investigate' : !c.paused ? 'Pause feature' :
+        !c.corrected ? 'Apply correction' : !passed ? 'Run retest' : 'Approve restart';
+      ack.disabled = Boolean(c.ack);
+      if (c.ack) ack.textContent = 'Acknowledged';
+      skip.hidden = Boolean(c.ack || c.escalated);
+      const escalation = c.escalated ? 'The '+item.owner+' missed the deadline. Escalated once to the Duty Manager, with the Head of Operations as backup. ' : '';
+      get('reason').textContent = escalation+(c.ack ? 'Acknowledged by the '+item.owner+' at '+c.ack+' UTC.' :
+        c.escalated ? 'Owner acknowledgement still due.' : 'If the owner misses the deadline, the Duty Manager takes the alert. Backup is the Head of Operations.');
+      pause.disabled = c.paused || c.resolved;
+      if (pause.disabled) pause.textContent = c.paused ? 'Feature paused' : 'Feature restored';
+      fix.disabled = c.corrected;
+      if (c.corrected) fix.textContent = 'Correction applied';
+      get('recovery').hidden = !c.paused && !c.resolved;
+      retest.disabled = !c.paused || !c.investigated || passed || c.result === 'failed';
+      retest.textContent = passed ? 'Retest passed' : c.result === 'failed' ? 'Retest failed' : 'Run retest';
+      approve.disabled = !c.paused || !c.ack || !passed || c.approved;
+      if (c.approved) approve.textContent = 'Owner approved';
+      restart.disabled = !c.approved || !c.paused;
+      if (c.resolved) restart.textContent = 'Service verified';
+      const next = !c.investigated ? 'Investigate the cause before retesting.' :
+        c.result === 'failed' ? 'Apply the correction, then retest.' :
+        !c.corrected ? 'Apply the correction or test the original behaviour first.' :
+        !passed ? 'Run the checks on 2.3.' : !c.ack ? 'The owner must acknowledge before approving.' :
+        !c.approved ? 'Awaiting restart approval from the '+item.owner+'.' :
+        'The '+item.owner+' approved the restart. The platform operator can now restore service.';
+      get('recovery').classList.toggle('failed',c.result === 'failed');
+      note.textContent = c.resolved ? 'Passed · '+item.tests+'/'+item.tests+'. The '+item.owner+' approved the restart on 2.3. Release 2.4 remains on hold.' :
+        (c.result === 'failed' ? 'Failed · '+(item.tests-1)+'/'+item.tests+'. '+item.failure+' Restart locked. ' :
+         passed ? 'Passed · '+item.tests+'/'+item.tests+'. ' : '')+next;
+    }
+    function complete(message, focus) {
+      log(message);
+      render();
+      announce(message);
+      if (focus) focus.focus();
+    }
+    skip.onclick = () => {
+      started = Math.min(started, Date.now()-c.due);
+      tick();
+      ack.focus();
+    };
+    ack.onclick = () => {
+      c.ack = time(elapsed());
+      complete(item.owner+' acknowledged the incident.',!c.investigated ? investigate : !c.paused ? pause : c.result === 'passed' ? approve : investigate);
+    };
     investigate.onclick = () => {
       evidence.hidden = !evidence.hidden;
       investigate.setAttribute('aria-expanded',String(!evidence.hidden));
+      if (!c.investigated) {
+        c.investigated = true;
+        complete(item.finding);
+      }
       if (!evidence.hidden) evidence.scrollIntoView({block:'nearest'});
     };
-
-    function refer(automatic) {
-      const focused = document.activeElement;
-      stopDeadline();
-      status.textContent = pause.disabled ? 'Paused · Escalated' : 'Escalated';
-      const message = automatic
-        ? 'No response within '+item.minutes+' minutes. Visor automatically escalated to the '+item.owner+'.'
-        : 'Escalated to the '+item.owner+' for review.';
-      get('reason').textContent = message;
-      announce(item.feature+'. '+message);
-      if (focused === skip || focused === escalate) {
-        [pause, retest, approve].find(button => !button.disabled).focus({preventScroll:true});
-        get('reason').scrollIntoView({block:'nearest'});
-      }
-    }
-    skip.onclick = () => refer(true);
-    escalate.onclick = () => refer(false);
-
+    fix.onclick = () => {
+      c.corrected = true;
+      c.result = null;
+      complete('Correction applied on 2.3. '+item.remedy,c.paused ? retest : pause);
+    };
     pause.onclick = () => {
-      pause.disabled = true;
-      row.classList.add('contained');
-      status.textContent = 'Paused · '+status.textContent;
-      get('action-taken').textContent = item.action+' · Feature paused';
-      get('recommendation').textContent = 'Retest safeguards';
-      get('recovery').hidden = false;
-      note.textContent = item.feature+' paused. Restart requires a successful retest and approval from the '+item.owner+'.';
+      c.paused = true;
+      const panel = get('route-check');
+      panel.replaceChildren('Platform operator paused '+item.feature+'. Sample requests at pause');
+      const results = document.createElement('span');
+      results.className = 'probes';
+      for (const {item:target} of cases) {
+        const result = document.createElement('b');
+        const outcome = probe(target.route);
+        result.textContent = target.route+' · '+outcome;
+        result.classList.toggle('stopped',outcome === 'Stopped');
+        results.append(result);
+      }
+      panel.append(results,'Without a trusted task — '+probe(item.route,false));
+      const checks = Array.from(results.children,b => b.textContent).join(', ');
+      const proof = 'Platform operator paused '+item.feature+'. Sample requests at pause — '+checks+'. Without a trusted task — '+probe(item.route,false);
       count();
-      announce(note.textContent);
-      retest.focus({preventScroll:true});
+      complete(proof,!c.investigated ? investigate : retest);
       get('recovery').scrollIntoView({block:'nearest'});
     };
     retest.onclick = () => {
-      retest.textContent = 'Retest passed';
-      retest.disabled = true;
-      approve.disabled = false;
-      get('recommendation').textContent = 'Get owner approval';
-      note.textContent = item.check+' The '+item.owner+' must approve the restart.';
-      announce(note.textContent);
-      approve.focus();
+      c.result = c.corrected ? 'passed' : 'failed';
+      if (!c.corrected) {
+        evidence.hidden = false;
+        investigate.setAttribute('aria-expanded','true');
+      }
+      const result = c.corrected ? 'Passed '+item.tests+'/'+item.tests+'.' : 'Failed '+(item.tests-1)+'/'+item.tests+'. '+item.failure;
+      complete('2.3 · '+item.rule+' v1.0 · '+item.expectation+' '+result, !c.corrected ? fix : c.ack ? approve : ack);
     };
     approve.onclick = () => {
-      if (!skip.hidden) get('escalation').hidden = true;
-      stopDeadline();
-      approve.textContent = 'Owner approved';
-      approve.disabled = true;
-      restart.disabled = false;
-      get('recommendation').textContent = 'Restart the feature';
-      status.textContent = 'Restart authorised';
-      note.textContent = 'The '+item.owner+' reviewed the passing tests and authorised the restart.';
-      announce(note.textContent);
-      restart.focus();
+      c.approved = true;
+      complete(item.owner+' approved restart on 2.3 after all '+item.tests+' checks passed.',restart);
     };
     restart.onclick = () => {
-      row.classList.add('resolved');
-      status.textContent = 'Resolved';
-      get('action-taken').textContent = item.action+' · Feature restored';
-      get('recommendation').textContent = 'Continue monitoring';
-      restart.disabled = true;
-      restart.textContent = 'Restarted';
-      note.textContent = item.feature+' restarted. Retest results and approval from the '+item.owner+' recorded.';
+      c.paused = false;
+      const proof = 'Platform operator restarted 2.3. Verified a safe request to '+item.route+' · '+probe(item.route)+'. Without a trusted task — '+probe(item.route,false);
+      c.resolved = true;
+      get('route-check').textContent = proof;
       count();
-      announce(note.textContent);
-      row.querySelector('summary').focus();
+      complete(proof+' Release 2.4 remains on hold.', row.querySelector('summary'));
     };
+    log(item.id+' · '+item.rule+' v1.0 · '+item.severity+' · '+item.action+' on 2.3. Assigned to the '+item.owner+'.',0);
+    render();
     register.append(row);
-    observer.observe(panel);
+    return c;
   }
 
   function reset() {
-    cancellations.forEach(cancel => cancel());
-    cancellations.length = 0;
+    started = Date.now();
     register.replaceChildren();
-    incidents.forEach(addRisk);
+    cases = incidents.map(addRisk);
     count();
+    tick();
   }
   $('reset-demo').onclick = () => {
     reset();
     announce('Simulation reset. Three unresolved incidents.');
   };
   reset();
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',tick);
+  register.addEventListener('click',tick,true);
+  function openIncident() {
+    const item = incidents.find(item => '#'+item.id === location.hash);
+    if (item) {
+      $(item.id).open = true;
+      $(item.id).scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',openIncident);
+  openIncident();
 }
 if ($('risks')) setupControlCentre();
 
 const routes = [
-  ['Tutor','/tutor','NB-1842','04 Dec · 09:14','The app logged a request, but no decision matches its ID. Compare the app and gateway logs for a missing ID.'],
-  ['Results','/results','NB-5237','13 Dec · 14:02','A retry was logged. Check whether its decision was attached to the first attempt.'],
-  ['Feedback','/feedback','NB-9718','26 Dec · 11:46','No decision is present in the export. Check the export window and reconcile the source log.']
+  ['Tutor','/tutor','NB-1842','04 Dec · 09:14','The app logged a request, but no decision matches its ID. Platform Lead · Compare application and gateway IDs by 3 January 2027.'],
+  ['Results','/results','NB-5237','13 Dec · 14:02','A retry was logged. Integration Lead · Compare the retry with the first attempt by 3 January 2027.'],
+  ['Feedback','/feedback','NB-9718','26 Dec · 11:46','No decision is present in the export. Data Lead · Reconcile the export window by 4 January 2027.']
 ];
 if ($('industry')) {
   const modeButtons = document.querySelectorAll('.switch button');
   modeButtons.forEach((button,index) => button.onclick = () => renderDemo(index===1));
-  $('industry').onchange = () => renderDemo(modeButtons[1].getAttribute('aria-pressed')==='true');
+  $('industry').onchange = $('example').onchange = () => renderDemo(modeButtons[1].getAttribute('aria-pressed')==='true');
   renderDemo(true);
   const investigations = routes.map(([name,path,id,time,note]) =>
     '<details><summary>'+name+' · '+path+' · '+id+'</summary><p>'+time+' UTC · Open investigation</p><p>'+note+'</p></details>');
@@ -435,8 +558,8 @@ if (workflow) {
      'Summarise the policy using only the passages the employee can already access.',
      'Return the summary with source references and log the redaction without storing the staff number.'],
     ['Applicant tracking system', 'A recruiter includes an applicant’s phone number in a prompt for an interview invitation.',
-     'A managed API hook detects the phone number and blocks the prompt on the device.',
-     'The provider receives nothing. No draft is generated.',
+     'A planned recruitment integration would use an endpoint hook to block the prompt on the device.',
+     'Visor would forward nothing. No draft is generated.',
      'Ask the recruiter to remove the phone number and try again. Record the block without the original prompt.']
   ];
   function showConnection() {

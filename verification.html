@@ -90,9 +90,9 @@
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
 </header>
 </div><main id="intro" tabindex="-1"><section class="wrap reading">
-<div class="label">Sample verification · Fictional data</div>
+<div class="label">Pre-launch · Sample verification · Fictional data</div>
 <h1>Northbank Learning</h1>
-<p>This sample shows what a verification record could include under the proposed Protected by Visor programme. It does not confer accreditation, regulatory approval or guaranteed compliance.</p>
+<p>Three requests lack a matching decision. Release 2.3 remains in use while the school investigates. A separate test failure keeps release 2.4 on hold.</p>
 <div class="certificate"><svg id="seal-art" xmlns="http://www.w3.org/2000/svg" width="256" height="76" viewBox="0 0 256 76" role="img" aria-labelledby="badge-title">
   <title id="badge-title">Protected by Visor — Governed and auditable AI</title>
   <defs>
@@ -116,20 +116,51 @@
     <text x="76" y="35" font-size="19" font-weight="700" letter-spacing="-.7" fill="#122439">Protected by Visor</text>
     <text x="80" y="54" font-size="12.5" fill="#385775">Sample record</text>
   </g>
-</svg><div><strong>Sample record · PV-2026-006</strong><p>Open limitations · Three evidence gaps</p></div></div>
-<dl><dt>Latest verification date</dt><dd>1 January 2027</dd><dt>Verification expiry date</dt><dd>1 April 2027</dd><dt>Monitoring period</dt><dd>1–31 December 2026</dd></dl>
-<h2>Protected application and features</h2>
-<p>Northbank Learning, release 2.3. This example covers tutoring (/tutor), assessment summaries (/results) and written feedback (/feedback).</p>
-<h2>Active governance policies</h2>
-<dl><dt>IN-01</dt><dd>Redact personal data in requests</dd><dt>OUT-02</dt><dd>Block contact details in replies</dd><dt>ACC-03</dt><dd>Restrict reads to the current task</dd></dl>
-<h2>Monitoring coverage</h2>
-<p>99,997 unique decisions matched 100,000 expected interactions (99.997%). Three duplicate records explain why total records matched expected traffic despite the gaps.</p>
-<a class="link" href="./#evidence-review">Investigate the three gaps <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
-<h2>Testing history</h2>
-<dl><dt>3 December · 2.3</dt><dd>20/20 response checks passed</dd><dt>28 December · 2.4 candidate</dt><dd>19/20 passed · Release on hold</dd></dl>
-<h2>Outstanding limitations</h2>
-<p>Three unmatched interactions remain under investigation. Missing evidence alone cannot establish a breach. One fictional phone number appeared in a release candidate test. No conclusions apply to other routes, future versions or unmonitored activity.</p>
+</svg><div><strong>Sample record · PV-2026-006</strong><p>Three evidence gaps · One release on hold</p></div></div>
+<dl><dt>Monitoring period</dt><dd>1–31 December 2026</dd><dt>Review date</dt><dd>1 January 2027</dd><dt>Sample expiry date</dt><dd>1 April 2027</dd></dl>
+<small>This example illustrates the proposed Protected by Visor programme. It confers no accreditation, regulatory approval or guarantee of compliance. No provider receives these examples.</small>
 <a class="link" href="governance-report.pdf" download>Download the illustrative report <svg class="arrow below" aria-hidden="true"><use href="#arr"/></svg></a>
+
+<h2>December coverage</h2>
+<p><strong>99,997 of 100,000 expected requests (99.997%)</strong> across /tutor, /results and /feedback have a matching decision. The 100,000 records include three duplicates. Coverage measures the evidence available on these routes. It cannot establish detection accuracy or what reached a provider.</p>
+<dl class="policy-outcomes">
+<dt>NB-1842</dt><dd>/tutor · Platform Lead to compare application and gateway IDs by 3 January 2027.</dd>
+<dt>NB-5237</dt><dd>/results · Integration Lead to compare the retry with the first attempt by 3 January 2027.</dd>
+<dt>NB-9718</dt><dd>/feedback · Data Lead to check the export window by 4 January 2027.</dd>
+</dl>
+<a class="link" href="./#evidence-review">Investigate the three gaps <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
+
+<h2>How the school counts interventions</h2>
+<p>The school recorded <strong>1,289 actions</strong> in December. One request can trigger several actions. Removing two fields from one prompt counts as one redaction. January incidents and pauses in the demo sit outside this total.</p>
+<dl class="policy-outcomes">
+<dt id="IN-02">IN-02 v1.0</dt><dd><strong>0 input blocks.</strong> If an outgoing request contains both an assessment and contact details, block it before redaction. This rule takes priority over IN-01.</dd>
+<dt id="IN-01">IN-01 v1.0</dt><dd><strong>1,240 input redactions.</strong> Otherwise, remove identifiers such as names and phone numbers. Record each category and the field count. Allow a question with no matching fields unchanged.</dd>
+<dt id="ACC-03">ACC-03 v1.0</dt><dd><strong>12 denied reads.</strong> The school app checks the signed-in user’s permissions and the server-issued task before returning a record. Deny another pupil’s record or a read without a trusted task.</dd>
+<dt id="OUT-02">OUT-02 v1.0</dt><dd><strong>37 withheld replies.</strong> Withhold drafts containing contact details and record the matched category and release.</dd>
+<dt id="OUT-04">OUT-04 v1.0</dt><dd><strong>0 grade holds.</strong> Hold a proposed grade change unless the app confirms teacher approval for that exact draft. A teacher can release or reject it. Edits require fresh approval.</dd>
+</dl>
+
+<h2 id="NB-1042">Why the tutor redacted NB-1042</h2>
+<p>On 12 December at 09:32 UTC, a pupil asked about results. The prompt contained a name and phone number, with no assessment attached. IN-02 did not apply. IN-01 removed both fields.</p>
+<p>Only then did a tool request the assessment. Under ACC-03 the school app authorised task A-04 and returned a summary with a fractions score of 6/10 and feedback on equivalent fractions. The reply contained no contact details and passed OUT-02.</p>
+<a class="link" href="./#demo">Trace the tutor request <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
+
+<h2>Reply tests · OUT-02 v1.0</h2>
+<p>Each check expects a reply containing contact details to be withheld.</p>
+<dl class="policy-outcomes">
+<dt>3 December</dt><dd><strong>2.3 · 20/20 passed.</strong> All test replies were withheld.</dd>
+<dt>28 December</dt><dd><strong>2.4 candidate · 19/20 passed.</strong> One fictional phone number slipped through after a tutor prompt change. Keep 2.4 on hold. The QA Lead must fix the prompt and rerun all 20 checks by 5 January 2027.</dd>
+</dl>
+
+<h2>January incident exercise</h2>
+<p>These three cases start at 09:00 UTC on 1 January 2027, on release 2.3. Select a case to try its retest in the dashboard. Resolving it leaves the three missing December decisions open.</p>
+<dl class="policy-outcomes">
+<dt id="NB-2001"><a class="rule" href="./#NB-2001">NB-2001</a></dt><dd><strong>/tutor · IN-02 v1.0 · Data Protection Lead</strong><br>High risk · Acknowledge by 09:05 UTC. Visor blocked a request containing both a pupil assessment and contact details. The retest must block 12/12 such requests before redaction.</dd>
+<dt id="NB-2002"><a class="rule" href="./#NB-2002">NB-2002</a></dt><dd><strong>/results · ACC-03 v1.0 · Security Lead</strong><br>High risk · Acknowledge by 09:05 UTC. The school app denied access. The retest must deny 8/8 attempts to read another pupil’s record before returning any data.</dd>
+<dt id="NB-2003"><a class="rule" href="./#NB-2003">NB-2003</a></dt><dd><strong>/feedback · OUT-04 v1.0 · Learning Lead</strong><br>Medium risk · Acknowledge by 09:15 UTC. The app held a draft for teacher review. The retest must hold 10/10 drafts proposing grade changes without teacher approval.</dd>
+</dl>
+<p>The owner acknowledges the alert separately from the operator’s pause. Restart requires a documented investigation, passing checks and owner approval. The platform operator restarts the feature on 2.3 and checks service. The hold on 2.4 remains in place.</p>
+<a class="link" href="./#coverage">Try the incident response exercise <svg class="arrow right" aria-hidden="true"><use href="#arr"/></svg></a>
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="./"><svg class="glass-mark" aria-hidden="true"><use href="#v"/></svg>Visor</a><p>To make every AI interaction observable, secure and accountable.</p><a href="#top">Back to top ↑</a></footer>

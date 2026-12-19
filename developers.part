@@ -1,6 +1,7 @@
 <section class="lab tint"><div class="wrap">
+<div class="label">Pre-launch demo · Fictional data only</div>
 <h1>Test an AI policy.</h1>
-<p>Compare two ways to apply the same policy. On a managed device, hooks can block requests and a local gateway can redact them. A shared proxy can do both centrally.</p>
+<p id="policy"><strong>CONTACT-01 v1.0</strong> checks only simple email addresses and UK mobile numbers. Try the same rule on a managed device or a planned shared proxy.</p>
 <div class="bench">
 <div class="editor">
 <fieldset class="deployments">
@@ -12,8 +13,12 @@
 <label for="action">When Visor detects contact details</label>
 <select id="action"><option value="redact">Redact contact details</option><option value="block">Block the entire request</option></select>
 <div class="prompt-tools"><label for="prompt">Sample prompt</label><button id="reset-prompt">Reset</button></div>
-<textarea id="prompt" aria-describedby="scope" maxlength="500" rows="3" autocomplete="off" spellcheck="false">Draft a reply to customer@example.test about a jacket return.</textarea>
-<small id="scope">Use fictional data only. This browser simulation checks for simple email addresses and UK mobile numbers. No request leaves this page.</small>
+<textarea id="prompt" aria-describedby="policy scope" maxlength="500" rows="3" autocomplete="off" spellcheck="false">Draft a reply to customer@example.test about a jacket return.</textarea>
+<div class="prompt-tools samples">
+<button data-prompt="Can I return this jacket?">Try a question</button>
+<button data-prompt="customer@example.test and +44 7700 900123">Try email + mobile</button>
+</div>
+<small id="scope">Names and account numbers alone won’t trigger this rule. Your prompt stays in this browser. No AI provider is contacted.</small>
 </div>
 </div>
 <div class="simulation">
@@ -21,7 +26,7 @@
 <ol class="route-map" aria-live="polite" aria-atomic="true">
 <li><svg aria-hidden="true"><use href="#controls"/></svg><div><b id="location"></b><p id="inspection"></p></div></li>
 <li><svg aria-hidden="true"><use href="#shield"/></svg><div><b id="decision"></b><p id="reason"></p></div></li>
-<li><svg aria-hidden="true"><use href="#ai"/></svg><div><b>What the AI provider receives</b><p id="received"></p></div></li>
+<li><svg aria-hidden="true"><use href="#ai"/></svg><div><b>What Visor would forward</b><p id="received"></p></div></li>
 </ol>
 </div>
 </div>

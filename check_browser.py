@@ -4,9 +4,194 @@ from pathlib import Path
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 from playwright.sync_api import expect, sync_playwright
 
+# January incidents are separate from December's missing decisions.
+INCIDENTS = [
+    ('NB-2001', '/tutor', 'IN-02', 'Data Protection Lead', '09:05', 12, 'assessment and contact details'),
+    ('NB-2002', '/results', 'ACC-03', 'Security Lead', '09:05', 8, 'another pupil'),
+    ('NB-2003', '/feedback', 'OUT-04', 'Learning Lead', '09:15', 10, 'without teacher approval'),
+]
+GAPS = [
+    ('NB-1842', '/tutor', 'Platform Lead', '3 January 2027'),
+    ('NB-5237', '/results', 'Integration Lead', '3 January 2027'),
+    ('NB-9718', '/feedback', 'Data Lead', '4 January 2027'),
+]
+
+
 class Quiet(WSGIRequestHandler):
     def log_message(self, *args):
         pass
+
+def check_education(t, base, layout):
+    t.select_option('#industry', index=0)
+    assert 'email and UK mobile' in t.inner_text('#demo a[href="developers.html"]')
+    assert 'fewer data types' in t.inner_text('#demo a[href="developers.html"]')
+    for example, decision, rule, reference in [
+        ('question', 'Redacted', 'IN-01', 'NB-1042'),
+        ('plain', 'Allowed', 'IN-01', 'SIM-101'),
+        ('missing', 'Access denied', 'ACC-03', 'SIM-102'),
+        ('assessment', 'Blocked', 'IN-02', 'NB-2001'),
+    ]:
+        t.select_option('#example', example)
+        assert t.inner_text('#checks') == f'{decision} · {rule} v1.0'
+        assert t.get_attribute('#checks a', 'href') == 'verification.html#'+rule
+        assert t.inner_text('#output-title') == 'Prompt after filtering'
+        assert t.is_visible('#context') and t.is_visible('#access-result')
+        assert not t.is_visible('#trace ol')
+        if example in ('question', 'plain'):
+            assert '6/10' in t.inner_text('#context') and 'equivalent fractions' in t.inner_text('#context')
+            assert 'ACC-03 v1.0' in t.inner_text('#access-result') and 'A-04' in t.inner_text('#access-result')
+            if example == 'plain':
+                assert t.inner_text('#output') == t.inner_text('#original')
+            else:
+                assert t.inner_text('#output').count('[REDACTED]') == 2
+                assert '6/10' not in t.inner_text('#output')
+        else:
+            assert t.inner_text('#output') == 'Nothing would be forwarded.'
+            assert 'No tool ran' in t.inner_text('#context')
+            assert '6/10' not in t.inner_text('#context')
+            if example == 'missing':
+                assert 'No trusted task' in t.inner_text('#access-result')
+                t.locator('.switch button').first.click()
+                assert 'Access denied' in t.inner_text('#checks')
+                assert 'Nothing' in t.inner_text('#output')
+                t.locator('.switch button').last.click()
+            else:
+                assert 'IN-02 blocks before IN-01' in t.inner_text('#verdict')
+                assert '6/10' in t.inner_text('#original') and '07700' in t.inner_text('#original')
+        t.click('#record summary')
+        record = t.inner_text('#record')
+        assert all(value in record for value in (reference, rule+' v1.0', decision))
+        if example == 'question':
+            assert '2 · Name and phone number' in record and 'OUT-02 v1.0' in t.text_content('#trace')
+        if example in ('missing', 'assessment'):
+            t.click('#trace summary')
+            assert 'No draft or reply' in t.inner_text('#trace')
+        layout()
+
+    t.click('#NB-2001 > summary')
+    t.click('#verdict a')
+    t.wait_for_url(base+'#NB-2001')
+    expect(t.locator('#NB-2001 .owner')).to_be_visible()
+
+
+def check_incidents(t, layout):
+    def totals(pauses, remaining):
+        for field in ['interventions', 'mini-actions']:
+            assert t.inner_text('#'+field) == f'{1289+pauses:,}'
+        assert t.inner_text('#pauses').startswith(str(pauses)+' ')
+        for field in ['active-risks', 'unresolved', 'mini-risks', 'mini-incidents']:
+            assert t.inner_text('#'+field) == str(remaining)
+        assert t.text_content('#percent') == '99.997%' and t.text_content('#missing') == '3'
+        assert [s.split(' · ')[-1] for s in t.locator('#gaps summary').all_text_contents()] == [g[0] for g in GAPS]
+
+    assert t.locator('#risks details.risk').count() == 3
+    assert t.get_attribute('#testing a.rule', 'href') == 'verification.html#OUT-02'
+    for value in ['1,240 redactions', '37 withheld replies', '12 denied reads', '0 input blocks', '0 grade holds']:
+        assert value in t.inner_text('.ledger')
+    totals(0, 3)
+    for index, (ref, route, rule, owner, due, checks, condition) in enumerate(INCIDENTS):
+        row = t.locator('#'+ref)
+        case = row.locator
+        if not row.evaluate('el => el.open'):
+            case(':scope > summary').press('Enter')
+        expect(case('.owner')).to_be_visible()
+        expect(case('.owner')).to_have_text(owner)
+        expect(case('.severity')).to_have_text('High' if index < 2 else 'Medium')
+        expect(case('.action-taken')).to_have_text(['Request blocked', 'Read denied', 'Draft held'][index])
+        expect(case('.deadline')).to_contain_text(due+' UTC')
+        expect(case('.reference')).to_have_text(ref+' · '+route)
+        expect(case('.rule')).to_have_text(rule+' v1.0')
+        expect(case('.rule')).to_have_attribute('href', 'verification.html#'+rule)
+        expect(case('.risk-status')).to_have_text('Escalated' if index == 1 else 'Awaiting acknowledgement')
+        if index == 1:
+            expect(case('.reason')).to_contain_text(owner+' missed the deadline')
+            expect(case('.reason')).to_contain_text('Duty Manager')
+            expect(case('.reason')).to_contain_text('Head of Operations')
+            expect(case('.skip-deadline')).to_be_hidden()
+        if index:
+            case('.acknowledge').click()
+            expect(case('.risk-status')).to_have_text('Acknowledged late' if index == 1 else 'Acknowledged')
+        case('.pause').click()
+        totals(index+1, 3-index)
+        expect(case('.pause')).to_be_disabled()
+        expect(case('.recovery')).to_be_visible()
+        expect(case('.retest')).to_be_disabled()
+        expect(case('.approve')).to_be_disabled()
+        expect(case('.restart')).to_be_disabled()
+        for _, path, *_ in INCIDENTS:
+            expect(case('.route-check')).to_contain_text(path+' · '+('Stopped' if route == path else 'Allowed'))
+        expect(case('.route-check')).to_contain_text('No record returned')
+        expect(case('.test-expectation')).to_contain_text(rule+' v1.0')
+        expect(case('.test-expectation')).to_contain_text(condition)
+        case('.investigate').click()
+        expect(case('.finding')).to_contain_text(ref)
+        expect(case('.remedy')).to_be_visible()
+        layout()
+        case('.investigate').click()
+        expect(case('.evidence')).to_be_hidden()
+        case('.retest').click()
+        expect(case('.progress-note')).to_contain_text(f'Failed · {checks-1}/{checks}')
+        expect(case('.retest')).to_be_disabled()
+        expect(case('.approve')).to_be_disabled()
+        expect(case('.restart')).to_be_disabled()
+        case('.fix').click()
+        expect(case('.approve')).to_be_disabled()
+        case('.retest').click()
+        expect(case('.progress-note')).to_contain_text(f'Passed · {checks}/{checks}')
+        if not index:
+            # Neither a pause nor passing tests counts as owner acknowledgement.
+            expect(case('.risk-status')).to_have_text('Paused · Awaiting acknowledgement')
+            expect(case('.approve')).to_be_disabled()
+            case('.acknowledge').click()
+            expect(case('.skip-deadline')).to_be_hidden()
+            t.click('#NB-2002 > summary')
+            t.click('#NB-2002 .skip-deadline')
+            expect(case('.risk-status')).to_have_text('Paused · Acknowledged')
+        expect(case('.restart')).to_be_disabled()
+        case('.approve').click()
+        expect(case('.approve')).to_be_disabled()
+        case('.restart').click()
+        expect(case('.risk-status')).to_have_text('Resolved')
+        expect(case('.restart')).to_be_disabled()
+        expect(case('.route-check')).to_contain_text(route+' · Allowed')
+        expect(case('.route-check')).to_contain_text('No record returned')
+        expect(case('.progress-note')).to_contain_text('Release 2.4 remains on hold')
+        case('.history summary').click()
+        history = case('.history').inner_text()
+        assert history.count('Escalated') == (1 if index == 1 else 0)
+        for value in ['09:00:00', ref, rule+' v1.0', owner+' acknowledged', 'Correction applied',
+                      f'Failed {checks-1}/{checks}', f'Passed {checks}/{checks}', owner+' approved restart on 2.3',
+                      'Verified a safe request', '2.4 remains on hold']:
+            assert value in history, (ref, value)
+        totals(index+1, 2-index)
+        layout()
+    assert '19 of 20' in t.inner_text('#testing') and '2.4 on hold' in t.inner_text('#testing')
+    t.click('#reset-demo')
+    totals(0, 3)
+    expect(t.locator('#NB-2001 .risk-status')).to_have_text('Awaiting acknowledgement')
+    assert t.locator('#risks .history li').count() == 3
+
+
+def check_deadlines(t):
+    t.clock.install()
+    t.reload()
+    t.click('#NB-2001 .pause')
+    assert t.locator('#risks .risk[open]').count() == 1
+    t.clock.fast_forward(290000)
+    expect(t.locator('#NB-2001 .risk-status')).to_have_text('Paused · Awaiting acknowledgement')
+    expect(t.locator('#NB-2002 .risk-status')).to_have_text('Awaiting acknowledgement')
+    t.clock.fast_forward(11000)
+    expect(t.locator('#NB-2001 .risk-status')).to_have_text('Paused · Escalated')
+    expect(t.locator('#NB-2002 .risk-status')).to_have_text('Escalated')
+    expect(t.locator('#NB-2003 .risk-status')).to_have_text('Awaiting acknowledgement')
+    t.clock.fast_forward(600000)
+    expect(t.locator('#NB-2003 .risk-status')).to_have_text('Escalated')
+    assert t.locator('#risks .risk[open]').count() == 1
+    for ref, _, _, owner, due, *_ in INCIDENTS:
+        entries = t.locator('#'+ref+' .history li').filter(has_text='Escalated')
+        expect(entries).to_have_count(1)
+        expect(entries).to_contain_text(due+':00 · '+owner+' acknowledgement overdue')
+
 
 def exercise(browser, base, width):
     t = browser.new_page(viewport={'width':width,'height':850}, reduced_motion='reduce',
@@ -93,9 +278,9 @@ def exercise(browser, base, width):
             for j,source in enumerate(['Help desk','Intranet','Applicant tracking system']):
                 t.select_option('#workflow',index=j)
                 assert t.inner_text('#source-name')==source
-                assert ('proxy','local gateway','API hook')[j] in t.inner_text('#policy-info')
+                assert ('proxy','local gateway','endpoint hook')[j] in t.inner_text('#policy-info')
                 if j==2:
-                    assert 'receives nothing' in t.inner_text('#model-info')
+                    assert 'forward nothing' in t.inner_text('#model-info')
                 layout()
             for summary in t.locator('main summary').all():
                 summary.click()
@@ -133,64 +318,26 @@ def exercise(browser, base, width):
             assert t.is_visible('#record')==bool(j)
             if j:
                 click('#record summary')
-                assert 'SIM-' in t.inner_text('#record')
+                assert ('SIM-' if i else 'NB-1042') in t.inner_text('#record')
             else:
                 assert t.inner_text('#original')==t.inner_text('#output')
             click('#trace summary')
             assert t.locator('#trace li').count()==6
             layout()
+    check_education(t, base, layout)
     click('.hero .actions a[href="#coverage"]')
     t.wait_for_url(base+'#coverage')
     assert t.locator('header').bounding_box()['y']==0
     assert t.locator('.metrics b').count()==5
-    assert t.inner_text('#interventions')=='1,290'
     assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='3'
     t.locator('.hint').first.focus()
     assert t.is_visible('#percent-tip')
     t.keyboard.press('Escape')
     assert not t.is_visible('#percent-tip')
 
-    risks=t.locator('#risks details.risk')
-    assert risks.count()==3
-    incident=risks.first.locator
-    expect(incident('.risk-status')).to_have_text('Awaiting acknowledgement')
-    expect(incident('.severity')).to_contain_text('High')
-    expect(incident('.owner')).to_contain_text('Data Protection Lead')
-    for text in ['Sensitive information detected','Request blocked','5 minutes']:
-        expect(risks.first).to_contain_text(text)
-    incident('.investigate').click()
-    expect(incident('.evidence')).to_be_visible()
-    layout()
-    incident('.investigate').click()
-    expect(incident('.evidence')).to_be_hidden()
-    incident('.skip-deadline').click()
-    expect(incident('.risk-status')).to_contain_text('Escalated')
-    expect(risks.first).to_contain_text('automatically')
-    incident('.pause').click()
-    expect(incident('.recovery')).to_be_visible()
-    assert t.inner_text('#interventions')==t.inner_text('#mini-actions')=='1,291'
-    expect(incident('.approve')).to_be_disabled()
-    expect(incident('.restart')).to_be_disabled()
-    layout()
-    incident('.retest').click()
-    expect(incident('.restart')).to_be_disabled()
-    incident('.approve').click()
-    incident('.restart').click()
-    expect(incident('.risk-status')).to_have_text('Resolved')
-    assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='2'
-    for risk in risks.all()[1:]:
-        risk.locator('summary').press('Enter')
-        expect(risk.locator('.owner')).to_be_visible()
-        risk.locator('.escalate').click()
-        expect(risk.locator('.risk-status')).to_contain_text('Escalated')
-        layout()
-    click('#reset-demo')
-    expect(incident('.risk-status')).to_have_text('Awaiting acknowledgement')
-    assert t.inner_text('#active-risks')==t.inner_text('#unresolved')=='3'
-    assert t.inner_text('#interventions')=='1,290'
-
+    check_incidents(t, layout)
     click('#activity > summary')
-    assert 'Simulation using fictional data · December 2026' in t.inner_text('.overview')
+    assert 'December 2026' in t.inner_text('.overview') and '1 January 2027' in t.inner_text('.overview')
     assert t.input_value('#day')=='31'
     assert t.locator('#breakdown tbody tr').count()==31
     assert t.locator('#gaps details').count()==3
@@ -198,12 +345,22 @@ def exercise(browser, base, width):
                              '#gaps summary, #testing summary, #reporting summary').all():
         summary.click()
         layout()
-    for i,total in enumerate(['100,000','60,000','25,000','15,000']):
+    for i,(total,records,unique,duplicates,redactions) in enumerate([
+        ('100,000','100,000','99,997','3','1,240'), ('60,000','60,001','59,999','2','720'),
+        ('25,000','25,000','24,999','1','310'), ('15,000','14,999','14,999','0','210')
+    ]):
         t.select_option('#route',index=i)
         assert t.inner_text('#volume')==total
         daily=t.locator('#breakdown tbody td:first-of-type').all_inner_texts()
         assert sum(int(value.replace(',','')) for value in daily)==int(total.replace(',',''))
-        assert t.locator('#gaps details').count()==(1 if i else 3)
+        expected_gaps=GAPS[i-1:i] if i else GAPS
+        assert t.inner_text('#records')==records and t.inner_text('#unique')==unique
+        assert t.inner_text('#duplicates')==duplicates and t.inner_text('#redactions')==redactions
+        assert t.inner_text('#missing')==str(len(expected_gaps))
+        assert t.locator('#gaps details').count()==len(expected_gaps)
+        for gap, evidence in zip(t.locator('#gaps details').all(), expected_gaps):
+            assert all(value in gap.text_content() for value in evidence)
+
         for metric in t.locator('.chart-tabs button').all():
             metric.click()
             t.press('#day','Home')
@@ -215,6 +372,14 @@ def exercise(browser, base, width):
         if path=='verification':
             click('.seal')
             t.wait_for_url(base+'verification.html')
+            for rule in ['IN-01', 'IN-02', 'OUT-02', 'ACC-03', 'OUT-04']:
+                assert t.inner_text('#'+rule)==rule+' v1.0'
+            for ref,route,rule,owner,due,checks,_ in INCIDENTS:
+                evidence=t.inner_text('#'+ref+' + dd')
+                assert all(value in evidence for value in (route, rule+' v1.0', owner, due, f'{checks}/{checks}'))
+            for gap in GAPS:
+                assert all(value in t.inner_text('main') for value in gap)
+            assert '1,289 actions' in t.inner_text('main') and '19/20' in t.inner_text('main')
             layout()
         with t.expect_download() as download:
             click('a[download]')
@@ -252,14 +417,7 @@ def exercise(browser, base, width):
     click('.hero .actions a[href="#coverage"]')
     t.wait_for_url(base+'#coverage')
     if width==1440:
-        # Exercise the actual deadline without using the demo's fast-forward button.
-        t.clock.install()
-        t.reload()
-        incident('.investigate').click()
-        t.clock.fast_forward(290000)
-        expect(incident('.risk-status')).to_have_text('Awaiting acknowledgement')
-        t.clock.fast_forward(11000)
-        expect(incident('.risk-status')).to_have_text('Escalated')
+        check_deadlines(t)
     assert not errors,errors
     print(width,'passed',flush=True)
     t.close()
@@ -270,7 +428,8 @@ if __name__=='__main__':
         import server
         with make_server('127.0.0.1',0,server.application,handler_class=Quiet) as http:
             threading.Thread(target=http.serve_forever,daemon=True).start()
-            browser=p.chromium.launch(executable_path=shutil.which('chromium'))
+            chromium=shutil.which('chromium')
+            browser=p.chromium.launch(executable_path=Path(chromium).resolve() if chromium else None)
             for width in [1440,390,768,320]:
                 exercise(browser,f'http://127.0.0.1:{http.server_port}/',width)
             browser.close()
